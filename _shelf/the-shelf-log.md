@@ -820,13 +820,13 @@ entries:
     spine_cast: ["Meryl Streep", "Anne Hathaway"]
     medium: "dvd"
     edition: "2026"
-    status: "Watching"
-    status_date: ""
-    status_month: "2026-11"
+    status: "Finished"
+    status_date: "2026-11-29"
+    status_month: ""
     logged_on: "2026-11-01"
-    source: ""
+    source: "_posts/clippings/2026-11-28-clips.md"
     notes_url: ""
-    note: "[Add a note]"
+    note: "This movie is what nostalgia done right looks like. (6/10)"
     credit_source: "https://www.20thcenturystudios.com/movies/the-devil-wears-prada-2"
 
   - title: "Se7en"
