@@ -34,7 +34,7 @@ Now he's pulled out a caulk gun to seal the seams along the baseboards and corne
 
 Admittedly, it is quite satisfying watching the paintbrush stroke over the once rusty, moldy wall. There's barely any discoloration where the old and new paint meet, almost as if a white chocolate glaze were poured over it. I can still see the wet spots around the corners, which he carefully reminded me to set dry until evening. 
 
-I guess I'm fine being around men who know their craft, though I don't recognize him.
+I guess I'm fine being around men who know their craft, though I don't recognize this one.
 
 
 <div class="botanical-divider">・・・・・</div>
