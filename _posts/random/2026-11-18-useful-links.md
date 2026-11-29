@@ -36,4 +36,7 @@ body_class: page-useful-links
 
 ## A Manual
 
-- [My sewing machine](https://www.youtube.com/watch?v=rDbTS4834hQ)
+- [sewing machine](https://www.youtube.com/watch?v=rDbTS4834hQ) *axe yamazaki*
+- [coffee scale](https://www.youtube.com/watch?v=ssReM5or78w) *HARIO polaris*
+- [annoying bike saddle](https://youtu.be/N3_xhoZKX6U?si=4r99wAWka-IGoTpk&t=163) *topeak elementa*
+- [confusing garmin config](https://www.youtube.com/watch?v=IDtwWJBrAyo)
