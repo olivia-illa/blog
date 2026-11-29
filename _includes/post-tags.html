@@ -7,6 +7,13 @@
 {%- endcomment -%}
 {% if include.tags.size > 0 %}
   <div class="post-tags">
-    Tags: {% for tag in include.tags %}<a href="{{ '/tag/' | relative_url }}?t={{ tag | uri_escape }}" class="inherit-link">#{{ tag }}</a>{% unless forloop.last %} {% endunless %}{% endfor %}
+    Tags:
+    {% for tag in include.tags %}
+      {% if page.advent_date %}
+        <span>#{{ tag | escape }}</span>
+      {% else %}
+        <a href="{{ '/tag/' | relative_url }}?t={{ tag | uri_escape }}" class="inherit-link">#{{ tag }}</a>
+      {% endif %}
+    {% endfor %}
   </div>
 {% endif %}

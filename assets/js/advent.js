@@ -16,7 +16,7 @@ adventDoors.forEach((door) => {
       door.classList.add("is-opening");
       window.setTimeout(() => {
         window.location.assign(door.href.baseVal);
-      }, 1500);
+      }, 230);
       return;
     }
 

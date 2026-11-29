@@ -7,6 +7,9 @@
 {%- assign page_class = page.body_class | default: "" -%}
 {%- if page.advent_date and page.layout == 'post' -%}
   {%- assign page_class = page_class | append: ' page-advent-post' | strip -%}
+  {%- if page.advent_border -%}
+    {%- assign page_class = page_class | append: ' advent-border-' | append: page.advent_border -%}
+  {%- endif -%}
 {%- endif -%}
 <html lang="{{ page.lang | default: site.lang | default: "en" }}" class="{{ page_class }}">
 <head>
