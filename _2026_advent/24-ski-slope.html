@@ -112,6 +112,7 @@ robots: noindex
     background-size: 100% clamp(255px, 46vh, 440px);
   }
   :root[data-theme="lombard"] .ski-aurora { display: inline; }
+  :root[data-theme="lombard"] .ski-moon-halo { display: none; }
   .ski-stage { position: relative; isolation: isolate; flex: 1 1 0; min-height: 0; }
   .ski-art { display: block; width: 100%; height: 100%; }
   .ski-mountain-trigger { cursor: pointer; }
@@ -619,9 +620,12 @@ robots: noindex
         <g class="ski-aurora-wave" filter="url(#ski-aurora-soft)">
           <path d="M-820 6C-620-18-536 44-453 38C-331 29-270-16-165-19C-42-25 24 11 112-4C223-18 271-39 336-19C397 4 424 38 511 16C587-3 638-32 755-21C828-12 885 7 964-11C1015-20 1095-41 1218-17C1129 5 1076 46 997 50C921 55 843 27 777 50C708 75 720 117 623 123C500 131 481 71 399 79C316 86 323 130 242 128C135 126 124 70 33 85C-51 96-65 137-141 131C-229 125-253 77-339 85C-416 93-470 124-543 103C-602 85-689 34-820 6Z" fill="url(#ski-aurora-veil)"/>
           <path d="M-563 39C-439 64-338-24-226-8C-105 10-85 64 4 49C71 39 83 3 172 6C238 8 242 46 308 54C413 67 504 15 595 31C664 44 684 84 765 69C867 50 881 8 1025 43C909 60 901 117 802 130C710 145 680 100 599 98C515 97 448 147 331 134C235 125 231 82 163 87C98 91 89 120 12 120C-77 120-110 77-225 80C-355 84-397 126-563 39Z" fill="url(#ski-aurora-violet)"/>
+          <path d="M650 25C759 14 816-5 895 9C968 23 1005 49 1082 24C1167-4 1244 1 1326 24C1415 49 1513 5 1647 21C1569 33 1511 93 1423 102C1341 111 1318 71 1241 77C1170 82 1140 130 1064 125C979 119 950 76 884 81C804 88 756 97 716 70C689 51 676 40 650 25Z" fill="url(#ski-aurora-veil)"/>
+          <path d="M773 37C854 10 918 20 979 43C1041 69 1113 43 1172 32C1243 17 1271 55 1342 52C1415 48 1451 26 1549 45C1462 62 1434 111 1357 116C1294 120 1259 93 1204 99C1124 107 1091 141 1019 128C935 113 915 80 850 82C818 83 796 63 773 37Z" fill="url(#ski-aurora-violet)"/>
         </g>
         <g class="ski-aurora-wave" fill="url(#ski-aurora-veil)" filter="url(#ski-aurora-folds)" opacity=".55">
           <path d="M-26 16q-12 55-42 90l32-10q30-31 37-79ZM139 4q2 69 48 106l20 10Q168 72 165 9ZM216-12q5 80 45 132l21-7q-32-63-42-123ZM408 4q-5 45 46 83l26 11q-50-44-47-86ZM657-8q38 43 19 104l-22 15q12-65-18-110ZM779-5q20 21 15 65l18-10q9-24-14-58Z"/>
+          <path d="M892 9q1 44 31 68l24 7q-28-30-32-66ZM1024 22q24 43 14 87l22 13q14-49-12-97ZM1157 10q17 47-14 86l23-8q27-31 13-86ZM1305 21q8 37 39 70l22 10q-29-33-36-76Z"/>
         </g>
       </g>
       <g mask="url(#ski-star-sky)" fill="none" stroke="var(--night-star)" stroke-linecap="round">
@@ -672,7 +676,7 @@ robots: noindex
         <use href="#ski-cloud" transform="translate(810 55) scale(1.17 .85)"/>
         <use href="#ski-cloud" transform="translate(1113 82) scale(.83 .68)"/>
       </g>
-      <circle cx="522" cy="49" r="48" fill="url(#ski-moon-glow)"/>
+      <circle class="ski-moon-halo" cx="522" cy="49" r="48" fill="url(#ski-moon-glow)"/>
       <path d="M530 34q-9 10-3 20 3 5 10 7a17 17 0 1 1-7-27Z" fill="var(--night-sky)"/>
       <g class="ski-mountain-position ski-mountain-trigger">
       <g transform="translate(0 60) scale(1 .76)">
