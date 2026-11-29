@@ -24,6 +24,7 @@
   {%- endcomment %}
   {% include theme-start.html %}
   {% seo %}
+  {% if page.advent_date %}<meta name="robots" content="noindex">{% endif %}
   <link rel="icon" href="{{ "/assets/favicon/waffle.ico" | relative_url }}" sizes="16x16 32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/favicon/waffle-32x32.png" | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ "/assets/favicon/waffle-apple-touch-icon.png" | relative_url }}">

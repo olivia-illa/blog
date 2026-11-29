@@ -1,4 +1,4 @@
-const adventDoors = document.querySelectorAll(".advent-door");
+const adventDoors = document.querySelectorAll(".advent-door:not(.advent-locked)");
 
 adventDoors.forEach((door) => {
   const isLink = door.matches("a");

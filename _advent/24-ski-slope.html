@@ -1,0 +1,1843 @@
+---
+layout: default
+title: Merry Christmas
+advent_date: "2026-12-24"
+permalink: /advent/ski-slope/
+body_class: page-ski-slope
+sitemap: false
+robots: noindex
+---
+
+<style>
+  :root.page-ski-slope {
+    --ski-frame-height: 28px;
+  }
+  body.page-ski-slope {
+    --snowfield: var(--bg-color);
+    --trail-ink: light-dark(#28597e, #e7e3f0);
+    padding-inline: 0;
+    padding-block-end: 0;
+  }
+  body.page-ski-slope > header {
+    margin-inline: 1rem;
+    padding-bottom: var(--ski-frame-height);
+  }
+  body.page-ski-slope > footer {
+    padding: calc(var(--ski-frame-height) + .5rem) 1rem .5rem;
+    background: var(--snowfield);
+    --footer-color: var(--trail-ink);
+    --text-color: var(--trail-ink);
+    --link-color: var(--trail-ink);
+    --link-hover-bg: var(--trail-ink);
+    --link-hover-color: var(--snowfield);
+  }
+  body.page-ski-slope > header > nav::after,
+  body.page-ski-slope > footer::before { content: none; }
+  body.page-ski-slope > main { position: relative; }
+  .ski-frame {
+    position: absolute;
+    z-index: 2;
+    top: calc(-1 * var(--ski-frame-height));
+    left: 0;
+    width: 100%;
+    height: calc(100% + 2 * var(--ski-frame-height));
+    pointer-events: none;
+    fill: none;
+    stroke: var(--section-border);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ski-frame-stems { stroke-width: 1.06; }
+  .ski-frame-leaves { stroke-width: .98; }
+  .ski-card {
+    --track: light-dark(#28597e, #f3e8d3);
+    --snow: color-mix(in srgb, var(--track) 84%, var(--bg-color));
+    --shade: color-mix(in srgb, var(--trail-ink) 49%, transparent);
+    --greeting-ink: light-dark(#9e2935, #f3a6a9);
+    --night-sky: light-dark(transparent, #eee1ac);
+    --night-halo: light-dark(transparent, #f5bc67);
+    --night-star: light-dark(transparent, #d6dcf0);
+    --night-smoke: light-dark(transparent, #bfc7dc);
+    --day-sun: light-dark(#f4cf87, transparent);
+    --day-cloud: light-dark(#fffaf0, transparent);
+    --snow-outline: var(--bg-color);
+    --lift-ink: light-dark(#365672, #b0bad9);
+    --terrain-shadow: light-dark(#446d98, #526b9e);
+    --terrain-light: light-dark(#f8fafb, #a8b9e4);
+    --bank-ink: light-dark(#7290a8, #91a5da);
+    --peak-snow: color-mix(in srgb, var(--terrain-light) 46%, var(--bg-color));
+    --fir: light-dark(#2b654d, #87b696);
+    --fir-deep: light-dark(#25543d, #52846c);
+    --fir-light: light-dark(#6e9177, #a6c9ae);
+    --berry: color-mix(in srgb, var(--bg-color) 25%, #b32b49);
+    --gold: color-mix(in srgb, var(--bg-color) 20%, #c78419);
+    --blue: color-mix(in srgb, var(--bg-color) 21%, #325a86);
+    --pink: color-mix(in srgb, var(--bg-color) 15%, #d47b8e);
+    --teal: color-mix(in srgb, var(--bg-color) 15%, #227e81);
+    --rust: color-mix(in srgb, var(--bg-color) 12%, #bf542e);
+    --plum: color-mix(in srgb, var(--bg-color) 18%, #644271);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: none;
+  }
+
+  :root[data-theme="sakura"] body.page-ski-slope {
+    background-image: linear-gradient(
+      180deg, #f8d1cb 0%, #f8bd9e 32%, #f6aa80 61%, var(--bg-color) 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% clamp(255px, 46vh, 440px);
+  }
+  :root[data-theme="sakura"] .ski-card {
+    --day-sun: #e98a49;
+    --day-cloud: #fff0dc;
+  }
+  :root[data-theme="sakura"] .ski-day-sun { transform: translate(34px, 62px); }
+  .ski-aurora { display: none; }
+  :root[data-theme="lombard"] body.page-ski-slope {
+    background-image: linear-gradient(
+      180deg, #260c3e 0%, #361148 35%, #4a124e 64%, var(--bg-color) 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% clamp(255px, 46vh, 440px);
+  }
+  :root[data-theme="lombard"] .ski-aurora { display: inline; }
+  .ski-stage { position: relative; isolation: isolate; min-height: 0; }
+  .ski-art { display: block; width: 100%; height: auto; }
+  .ski-outskirts { display: none; }
+  .ski-smoke {
+    fill: var(--night-smoke);
+    opacity: .36;
+    animation: ski-chimney 4.8s linear infinite;
+  }
+  .ski-smoke:nth-child(2) { animation-delay: -1.6s; }
+  .ski-smoke:nth-child(3) { animation-delay: -3.2s; }
+  @keyframes ski-chimney {
+    0% { opacity: 0; transform: translate(0, 0); }
+    18% { opacity: .52; }
+    100% { opacity: 0; transform: translate(11px, -23px); }
+  }
+  .ski-twinkle { opacity: .68; }
+  .ski-sky-playing .ski-twinkle { animation: ski-twinkle 5.4s ease-in-out infinite; }
+  .ski-sky-playing .ski-cloud-drift { animation: ski-cloud-drift 16.5s ease-in-out; }
+  .ski-sky-playing .ski-aurora-wave { animation: ski-aurora-wave 16.5s ease-in-out; }
+  @keyframes ski-cloud-drift {
+    0%, 100% { transform: translateX(0); }
+    52% { transform: translate(16px, -1.5px); }
+  }
+  @keyframes ski-aurora-wave {
+    0%, 100% { transform: translate(0, 0) skewX(0deg); }
+    30% { transform: translate(-9px, 4px) skewX(-5deg); }
+    67% { transform: translate(12px, -4px) skewX(6deg); }
+  }
+  .ski-twinkle:nth-child(2n) { animation-delay: -2.1s; animation-duration: 7.4s; }
+  .ski-twinkle:nth-child(3n) { animation-delay: -4.1s; animation-duration: 6.5s; }
+  @keyframes ski-twinkle {
+    0%, 100% { opacity: .3; }
+    44% { opacity: .95; }
+    65% { opacity: .56; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ski-smoke,
+    .ski-sky-playing :is(.ski-twinkle, .ski-cloud-drift, .ski-aurora-wave) { animation: none; }
+  }
+
+  @media (min-width: 768px) {
+    html.page-ski-slope,
+    body.page-ski-slope { overflow: hidden; }
+
+    body.page-ski-slope { height: 100dvh; min-height: 0; }
+    .page-ski-slope > :is(header, footer) { flex-shrink: 0; }
+
+    .ski-card {
+      box-sizing: border-box;
+      height: 100%;
+    }
+    .ski-stage { flex: 1 1 0; }
+    .ski-art { height: 100%; }
+    .ski-outskirts { display: inline; }
+    .ski-card .ski-spot { width: clamp(14px, 4%, 44px); }
+  }
+  .ski-spot {
+    position: absolute;
+    left: calc(50% + (var(--x) - 50%) * var(--scene-x, 1));
+    top: calc(50% + (var(--y) - 50%) * var(--scene-y, 1));
+    width: clamp(44px, 10%, 56px);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--trail-ink);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+  }
+  :is(.ski-greeting, .ski-tip-label):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .ski-spot:focus-visible { outline: none; }
+  .ski-spot:focus-visible::after {
+    content: "";
+    position: absolute;
+    left: 35%;
+    right: 35%;
+    bottom: 20%;
+    border-bottom: 2px dotted currentColor;
+  }
+  :is(.ski-greeting, .ski-tip-label) {
+    padding: .55rem .9rem;
+    min-height: 44px;
+    border: 0;
+    color: var(--link-color);
+    font: .85rem/1.5 var(--font-mono);
+    cursor: pointer;
+    background: transparent;
+  }
+  :is(.ski-greeting, .ski-tip-label) > span {
+    background: linear-gradient(var(--link-hover-bg), var(--link-hover-bg)) no-repeat left bottom / 0% 100%;
+    transition: background-size .3s ease, color .3s ease;
+  }
+  .ski-greeting {
+    align-self: center;
+    flex-shrink: 0;
+    margin: .2rem 0 .7rem;
+  }
+  .ski-tip-label { position: absolute; top: .25rem; left: .55rem; }
+  :is(.ski-greeting, .ski-tip-label):is(:hover, :focus-visible) > span {
+    background-size: 100% 100%;
+    color: var(--link-hover-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ski-coat-red { color: var(--berry); }
+  .ski-coat-gold { color: var(--gold); }
+  .ski-coat-blue { color: var(--blue); }
+  .ski-coat-plum { color: var(--plum); }
+  .ski-coat-green { color: var(--fir); }
+  .ski-coat-pink { color: var(--pink); }
+  .ski-coat-teal { color: var(--teal); }
+  .ski-coat-rust { color: var(--rust); }
+  .ski-trail { fill: none; stroke: var(--trail-ink); stroke-linecap: round; stroke-linejoin: round; }
+  .ski-announce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+
+<article class="ski-card">
+  <svg class="ski-frame" aria-hidden="true">
+    <defs>
+      <path id="ski-vine-leaves-a" d="M0 0q3-6 12-8C10-3 5-1 0 0m3 .2c4 .3 8 3 10 6-5 .2-8-1.8-10-6Z"/>
+      <path id="ski-vine-leaves-b" d="M0 0q5-5 12-5-4 5-12 5m4 0c3 .9 7 3.9 7 6.1-3-.1-6.2-2.8-7-6.1Z"/>
+      <path id="ski-vine-leaves-c" d="M0 0c3.5-1.2 4.3-6 11-7-1.5 4-5.1 6.2-11 7m5 .1q3 4 8 4.6c-1.1-3-4.4-4.8-8-4.6Z"/>
+      <path id="ski-vine-leaves-d" d="M0 0C2-1 4-8 10-9 10-4 6-1 0 0Z"/>
+      <path id="ski-vine-leaves-e" d="M0 0q5-3 14-3-6 5-14 3m2 0c3 1.2 4 6 8 8-4 .1-8-2.8-8-8Z"/>
+      <path id="ski-vine-leaves-f" d="M0 0C4 .4 6 2 11 6 7 7 2 4 0 0Z"/>
+    </defs>
+    <path class="ski-frame-stems"/>
+    <g class="ski-frame-leaves"></g>
+  </svg>
+  <div class="ski-stage">
+    <svg class="ski-art" viewBox="0 0 640 760" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="ski-window-glow">
+          <stop stop-color="var(--night-halo)" stop-opacity=".7"/>
+          <stop offset="1" stop-color="var(--night-halo)" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="ski-moon-glow">
+          <stop stop-color="var(--night-sky)" stop-opacity=".32"/>
+          <stop offset="1" stop-color="var(--night-sky)" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ski-star-fade" x2="0" y2="1">
+          <stop offset=".4" stop-color="white"/>
+          <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="ski-star-sky" maskUnits="userSpaceOnUse" x="-1500" y="0" width="3400" height="126">
+          <path d="M-1500 0H1900V126H-1500Z" fill="url(#ski-star-fade)"/>
+          <circle cx="522" cy="49" r="45" fill="black"/>
+        </mask>
+        <linearGradient id="ski-aurora-veil" x2=".18" y2="1">
+          <stop stop-color="#6a73bd" stop-opacity="0"/>
+          <stop offset=".45" stop-color="#7b9ed3" stop-opacity=".12"/>
+          <stop offset=".76" stop-color="#71dcd0" stop-opacity=".44"/>
+          <stop offset=".92" stop-color="#91edbf" stop-opacity=".7"/>
+          <stop offset="1" stop-color="#52bead" stop-opacity=".06"/>
+        </linearGradient>
+        <linearGradient id="ski-aurora-violet" x2=".08" y2="1">
+          <stop stop-color="#aa82cb" stop-opacity="0"/>
+          <stop offset=".74" stop-color="#ce9aeb" stop-opacity=".32"/>
+          <stop offset=".91" stop-color="#8fe7c9" stop-opacity=".56"/>
+          <stop offset="1" stop-color="#73d5ca" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="ski-aurora-top" gradientUnits="userSpaceOnUse" x2="0" y1="0" y2="32">
+          <stop stop-color="white" stop-opacity="0"/>
+          <stop offset="1" stop-color="white"/>
+        </linearGradient>
+        <mask id="ski-aurora-fade" maskUnits="userSpaceOnUse" x="-1800" y="0" width="3730" height="185">
+          <path d="M-1800 0H1930V185H-1800Z" fill="url(#ski-aurora-top)"/>
+        </mask>
+        <filter id="ski-aurora-soft" x="-12%" y="-45%" width="124%" height="190%">
+          <feGaussianBlur stdDeviation="6.5"/>
+        </filter>
+        <filter id="ski-aurora-folds" x="-20%" y="-35%" width="140%" height="170%">
+          <feGaussianBlur stdDeviation="3"/>
+        </filter>
+        <radialGradient id="ski-sun-glow">
+          <stop stop-color="var(--day-sun)" stop-opacity=".45"/>
+          <stop offset="1" stop-color="var(--day-sun)" stop-opacity="0"/>
+        </radialGradient>
+        <g id="ski-cloud" fill="var(--day-cloud)">
+          <path d="M-52 7q10-3 19-4 6-9 18-8 4-8 15-8 10 0 15 7 11-1 16 6 14-1 24 7-19-3-33 0-11 3-30 1-22-2-44-1Z"/>
+          <path d="M-38 13q19-3 29-2 19 2 36 0-10 6-26 5-13-2-39-3Z" opacity=".5"/>
+        </g>
+        <linearGradient id="ski-distant-mountains" x2="0" y2="1">
+          <stop stop-color="var(--terrain-shadow)" stop-opacity=".66"/>
+          <stop offset="1" stop-color="var(--snowfield)" stop-opacity=".38"/>
+        </linearGradient>
+        <linearGradient id="ski-near-mountains" x2="0" y2="1">
+          <stop stop-color="var(--peak-snow)"/>
+          <stop offset="1" stop-color="var(--terrain-shadow)" stop-opacity=".58"/>
+        </linearGradient>
+        <linearGradient id="ski-mountain-face" x2=".82" y2="1">
+          <stop stop-color="var(--terrain-shadow)" stop-opacity=".72"/>
+          <stop offset=".58" stop-color="var(--terrain-shadow)" stop-opacity=".36"/>
+          <stop offset="1" stop-color="var(--terrain-shadow)" stop-opacity=".04"/>
+        </linearGradient>
+        <linearGradient id="ski-bank" x2="0" y2="1">
+          <stop stop-color="var(--bank-ink)" stop-opacity=".28"/>
+          <stop offset=".62" stop-color="var(--bank-ink)" stop-opacity=".18"/>
+          <stop offset="1" stop-color="var(--bank-ink)" stop-opacity=".045"/>
+        </linearGradient>
+        <linearGradient id="ski-drift" x2=".65" y2="1">
+          <stop stop-color="var(--terrain-light)" stop-opacity=".23"/>
+          <stop offset="1" stop-color="var(--terrain-light)" stop-opacity="0"/>
+        </linearGradient>
+        <path id="ski-mountain-range" d="M-1800 265Q-1450 241-1200 163l85-57 39-18 40 28 81 62 30 29 55 18 110-34 75-45 39-16 42 26 50 25 58 47 91 7 90-34 62-58 34-22 33 24 29 23 54 42 59 27 50-20 57-26 35-37 40-18 26 15 31 29 29 21 24 6 28-25 29-47 19-12 25-39 20-14 15 8 15 19 29 12 21 33 23 18 21 20 22 7 23-24 22-13 20-8 20 15 24 27 22 19 33 16 37 15 66-27 39-32 31-21 35-26 26 12 33 25 38 38 60 26 68 12 85-33 66-68 41-16 36 23 45 27 41 34 61 29 64 11 129-39 112-65 205 90V370H-1800Z"/>
+        <clipPath id="ski-mountain-faces"><use href="#ski-mountain-range"/></clipPath>
+        <path id="ski-peak-tip" d="M347 87l2-3 20-14 15 8 8 10-11-3-8 5-12-4-9 4Z"/>
+        <mask id="ski-broken-peak" maskUnits="userSpaceOnUse" x="-1800" y="0" width="3800" height="380">
+          <path d="M-1800 0H2000V380H-1800Z" fill="white"/>
+          <use href="#ski-peak-tip" fill="black"/>
+        </mask>
+        <clipPath id="ski-snow-edge"><use href="#ski-snow-ground"/></clipPath>
+        <g id="ski-tree-spire" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0-35Q2-13 0 4" fill="none" stroke="var(--fir-deep)" stroke-width="1.4"/>
+          <path d="M0-35q-1 7-4 13l3-1q-2 6-6 10l4-1q-2 6-7 11 5-1 10-4 4 4 10 4-5-5-6-10l3 1-5-10 2 1Z" fill="var(--fir-deep)"/>
+          <path d="M0-30q-1 6-3 9m3-2q0 5 4 9m-4-2q-1 5-6 9m6-6q2 4 6 6" fill="none" stroke="var(--fir-light)" stroke-width=".85"/>
+        </g>
+        <g id="ski-tree-fan" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0-29v33" stroke="var(--fir-deep)" stroke-width="1.5"/>
+          <path d="M-1-30q-3 8-8 10 5 1 7-1-4 8-11 9 4 2 9-1-5 8-12 11 8 0 15-5 6 5 15 4-6-3-11-10 4 2 8 1-6-3-10-10l6 2q-5-3-8-10Z" fill="var(--fir)"/>
+          <path d="M-1-26q-2 4-5 5m6-1q2 6 6 7m-7-1q-3 4-8 5m11-1q2 5 9 7m-13-5q-4 5-10 6" fill="none" stroke="var(--fir-light)" stroke-width="1.2"/>
+        </g>
+        <g id="ski-tree-bent" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-4-33Q3-20 1 4" fill="none" stroke="var(--fir-deep)" stroke-width="1.4"/>
+          <path d="M-4-33q1 8-4 14 4 0 6-3-1 8-9 12 4 1 8-2-2 6-11 10 10 2 15-5 5 4 13 5-4-4-9-9l5 1-8-9 4 1Z" fill="var(--fir-deep)"/>
+          <path d="M-4-27q2 4-.5 7m2 1q1 5-5 7m6-3q4 3 7 3m-7-1q-2 6-9 9m10-3q4 4 9 4" fill="none" stroke="var(--fir-light)" stroke-width="1.05"/>
+        </g>
+        <g id="ski-tree-young" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1-23Q0-10 .7 4" fill="none" stroke="var(--fir-deep)" stroke-width="1.3"/>
+          <path d="M1-24q-3 8-7 11l4-1q-4 8-8 10 6 1 11-3 4 3 9 2-4-3-7-8l3 1q-3-6-5-12Z" fill="var(--fir)"/>
+          <path d="M1-17q-1 4-4 6m4 0q2 5 6 5m-7-3-6 4" fill="none" stroke="var(--fir-light)" stroke-width=".85"/>
+        </g>
+        <g id="ski-tree-sparse" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-3 4Q1-11 0-24l2-19" fill="none" stroke="var(--trail-ink)" stroke-width="1.08" opacity=".67"/>
+          <path d="M-2 2q1-8 2-14m0-2 1 3" fill="none" stroke="var(--snow)" stroke-width=".65" opacity=".7"/>
+          <path d="M2-43q1 3-.5 7 2-1 3 0-1 3-4 3-3 1-4-.3 3-.6 5-4Zm-1 10q-4 5-7 5 0 2 6 1 4 1 7-3-4 1-6 0Zm-1 6q3 2 8-.5-1 5-7 5-4 3-8 .5 5-.8 7-5Zm0 5q-3 4-10 5 3 2 8 1 3 1 9-3-3 .7-7-3Zm-1 6q4 0 9-2-2 4-8 5-4 2-8 .8 4-2 7-3.8Z" fill="var(--fir-deep)"/>
+          <path d="m-4-26 4-1m2 5 3-.7m-10 6 5-1" fill="none" stroke="var(--fir-light)" stroke-width="1.02"/>
+          <path d="M-4 4q4 1 12 4" fill="none" stroke="var(--shade)" stroke-width="1.4" opacity=".68"/>
+        </g>
+        <g id="ski-tree-sparse-tall" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 5q-3-15-2-28L1-47" fill="none" stroke="var(--trail-ink)" stroke-width="1.05" opacity=".67"/>
+          <path d="M1-46q2 3 0 7 4 1 4 3-4 1-7-1 2-3 3-9ZM0-37q-2 5-7 5 1 3 7 2 4 2 7-2-4 0-7-5Zm-1 8q5 3 10 0-2 4-10 5-3 1-8-1 6-1 8-4Zm-.2 6q-3 6-11 6 2 3 10 1 5 1 13-4-6 1-12-3Zm0 7q-2 4-10 5 4 3 10 1 4 .2 10-3-6 1-10-3Z" fill="var(--fir)"/>
+          <path d="m-3-34 3-.9m-5 10 5-1m3 7 5-1m-8 6-3 1M0-8l1 9" fill="none" stroke="var(--fir-light)" stroke-width=".98"/>
+          <path d="m1 5 10 3" fill="none" stroke="var(--shade)" stroke-width="1.25"/>
+        </g>
+        <g id="ski-tree-birch" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-1 4Q1-7 1-15q0-7-3-15M0-7q-5-3-8-9m9 1q5-4 7-10M0-20q-3-1-5-5m11 5 4-1" stroke="var(--fir-light)" stroke-width="1.14"/>
+          <path d="M-1-2h2m-1-7h1.6m-1-8 1.2-.2" stroke="var(--fir-deep)" stroke-width="1.1"/>
+        </g>
+        <g id="ski-tree-birch-wind" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-2 4q.5-10 5-18 3-5 9-12M0-6q-4-5-4-11m7 3q2-4 3-11m-1 8q5-1 9-4m-18 8-4-3" stroke="var(--fir-light)" stroke-width="1.12"/>
+          <path d="m-1-2 1 .3m1-7 1.4.2m2-6 1.4.4" stroke="var(--fir-deep)" stroke-width="1.1"/>
+        </g>
+        <g id="ski-boot-print" fill="var(--bank-ink)">
+          <path d="M-.8 2q-1.1-.8-1.05-2.6.1-2 1.15-2.4 1.1-.6 1.9.5.7 1.1.32 2.7-.32 1.25-1.1 1.55Z"/>
+          <path d="M-.85 2.6q.78.35 1.56-.16l-.08 1.07q-.6.63-1.32.25Z"/>
+        </g>
+        <g id="ski-skis" fill="none" stroke-linecap="round">
+          <path d="M-12 2q12 2 22-.8 2-.6 3-2.4M-10 5Q3 6 11 3.3q2-.5 3-2" stroke="var(--shade)" stroke-width="2.4" transform="translate(2 1)"/>
+          <path d="M-12 1q12 1 21-.6 3-.8 4-2.5M-11 4q13 .8 22-1.5 2-.5 3-2" stroke="var(--trim)" stroke-width="1.25"/>
+        </g>
+        <g id="ski-person" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#ski-skis"/>
+          <path d="m-8-10-4 12m19-12 1 12" stroke="var(--track)" stroke-width=".7"/>
+          <path d="m-2-9 5 4-3 5m-3-9-4 4 2 6" fill="none" stroke="var(--pants)" stroke-width="3.1"/>
+          <path d="M-5-15q4-3 8 0l1 6q-5 2-10-1Z" fill="currentColor"/>
+          <path d="m-4-14-4 4m10-4 5 4" stroke="currentColor" stroke-width="3.3"/>
+          <path d="m-4-11 7 .5m-4-5 .3 5" stroke="var(--trim)" stroke-width=".8" opacity=".9"/>
+          <path d="M-2-15q-4 2-8-1l-2-2q5 2 11 0" fill="var(--trim)"/>
+          <path d="M-.5-20q2-2 5 .3l-.3 3q-2 2-4-.4Z" fill="var(--skin)"/>
+          <path d="M-1-19q-1-4 2-5 3-1 4.5 4.2Z" fill="var(--trim)"/>
+          <circle cx="1.4" cy="-24.4" r="1.2" fill="var(--badge)"/>
+          <path d="M-4-14h2v1.5h-2Z" fill="var(--badge)"/>
+          <path d="m1-18.8 2.9.15m-8 17.8-2 .2m7-.5 2-.2m-12 1h2m14 0h2" fill="none" stroke="var(--track)" stroke-width=".8"/>
+          <path d="m-4-12 2-.3m4 .5 1 .3m-13-5 .6.9" fill="none" stroke="var(--snow)" stroke-width=".65" opacity=".75"/>
+          <path d="m-8-10-.8.8m15-1 .6.8" stroke="var(--trim)" stroke-width="1.4"/>
+        </g>
+        <g id="ski-person-tuck" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#ski-skis"/>
+          <path d="m-3-10 6 3-3 7m-4-9-4 4 2 6" stroke="var(--pants)" stroke-width="3.5"/>
+          <path d="M-8-14q4-6 12-3l3 3-4 4q-5 2-10-1Z" fill="currentColor"/>
+          <path d="m-1-15 5 4 5-.7" stroke="currentColor" stroke-width="3.3"/>
+          <path d="M-6-14q5 3 10-.7" stroke="var(--trim)" stroke-width="1"/>
+          <path d="m-3-15 2-.4m-1 1.3 2-.4" stroke="var(--badge)" stroke-width=".7"/>
+          <path d="M4-19q5-3 6 1l-1 3-4 .2Z" fill="var(--skin)"/>
+          <path d="M3-18q0-5 4-5t4 4l-3 2Z" fill="var(--trim)"/>
+          <path d="m7-18 3 .3m-7 7-12 6m17-6-12 9m-3-3 2 .4m-6-4 2 .5" stroke="var(--track)" stroke-width=".9"/>
+          <path d="m-5-13 3 .4m-.2-4 3 .4m-8 6 1.4-.1m13-.8 1.8-.1" stroke="var(--trim)" stroke-width=".95"/>
+          <path d="m-8-.5 3 .1M-.9 0h2.7" stroke="var(--snow)" stroke-width="1"/>
+        </g>
+        <g id="ski-person-board" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-12 2q8 2 22-1l4-2q-1 6-11 7-12 1-15-4Z" fill="var(--trim)"/>
+          <path d="m-2-10-4 5 2 6m4-11 4 5 3 4" fill="none" stroke="var(--pants)" stroke-width="3.6"/>
+          <path d="M-5-16q4-5 9-1l1 8q-5 1-11-1Z" fill="currentColor"/>
+          <path d="m-4-15-7 1m14-2 7 2" fill="none" stroke="currentColor" stroke-width="3.7"/>
+          <path d="m-5-12 9 .3m-8 2 8 .3" stroke="var(--trim)" stroke-width=".9"/>
+          <path d="M-1-16 .3-14.6-1-13.3l-1.3-1.3Z" fill="var(--badge)"/>
+          <path d="M-4-20q-1-4 4-4 4 .5 4 4l-2 3h-5Z" fill="var(--skin)"/>
+          <path d="M-5-20q-2-4 3-5 4-1 6 3l-6 2-1 4q-4-1-2-4Z" fill="var(--trim)"/>
+          <path d="m-11-14-2 .4m23-.4 2 .6" stroke="var(--skin)" stroke-width="1.4"/>
+          <path d="m-2-20 3 .4m-5 20 2-.2m7-.2 2-.3" fill="none" stroke="var(--track)" stroke-width=".8"/>
+          <path d="m-9 3 2 .6m1.2-.4 1.4 .5m11-2 2 .3M0-16l.8 5" fill="none" stroke="var(--snow)" stroke-width=".7" opacity=".85"/>
+        </g>
+        <g id="ski-person-carve" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#ski-skis"/>
+          <path d="m-5-10 3 5 6 4m-8-7-2 5 3 3" stroke="var(--pants)" stroke-width="3.25"/>
+          <path d="M-6-10q-2-4 1-7l5-3 3 4-3 7Z" fill="currentColor"/>
+          <path d="m-3-16-7 5m11-6 5 4 4-2" stroke="currentColor" stroke-width="3"/>
+          <path d="m-11-12-4 8m25-10 5 11m-19-13 3 5" stroke="var(--trim)" stroke-width=".9"/>
+          <circle cx="1" cy="-21.2" r="3" fill="var(--skin)"/>
+          <path d="M-2.3-21q-.5-4 3.3-4 3.5 0 3.3 3.4l-3-.4Z" fill="var(--badge)"/>
+          <path d="m.9-20.5 2.2.3" stroke="var(--track)" stroke-width=".85"/>
+        </g>
+        <g id="ski-person-hop" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-12 5 1 1q2-1 3-3M1 5 13 2q2-.8 3-2" stroke="var(--trim)" stroke-width="1.35"/>
+          <path d="m-2-10-5 4 3 6m4-11 5 5-1 6" stroke="var(--pants)" stroke-width="3.1"/>
+          <path d="M-4-16q4-3 8 0l-1 7-8-1Z" fill="currentColor"/>
+          <path d="m-3-15-6-1-2-5m14 6 6-1 3-4" stroke="currentColor" stroke-width="3.2"/>
+          <path d="m-12-21-2 15m27-14 1 14m-16-9 4 3" stroke="var(--badge)" stroke-width=".85"/>
+          <circle cy="-20.2" r="2.7" fill="var(--skin)"/>
+          <path d="M-3-21q0-4 3-4t3 4Z" fill="var(--trim)"/>
+        </g>
+        <g id="ski-person-board-edge" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-13 3Q-1 7 14-1q1 3-6 6Q-3 11-13 5Z" fill="var(--badge)"/>
+          <path d="m-3-8-5 4 2 7m5-11 7 5 3 2" fill="none" stroke="var(--pants)" stroke-width="3.5"/>
+          <path d="M-6-16q4-2 10 0l2 7q-4 1-11 1Z" fill="currentColor"/>
+          <path d="m-3-15-8 3-3-2m16-1 5 4 5-1" fill="none" stroke="currentColor" stroke-width="3.3"/>
+          <path d="m-5-11 10 1m-9-4 8 1" stroke="var(--trim)" stroke-width=".78"/>
+          <circle cx="-1" cy="-20" r="2.8" fill="var(--skin)"/>
+          <path d="M-4-20q-1-4 3-4 4-1 4 3l-4-.2Z" fill="var(--trim)"/>
+          <path d="M-3-15q-5 1-9-3" fill="none" stroke="var(--badge)" stroke-width="1.2"/>
+        </g>
+        <g id="ski-angel">
+          <path d="M0-4C-15-22-24-14-18-3Q-14 6-2 6L-10 16Q0 23 10 16L2 6Q14 6 18-3C24-14 15-22 0-4Z" fill="var(--shade)" opacity=".6"/>
+          <path d="M-15-12Q-13 0-5 3M15-12Q13 0 5 3M-7 16Q0 19 7 16" fill="none" stroke="var(--snow)" stroke-width="1"/>
+        </g>
+        <g id="ski-chimney-smoke">
+            <ellipse class="ski-smoke" cx="10" cy="-33" rx="2.4" ry="1.55"/>
+            <ellipse class="ski-smoke" cx="11" cy="-36" rx="3.2" ry="1.9"/>
+            <ellipse class="ski-smoke" cx="12" cy="-40" rx="4.4" ry="2.4"/>
+          </g>
+        <g id="ski-cabin" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-22 3q4-3 10-2 5-2 10 0 9-2 21 0l5 2q-5 3-14 2H-17Z" fill="var(--shade)"/>
+          <path d="M-15-14 0-27l14 13 7 1V0l-7 2H-15Z" fill="currentColor" stroke="var(--snow)" stroke-width=".75"/>
+          <path d="m14-14 7 1v13l-7 2Z" fill="var(--bg-color)" opacity=".32"/>
+          <path d="M8-25v-6h4v8m-5-8h6" fill="currentColor" stroke="var(--snow)" stroke-width=".75"/>
+          <use href="#ski-chimney-smoke"/>
+          <path d="M-19-14-2-29q2-2 4 0l17 15-4 1L0-25l-15 12Z" fill="var(--snow)" stroke="var(--snow)" stroke-width=".7"/>
+          <path d="m14-15 9 2-2 2-7-1" fill="var(--snow)"/>
+          <path d="M-13-11h11m5 0h9m-25 5h4m15 0h6m-25 4h10m8 0h7m4-7 4-.3m-4 4 4-.3" fill="none" stroke="var(--bg-color)" stroke-width=".53" opacity=".62"/>
+          <circle cy="-19" r="2.55" fill="var(--fir-deep)" stroke="var(--fir-light)" stroke-width=".8"/>
+          <circle cx=".8" cy="-17.1" r=".65" fill="var(--berry)"/>
+          <ellipse cx="-9" cy="-7" rx="15" ry="12" fill="url(#ski-window-glow)"/>
+          <ellipse cx="9" cy="-7" rx="15" ry="12" fill="url(#ski-window-glow)"/>
+          <path d="M-12-10h6v6h-6Zm18 0h6v6H6Z" fill="light-dark(#f1c879, #ffdc8a)" stroke="var(--snow)" stroke-width=".65"/>
+          <path d="M-9-10v6m-3-3h6m15-3v6m-3-3h6m-13-7v-3m-2 1h4" fill="none" stroke="#6d4d48" stroke-width=".58"/>
+          <path d="M-3 1v-7q3-3 6 0v7Z" fill="var(--bg-color)" stroke="var(--snow)" stroke-width=".62"/>
+          <path d="M-4 2h8m-10 1.8H6m-4-8h.2" fill="none" stroke="var(--snow)" stroke-width=".72"/>
+        </g>
+        <g id="ski-cabin-reverse"><use href="#ski-cabin" transform="scale(-1 1)"/></g>
+        <g id="ski-cabin-tall" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-17 4q12-6 34-1v2l-31 1Z" fill="var(--shade)"/>
+          <path d="M-11 2v-24L1-37l12 15 5 3V1L13 3Z" fill="currentColor" stroke="var(--snow)" stroke-width=".7"/>
+          <path d="m13-22 5 3V1l-5 2Z" fill="var(--bg-color)" opacity=".36"/>
+          <path d="M8-31v-6h4v10" fill="currentColor" stroke="var(--snow)" stroke-width=".7"/>
+          <use href="#ski-chimney-smoke" transform="translate(0 -6)"/>
+          <path d="M-15-21-1-38q2-3 4 0l14 17-4 2L1-34l-12 15Z" fill="var(--snow)"/>
+          <path d="M-9-7h18m-17-7h16m-13-7 6-2 5 2" fill="none" stroke="var(--bg-color)" stroke-width=".7" opacity=".5"/>
+          <ellipse cx="1" cy="-13" rx="21" ry="15" fill="url(#ski-window-glow)"/>
+          <path d="M-8-17h5v6h-5Zm12 0h5v6H4Zm-12 8h5v5h-5Zm12 0h5v5H4Z" fill="#f5cd83" stroke="var(--snow)" stroke-width=".55"/>
+          <path d="M-5.5-17v6m12-6v6m-12 2v5m12-5v5" stroke="#765545" stroke-width=".6"/>
+          <path d="M-2 2v-8h5v8m-9 1h12" fill="var(--bg-color)" stroke="var(--snow)" stroke-width=".7"/>
+        </g>
+        <g id="ski-cabin-lodge" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-24 4q17-4 47-1l-2 3h-40Z" fill="var(--shade)"/>
+          <path d="M-21-12-12-23-3-14l14-3 9 6V1h-41Z" fill="currentColor" stroke="var(--snow)" stroke-width=".72"/>
+          <path d="M7-18v-9h4v10" fill="currentColor" stroke="var(--snow)" stroke-width=".68"/>
+          <use href="#ski-chimney-smoke" transform="translate(-1 4)"/>
+          <path d="m-24-12 11-13q1-1 3 0l11 11-5 1-8-8-9 10Zm19-2 14-6q3-1 5 1l10 8-6 1-7-6-14 6Z" fill="var(--snow)"/>
+          <path d="M-19-4h35m-35-4h36m-18 7h16" fill="none" stroke="var(--bg-color)" stroke-width=".55" opacity=".57"/>
+          <ellipse cx="2" cy="-7" rx="24" ry="12" fill="url(#ski-window-glow)"/>
+          <path d="M-16-9h6v6h-6Zm12 1h6v5h-6Zm12 0h6v5H8Z" fill="#f5cd83" stroke="var(--snow)" stroke-width=".6"/>
+          <path d="M-13-9v6m12-5v5m12-5v5M-9 1v-8h4v8m-13 2h36" fill="none" stroke="#765545" stroke-width=".7"/>
+        </g>
+        <g id="ski-cabin-lodge-reverse"><use href="#ski-cabin-lodge" transform="scale(-1 1)"/></g>
+        <g id="ski-cabin-tall-reverse"><use href="#ski-cabin-tall" transform="scale(-1 1)"/></g>
+        <g id="ski-lift-chair" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-4 0h8M0 1v7q0 3 4 4m-13 1 19 1v10l-19-1Z" stroke="var(--lift-ink)" stroke-width="1.5"/>
+          <path d="m-8 18 17 1m-18 2 18 1m-16 2v4m14-4v4m-14 0 13 .5" stroke="currentColor" stroke-width="1.15"/>
+          <path d="m-9 23 7 3 12-2m-18-11 .2-2m16 3 .2-2" stroke="var(--snow)" stroke-width=".7"/>
+          <circle cx="-2.5" r="1" fill="var(--lift-ink)"/>
+          <circle cx="2.5" r="1" fill="var(--lift-ink)"/>
+        </g>
+        <g id="ski-lift-passenger" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m-2 20 5 2 1 5m1-6 4 2 1 4" fill="none" stroke="var(--blue)" stroke-width="2.7"/>
+          <path d="M-5 15q4-3 8 0l2 6-8 1Z" fill="currentColor"/>
+          <path d="m-1 16 4 2 4 .2" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+          <circle cx="-1" cy="12.2" r="2.25" fill="#e0aa7e"/>
+          <path d="M-3.5 11q1-4 5-1l.3 2Z" fill="var(--gold)"/>
+          <path d="M1 29l12-1.8m-10 4 12-2" fill="none" stroke="var(--gold)" stroke-width="1.1"/>
+        </g>
+        <g id="ski-lost-skis" fill="none" stroke-linecap="round">
+          <path d="M-9 2q7-4 19 0M-6 4q4-2 11-1" stroke="var(--shade)" stroke-width="1.2"/>
+          <path d="M-4 1-8-15q-.5-2 .6-3M2 2l5-14q1-2 2-2.2" stroke="var(--gold)" stroke-width="2"/>
+          <path d="m-6-9 2-.5m8 3 2 .6" stroke="var(--snow)" stroke-width="1.25"/>
+        </g>
+        <g id="ski-broken-sled" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-13 5q11 1 16-1m5 1 3-1 2-3M-10-.5 1-2l-1 2 3-1m4-1 4-.5m-19 3 3 4m14-7 1 6" stroke="var(--gold)" stroke-width="1.35"/>
+          <path d="m-4-2 1.5-2 2 1.5m4 3 1.5 1m3-7 1-1.5" stroke="var(--rust)" stroke-width="1"/>
+          <path d="M-13 7q13-1 24 0" stroke="var(--shade)" stroke-width="1"/>
+        </g>
+        <g id="ski-present" stroke-linejoin="round">
+          <path d="M-4-5 3-6 4 1H-4Z" fill="currentColor"/>
+          <path d="M-4-5 3-6 3-4l-7 1Z" fill="var(--snow)" opacity=".4"/>
+          <path d="M-.3 1v-6.5q-4-3-3.3-3.3 1.4-.8 3.3 3.3 2.4-4 3.4-3.1.8.8-3.4 3.1M-4-2l7.7-.4"
+            fill="none" stroke="var(--gold)" stroke-width=".73" stroke-linecap="round"/>
+        </g>
+        <g id="ski-lost-hat" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-7 1q4-3 5-8 2-4 6-3 3 2 4 6H5q-3 0-4 5Z" fill="var(--berry)"/>
+          <path d="M-8 1q4-2 10 0l-.5 2q-4-1-9 .2Z" fill="var(--snow)"/>
+          <circle cx="8" cy="-4" r="1.8" fill="var(--snow)"/>
+        </g>
+        <g id="ski-dog" fill="none" stroke="#895d42" stroke-linecap="round">
+          <ellipse cx="-2" cy="-5" rx="6" ry="3.5" fill="#a67750" stroke="none"/>
+          <path d="M-7-6q-4-1-5-4m9 5-4 4m6-4 1 4m1-5 4 3m-2-3 4 1" stroke-width="1.7"/>
+          <circle cx="5" cy="-8" r="3.1" fill="#a67750" stroke="none"/>
+          <path d="m4-10-1 4m4-2 2 1" stroke-width="1.6"/>
+          <path d="m2-8 1 3" stroke="var(--berry)" stroke-width="1.5"/>
+        </g>
+        <g id="ski-child" stroke-linecap="round">
+          <path d="M-3-6-5 0m8-6 2 6" stroke="#343044" stroke-width="2.9"/>
+          <path d="M0-14v8m0-7-5 4" stroke="currentColor" stroke-width="4.5"/>
+          <circle cy="-17" r="2.7" fill="#e1ad89"/>
+          <path d="M-3-18q3-6 6 0" fill="currentColor"/>
+          <path d="M-3-14q2 1 5-.2l2 2m-2 3-3 .3" fill="none" stroke="var(--snow)" stroke-width=".75"/>
+          <path d="m-5-.5 1.8-.2m7 .2 2-.1m-5-16h1" fill="none" stroke="var(--track)" stroke-width=".75"/>
+        </g>
+        <g id="ski-grizzly" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-15-7q-3-8 4-10l8-1q5-5 11-2l7 5q4 3 2 7l-5 2-6-2-6 2-7-1-6 2Z"
+            fill="#8e5c46" stroke="#55392f" stroke-width="1.05"/>
+          <path d="M-1-17q4-4 9-3l-1 5-4 5-7 1" fill="#ae7555"/>
+          <path d="m-12-8-3 6 3 1 4-5m2-1 1 5 4 1 3-6m4-1 1 6 4 1 4-6" fill="none" stroke="#684535" stroke-width="3.1"/>
+          <path d="M11-13q7-2 9 3l-2 3-7-1" fill="#b98467" stroke="#684535" stroke-width=".65"/>
+          <circle cx="10" cy="-17" r="1.9" fill="#704938" stroke="#b17b5c" stroke-width=".65"/>
+          <circle cx="14" cy="-12.6" r=".7" fill="#302422"/>
+          <path d="m18-10 1.2.3M-10-13l2-1m4 .2 2-1" fill="none" stroke="#412c28" stroke-width=".8"/>
+        </g>
+        <g id="ski-husky" stroke-linecap="round" stroke-linejoin="round">
+          <g fill="none" stroke-width="1.45">
+            <path d="M-6-6q-1 3-1.9 4.5l-2-.2M4-6q1 2 1.3 4.1l-1.7.4" stroke="#73839b"
+              style="transform-origin: 0 -5px; transform: rotate(var(--dog-back-stride, 0deg))"/>
+            <path d="M-3.7-5.1q.4 2.2-.4 4.1l-2.3.7M6.7-5.7q.1 2 1.6 3.9l2 .2" stroke="#e7ded1"
+              style="transform-origin: 0 -5px; transform: rotate(var(--dog-stride, 0deg))"/>
+          </g>
+          <path d="M-9-6q-6-1-6-6 4 4 8 4l7-1 4-4 1-4 3 4 3-2 .3 4 4 3-2 2-5-.3-5 3-8-1Z"
+            fill="#8996ad" stroke="#43536f" stroke-width=".7"/>
+          <path d="M-8-6q5 2 9 1l5-5 4 2 4 .3-1 1.7-5-.3-5 3-8-1Z" fill="#f3eadc"/>
+          <path d="m4-9 2 5M-7-6l11 .7" fill="none" stroke="var(--berry)" stroke-width="1.25"/>
+          <circle cx="9" cy="-10" r=".65" fill="#273144"/>
+          <circle cx="14" cy="-7.8" r=".65" fill="#273144"/>
+        </g>
+        <g id="ski-penguin" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-6-2q-2-4-.6-10 1-6 5.6-6.5 4-.4 6 4.5 3.5 4.5 2 10.2Q4 0-1 0Z" fill="#363a4c"/>
+          <path d="M-3.6-11q.5-4 3.25-4 3.3-.1 4.6 4 2 2.8 1 6.5Q2-1-2-2q-3-1-2.8-3.5Z" fill="#f5ebd9"/>
+          <path d="M-5-9q-3.5 3-4 5 3 .5 5-2m8-4q4 2.5 4 4.5l-2.2.2" fill="#363a4c"/>
+          <path d="m4.6-13 3 .7-2.9 1.3ZM1-.5 2 1.5l3.5-.4-.5-1.5m-7 0-.3 2.1 3.2-.4-.4-1.4" fill="var(--gold)"/>
+          <circle cx="3" cy="-13.8" r=".62" fill="#383142"/>
+          <path d="M-5.5-10q5 3 10-.1m-8-.3-5.4.2-2-1.8" fill="none" stroke="currentColor" stroke-width="2"/>
+        </g>
+        <g id="ski-penguin-sled" fill="none" stroke="var(--gold)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-15 4q13 1.2 24.5.5 4-.2 6-4M-13 1h24m-20 0v3m13-3v3" stroke-width="1.05"/>
+          <path d="M-13 0q11 1 22-.15" stroke="var(--rust)" stroke-width="1.45"/>
+        </g>
+        <g id="ski-cat" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-16 2q12 2 27-.5 4-.8 5-2.6M-13 5q13 1 28-2 3-.6 4-2.5" fill="none" stroke="var(--gold)" stroke-width="1.25"/>
+          <path d="M-10-8q-7-1-7-8m7 8q-3-6 4-7l12 2 3-3 5 1 1 4-3 3-5-1-4 4-9-.2Z"
+            fill="light-dark(#38333d, #a6a1b4)" stroke="light-dark(#38333d, #a6a1b4)" stroke-width="1.1"/>
+          <path d="m-10-7-2 8m6-7-1 7m9-6 1 6m4-8 1 7" fill="none" stroke="light-dark(#38333d, #a6a1b4)" stroke-width="2"/>
+          <path d="M-7-14q6-.1 12 1l1 7q-6 3-12 .3Z" fill="var(--teal)"/>
+          <path d="m-5-11 1.5 1.7 1.6-1.5 1.4 1.9 1.6-1.7 1.7 1.6" fill="none" stroke="var(--snow)" stroke-width=".85"/>
+          <path d="M8-15l.5-5 3 3 2-2 .5 4Z" fill="light-dark(#38333d, #a6a1b4)"/>
+          <circle cx="12" cy="-13" r=".76" fill="var(--gold)"/>
+          <path d="M7-12q2 4 5 4m-3-.5 4 2" fill="none" stroke="var(--berry)" stroke-width="1.1"/>
+        </g>
+        <g id="ski-tree-sled" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-38 4h29q5 0 6-4M-35 1h27m-22 0v3m16-3v3" fill="none" stroke="var(--gold)" stroke-width="1.38"/>
+          <path d="m-36-4 31-1" fill="none" stroke="var(--rust)" stroke-width="3"/>
+          <path d="M-4-7l-13-8 2 4-13-8 2 6-12-8 2 8-7-4 4 7-4 6 9-3-4 6 13-5-2 4 12-5-1 3Z" fill="var(--fir-deep)" stroke="var(--fir)" stroke-width=".6"/>
+          <path d="m-36-13 16 6m-9-7 12 7m-18-1 6 1m7-7 5 4m-16-5 3 3" fill="none" stroke="var(--fir-light)" stroke-width=".83"/>
+          <path d="m-34-14 5 1m-2 4 3 1m6-3 3 1m-4 6 4-1" fill="none" stroke="var(--snow)" stroke-width=".91"/>
+          <path d="M-33-13q5 9 1 14m11-10q2 6 1 9" fill="none" stroke="var(--gold)" stroke-width=".74"/>
+        </g>
+        <g id="ski-sledder" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-14 2h20q8 0 10-5m-23 5-2-5m12 5 1-5m-15 0 21-1" stroke="var(--gold)" stroke-width="1.7"/>
+          <path d="m-4-9 7-1 5 6m-10-4 4 1 3 4" stroke="var(--blue)" stroke-width="3.4"/>
+          <path d="M-9-17q5-2 7 3l2 5-8 1-2-6Z" fill="currentColor"/>
+          <path d="m-5-15 5 4 5-1m-11-2-5-5" stroke="currentColor" stroke-width="3.3"/>
+          <circle cx="-7" cy="-19" r="2.7" fill="#bf815c"/>
+          <path d="M-10-20q2-5 6-1m-4 3q-4 3-9 1" stroke="var(--snow)" stroke-width="1.5"/>
+        </g>
+        <g id="ski-tube-rider" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="0" cy="0" rx="13" ry="5" fill="var(--teal)" stroke="var(--snow)" stroke-width="1.1"/>
+          <path d="M-8 0q9 4 17-1" fill="none" stroke="var(--snow)" opacity=".6"/>
+          <path d="m-1-3 5-4 7 2m-10 2 6 1 4-3" fill="none" stroke="var(--gold)" stroke-width="3"/>
+          <path d="m-6-9 4 6m-4-5-5-5m7 6 5-5" fill="none" stroke="currentColor" stroke-width="4"/>
+          <circle cx="-7" cy="-12" r="2.7" fill="#e4ad83"/>
+          <path d="M-10-13q1-4 6-2m-6-1-1-1" fill="none" stroke="var(--snow)" stroke-width="1.4"/>
+        </g>
+      </defs>
+      <g class="ski-aurora" mask="url(#ski-aurora-fade)">
+        <g class="ski-aurora-wave" filter="url(#ski-aurora-soft)">
+          <path d="M-820 6C-620-18-536 44-453 38C-331 29-270-16-165-19C-42-25 24 11 112-4C223-18 271-39 336-19C397 4 424 38 511 16C587-3 638-32 755-21C828-12 885 7 964-11C1015-20 1095-41 1218-17C1129 5 1076 46 997 50C921 55 843 27 777 50C708 75 720 117 623 123C500 131 481 71 399 79C316 86 323 130 242 128C135 126 124 70 33 85C-51 96-65 137-141 131C-229 125-253 77-339 85C-416 93-470 124-543 103C-602 85-689 34-820 6Z" fill="url(#ski-aurora-veil)"/>
+          <path d="M-563 39C-439 64-338-24-226-8C-105 10-85 64 4 49C71 39 83 3 172 6C238 8 242 46 308 54C413 67 504 15 595 31C664 44 684 84 765 69C867 50 881 8 1025 43C909 60 901 117 802 130C710 145 680 100 599 98C515 97 448 147 331 134C235 125 231 82 163 87C98 91 89 120 12 120C-77 120-110 77-225 80C-355 84-397 126-563 39Z" fill="url(#ski-aurora-violet)"/>
+        </g>
+        <g class="ski-aurora-wave" fill="url(#ski-aurora-veil)" filter="url(#ski-aurora-folds)" opacity=".55">
+          <path d="M-26 16q-12 55-42 90l32-10q30-31 37-79ZM139 4q2 69 48 106l20 10Q168 72 165 9ZM216-12q5 80 45 132l21-7q-32-63-42-123ZM408 4q-5 45 46 83l26 11q-50-44-47-86ZM657-8q38 43 19 104l-22 15q12-65-18-110ZM779-5q20 21 15 65l18-10q9-24-14-58Z"/>
+        </g>
+      </g>
+      <g mask="url(#ski-star-sky)" fill="none" stroke="var(--night-star)" stroke-linecap="round">
+        <path stroke-width="1.25" opacity="0.45"
+          d="M-1239 113h.01 M-722 64h.01 M-1186 73h.01 M-569 17h.01 M246 121h.01 M1219 72h.01 M-961 8h.01 M-157 37h.01
+            M728 36h.01 M-1074 21h.01 M1869 103h.01 M212 123h.01 M-55 29h.01 M222 102h.01 M-474 53h.01 M120 41h.01 M1408
+            17h.01 M1455 26h.01 M1469 58h.01 M716 56h.01 M1047 70h.01 M1789 42h.01 M1195 94h.01 M-1128 11h.01 M-1289
+            108h.01 M1166 11h.01 M358 56h.01 M-361 16h.01 M-741 122h.01 M575 61h.01 M1347 78h.01 M534 13h.01 M330 52h.01
+            M699 74h.01 M-1384 94h.01 M122 99h.01 M1661 34h.01 M38 8h.01 M1428 121h.01 M323 46h.01 M-548 98h.01 M513
+            7h.01 M1139 104h.01 M1456 63h.01"/>
+        <path stroke-width="2.25" opacity="0.82"
+          d="M894 38h.01 M673 110h.01 M-1077 117h.01 M-1116 103h.01 M1594 75h.01 M587 58h.01 M-852 30h.01 M-474 86h.01
+            M-452 52h.01 M-1341 74h.01 M1692 114h.01 M-973 26h.01 M978 47h.01 M-1086 43h.01 M1094 111h.01 M1469 60h.01
+            M1458 42h.01 M387 42h.01 M1069 93h.01 M1193 79h.01 M1737 58h.01 M403 114h.01 M-1187 64h.01 M687 43h.01
+            M-1223 6h.01 M-633 7h.01 M-1308 24h.01 M-93 24h.01 M-525 70h.01 M1424 6h.01 M1495 115h.01 M-556 40h.01 M1607
+            53h.01 M1625 122h.01 M402 54h.01 M380 26h.01 M-448 51h.01 M1735 8h.01 M-111 114h.01 M1160 76h.01 M162 34h.01
+            M287 38h.01 M242 69h.01 M1855 71h.01 M647 47h.01 M-1241 78h.01 M693 20h.01 M-1315 63h.01 M1568 87h.01 M-1182
+            61h.01 M-683 38h.01 M1212 52h.01 M420 114h.01 M-1266 79h.01 M-1293 106h.01 M-18 37h.01 M-540 109h.01 M1471
+            71h.01 M-21 117h.01 M-80 75h.01 M-1148 113h.01 M-142 58h.01 M689 121h.01 M-310 79h.01 M-1265 106h.01 M812
+            67h.01 M-1317 19h.01 M1601 31h.01 M757 91h.01 M1610 55h.01 M-142 64h.01 M-1091 82h.01 M513 67h.01 M1616
+            77h.01 M-237 34h.01 M-915 62h.01 M1355 120h.01 M691 92h.01 M463 87h.01 M-1179 94h.01 M356 84h.01 M-1010
+            115h.01 M1671 33h.01 M-1416 118h.01 M1074 53h.01 M-1068 114h.01 M506 53h.01 M-968 19h.01 M-578 105h.01 M588
+            50h.01"/>
+        <path stroke-width="3.3" opacity="0.96"
+          d="M671 60h.01 M-1018 69h.01 M566 23h.01 M503 29h.01 M38 62h.01 M1121 81h.01 M1054 17h.01 M1010 20h.01 M1481
+            73h.01 M1737 123h.01 M1066 40h.01 M926 116h.01 M678 76h.01 M-864 37h.01 M-835 23h.01 M-1409 59h.01 M-517
+            64h.01 M-1421 10h.01 M683 82h.01 M1736 114h.01 M1233 92h.01 M1421 66h.01"/>
+        <g stroke-width=".78">
+          <path class="ski-twinkle" d="M104 39v8m-4-4h8m-23 9h.1"/>
+          <path class="ski-twinkle" d="M448 22v9m-4.5-4.5h9m12 11h.1"/>
+          <path class="ski-twinkle" d="M-216 65v7m-3.5-3.5h7m20-7h.1"/>
+          <path class="ski-twinkle" d="M893 42v7m-3.5-3.5h7m-19 15h.1"/>
+          <path class="ski-twinkle" d="M247 32v5m-2.5-2.5h5M669 75v5m-2.5-2.5h5"/>
+          <path class="ski-twinkle" d="M-384 31v6m-3-3h6m15 20h.2M733 16h.2"/>
+          <path class="ski-twinkle" d="M319 55h.2m12-17h.15m3-4h.12M-76 24v6m-3-3h6"/>
+        </g>
+      </g>
+      <g class="ski-day-sun">
+        <circle cx="510" cy="46" r="51" fill="url(#ski-sun-glow)"/>
+        <circle cx="510" cy="46" r="17" fill="var(--day-sun)"/>
+      </g>
+      <g class="ski-cloud-drift">
+        <use href="#ski-cloud" transform="translate(-485 46) scale(.8)"/>
+        <use href="#ski-cloud" transform="translate(-255 73) scale(1.18 .86)"/>
+        <use href="#ski-cloud" transform="translate(109 52) scale(1.12 .85)"/>
+        <use href="#ski-cloud" transform="translate(270 25) scale(.65 .68)"/>
+        <use href="#ski-cloud" transform="translate(574 75) scale(.73 .66)"/>
+        <use href="#ski-cloud" transform="translate(810 55) scale(1.17 .85)"/>
+        <use href="#ski-cloud" transform="translate(1113 82) scale(.83 .68)"/>
+      </g>
+      <circle cx="522" cy="49" r="48" fill="url(#ski-moon-glow)"/>
+      <path d="M530 34q-9 10-3 20 3 5 10 7a17 17 0 1 1-7-27Z" fill="var(--night-sky)"/>
+      <path fill="url(#ski-distant-mountains)"
+        d="M-1800 209Q-1514 202-1405 132l50-25 41 7 36-18q43 14 78 52l58 14 65-7 52-38 69-43 45 19 48 4 35 23 57 15q45 26 111 39l91-12 62-28 37 1 53-26 38 8 36-3 57 47q31 21 75 29
+          C-119 204-80 178-35 145l50-24 29-26 24 1 35-22 37 12 25 18 31 7q57 45 103 52l59-11 28-34 31-16 18-24 31-8 25 12 28-1 30 21 32 11 24 21 43 12Q684 171 731 155
+          l47-13 32-23 41-9 39 1 42-42 28-9 23 16 30-1 31 22 43 12 39 46 43 13q68 29 140-3l48-9 57-30 35 6 60-26 42 27 18 24 42 16L1930 188V350H-1800Z"/>
+      <g id="ski-breakable-range">
+      <use href="#ski-mountain-range" fill="url(#ski-near-mountains)"/>
+      <g clip-path="url(#ski-mountain-faces)">
+        <path fill="url(#ski-mountain-face)"
+          d="M-1076 88l40 28 81 62 30 29 55 18 38 70-96-32-54-49-17-9-22-54-34-28Z
+            M-646 130l42 26 50 25 58 47 91 7 28 52-128-14-31-39-43-20-22-43-32-19Z
+            M-219 121l33 24 29 23 54 42 59 27 48 33-98-24-43-27-34-33-10-24Z
+            M138 136l26 15 31 29 29 21 24 6 15 56-61-22-29-45-19-17Z
+            M369 70l15 8 15 19 29 12 21 33 23 18 21 20 22 7 29 66-58-25-33-10-23-40-24-21-3-27-24-30Z
+            M580 142l20 15 24 27 22 19 33 16 37 15 50 54-104-46-37-17-17-34-18-13Z
+            M887 128l26 12 33 25 38 38 60 26 68 12 30 52-112-34-43-18-33-33-43-26Z
+            M1304 124l36 23 45 27 41 34 61 29 64 11 45 54-133-38-84-36-12-38-28-25Z"/>
+        <path fill="var(--peak-snow)" opacity=".49"
+          d="M369 70l15 8 15 19 29 12-12 2-19-10-4 12-11-11-7 5-9-19-14 12-11 4 8-15Z
+            M138 136l26 15 16 15-13-3-12 4-7-11-17 6-12-1Z
+            M580 142l20 15 24 27-16-2-14-15-5 10-9-6-7-10-15 4Z"/>
+        <path fill="var(--terrain-shadow)" opacity=".27"
+          d="M315 130l-14 32-34 23-14 22 28-15 19-11 11-20ZM368 129l16 37 18 14 26 42-21-28-28-18ZM462 187l21 16 10 24 27 12-18-23-5-17ZM573 185l17 37 19 11 16 19-34-17Z"/>
+        <path fill="var(--terrain-light)" opacity=".34"
+          d="M348 101q-9 24-20 32l-11 14-18 8 23-32 12-11Zm60 39 21 17 14 27-17-14-10-15Zm-258 15 10 15-3 9 16 14-5 4-12-10-8-16Zm416 18 11 13 24 15-17-5-13-10Z"/>
+        <path fill="var(--terrain-shadow)" opacity=".38"
+          d="M387 166l13 10 11 22-12-4-9-11Zm-87 20 13-7-5 13-15 9-9 2Zm268 28 13 4 12 17-14-6-8-8ZM176 215l11 3 7 11-10-2Z"/>
+        <path d="M337 111q-13 12-18 26m76 16q5 8 13 13m37 36 12 7m-288-18 12 12m417 0 15 10m-716-20 15 13m962-20 14 12"
+          fill="none" stroke="var(--terrain-light)" stroke-opacity=".33" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+      </g>
+      <g id="ski-peak-fragment" visibility="hidden">
+        <use href="#ski-peak-tip" fill="var(--peak-snow)"/>
+        <path d="M369 70l15 8 8 10-11-3-8 5 3-9Z" fill="var(--terrain-shadow)" opacity=".76"/>
+        <path d="m345 93-3 3m56-4 4 4m-42-1-2 4" fill="none"
+          stroke="var(--peak-snow)" stroke-width="1.3" stroke-linecap="round"/>
+      </g>
+      <path id="ski-snow-ground" d="M-1800 293C-1465 320-1197 246-915 270C-692 289-486 284-317 258C-186 233-117 244 0 245C143 245 206 264 323 250C453 235 528 240 640 230C807 230 942 270 1108 256C1393 235 1619 269 1930 286V1100H-1800Z"
+        fill="var(--snowfield)"/>
+      <g fill="url(#ski-bank)" clip-path="url(#ski-snow-edge)">
+        <path d="M-1800 310C-1270 261-866 316-580 277C-351 245-231 239 31 278C176 302 269 263 391 266C515 264 567 228 640 241C841 291 1060 245 1287 289L1930 315V395C1603 369 1233 354 974 373C792 386 666 340 521 338C397 328 267 368 159 376C-31 383-211 323-388 345C-785 398-1110 364-1800 416Z"/>
+        <path d="M-1800 410C-1455 378-1040 411-767 361C-589 337-485 388-332 382C-171 377-117 351-6 344C82 338 119 359 168 381C93 365 39 378-24 411C-98 459-219 474-269 506C-359 561-469 657-641 668C-892 686-1056 573-1800 650Z"/>
+        <path d="M1930 363C1553 333 1463 431 1226 393C1011 358 851 391 735 367C619 343 572 344 523 365C612 353 636 420 716 441C847 474 941 497 1044 562C1186 654 1456 610 1930 703Z"/>
+        <path d="M-1800 712C-1340 630-1071 640-832 696C-516 770-310 653-104 658Q-30 657 35 687C-157 698-305 796-580 806L-1800 824ZM679 670C879 695 1008 603 1246 636C1455 665 1605 769 1930 709V823C1597 848 1430 739 1210 746C970 754 825 797 679 670Z"/>
+      </g>
+      <g fill="url(#ski-drift)" clip-path="url(#ski-snow-edge)">
+        <path d="M-1500 406C-948 421-840 379-645 370C-460 362-320 411-171 374C-39 341 80 343 162 377C14 358-106 431-211 442C-370 461-508 412-673 430C-908 452-1009 492-1500 480Z"/>
+        <path d="M525 368C610 357 658 406 758 420C921 445 1019 404 1193 415C1372 426 1486 475 1880 416C1566 500 1456 499 1218 470C1094 455 908 512 759 478C643 451 638 394 525 368Z"/>
+      </g>
+      <g opacity=".53">
+        <!-- Small stands follow the sheltered foothills instead of climbing the faces. -->
+        {% assign distant_firs = "45,247,.32,young|55,245,.45,spire|67,245,.47,bent|101,253,.43,sparse|78,247,.37,fan|88,250,.29,young|286,255,.28,young|298,253,.37,fan|309,252,.48,spire|321,252,.4,bent|331,254,.3,young|574,239,.32,young|584,236,.43,fan|594,235,.51,spire|604,236,.38,bent|-311,252,.32,young|-302,249,.43,bent|-290,248,.51,spire|-279,249,.43,fan|-268,252,.33,young|703,236,.33,young|714,237,.43,fan|727,239,.47,spire|737,241,.36,bent|747,244,.3,young" | split: "|" %}
+        {% for fir in distant_firs %}
+          {% assign position = fir | split: "," %}
+          <use href="#ski-tree-{{ position[3] }}" transform="translate({{ position[0] }} {{ position[1] }}) scale({{ position[2] }})"/>
+        {% endfor %}
+      </g>
+      <g class="ski-outskirts">
+        {% assign outer_firs = "-367,539,.71,young|-351,530,.93,fan|-332,526,1.24,spire|-313,532,.9,bent|-299,541,.73,young|714,581,.8,bent|748,567,1.05,sparse-tall|781,558,1.16,fan|941,602,.89,spire|965,614,.69,young" | split: "|" %}
+        {% for fir in outer_firs %}
+          {% assign position = fir | split: "," %}
+          <use href="#ski-tree-{{ position[3] }}" transform="translate({{ position[0] }} {{ position[1] }}) scale({{ position[2] }})"/>
+        {% endfor %}
+        <use href="#ski-cabin-lodge" class="ski-coat-gold" transform="translate(-235 280) scale(.88)"/>
+        <use href="#ski-cabin-tall-reverse" class="ski-coat-plum" transform="translate(-143 270) scale(.73)"/>
+        <use href="#ski-cabin-reverse" class="ski-coat-teal" transform="translate(832 281) scale(.93)"/>
+        <use href="#ski-cabin-tall" class="ski-coat-rust" transform="translate(965 295) scale(.77)"/>
+      </g>
+      <g>
+        <use href="#ski-tree-birch" transform="translate(65 753) scale(.9)"/>
+        <use href="#ski-tree-birch-wind" transform="translate(588 736) scale(1.05)"/>
+        <use href="#ski-tree-birch" class="ski-outskirts" transform="translate(-212 620) scale(.93)"/>
+        <use href="#ski-tree-birch-wind" class="ski-outskirts" transform="translate(926 593) scale(1.05)"/>
+        {% assign firs = "7,741,.77,young|26,728,1.02,bent|47,744,1.07,fan|614,745,.79,young|638,737,1.02,spire|15,525,.63,young|28,518,.82,sparse|43,515,.74,spire|605,529,.71,young|618,526,.83,fan|650,517,.73,sparse-tall|633,533,.65,bent" | split: "|" %}
+        {% for fir in firs %}
+          {% assign position = fir | split: "," %}
+          <use href="#ski-tree-{{ position[3] }}" transform="translate({{ position[0] }} {{ position[1] }}) scale({{ position[2] }})"/>
+        {% endfor %}
+        <use href="#ski-cabin-reverse" class="ski-coat-red" transform="translate(32 281) scale(.84)"/>
+        <use href="#ski-cabin-tall" class="ski-coat-gold" transform="translate(180 280) scale(.59)"/>
+        <use href="#ski-cabin-lodge-reverse" class="ski-coat-blue" transform="translate(255 282) scale(.78)"/>
+        <use href="#ski-cabin-tall-reverse" class="ski-coat-plum" transform="translate(445 271) scale(.86)"/>
+        <use href="#ski-cabin-lodge" class="ski-coat-red" transform="translate(620 284) scale(.63)"/>
+        <g stroke="var(--lift-ink)" fill="none" stroke-width="1.45" opacity=".82">
+          <path id="ski-lift-loop" d="M374 296C461 298 514 200 624 166Q632 164 632 170Q632 175 626 177C526 211 470 309 376 309Q366 309 366 303Q366 296 374 296Z"/>
+          <path d="M373 298v43m105-94v37m99-98v32m-210 123h13m92-57h12m87-66h12"/>
+          <g id="ski-upper-terminal" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M620 172v30m8-27v29m-11-2 14 2m-11-14 8 7m0-9-8 6"/>
+            <path d="M615 172l4-7 8-2 6 3m-18 6 4 4 9-1 5-4" stroke-width="1.2"/>
+            <circle cx="626" cy="170" r="3.4" fill="var(--snowfield)" stroke-width="1"/>
+            <path d="M622.6 170h6.8m-3.4-3.4v6.8m-13 33q10-5 20 1" stroke-width=".75"/>
+          </g>
+          <path d="m368 301 5 4 6-4m94-49 5 4 6-4m87-62 6 4 6-4m-207 146-3-5-3 5m111-58-3-5-3 5m105-64-3-5-3 5"
+            stroke-width=".9" stroke-linecap="round"/>
+        </g>
+        <g id="ski-lift-chairs"></g>
+      </g>
+      <g>
+        <use href="#ski-lost-skis" transform="translate(282 408) rotate(-12)"/>
+        <use href="#ski-lost-skis" transform="translate(604 487) scale(.75)"/>
+        <use href="#ski-broken-sled" transform="translate(70 683) rotate(-8)"/>
+        <use href="#ski-broken-sled" class="ski-outskirts" transform="translate(921 638) rotate(9)"/>
+      </g>
+      <g id="ski-footprints" opacity=".45"></g>
+      <g id="ski-vignettes"></g>
+      <g id="ski-writing"></g>
+    </svg>
+    <button class="ski-tip-label" type="button"><span>tip the iceberg</span></button>
+    <button class="ski-spot ski-break-peak" type="button" style="--x:57.66%;--y:10.4%"
+      aria-label="Break off the mountain tip and play all animations" title="Break off the mountain tip"></button>
+    <button class="ski-spot" type="button" data-scene="couple" style="--x:25%;--y:42.1%" aria-label="Play the couple skiing together"></button>
+    <button class="ski-spot" type="button" data-scene="kids" style="--x:75%;--y:41.45%" aria-label="Play the kids bumping into each other"></button>
+    <button class="ski-spot" type="button" data-scene="lesson" style="--x:13.3%;--y:52.3%" aria-label="Play the kids skiing in single file"></button>
+    <button class="ski-spot" type="button" data-scene="pro" style="--x:55.47%;--y:47.37%" aria-label="Play the skier flipping into the snow"></button>
+    <button class="ski-spot" type="button" data-scene="angels" style="--x:77.34%;--y:62.5%" aria-label="Play the snow angel makers"></button>
+    <button class="ski-spot" type="button" data-scene="stuck" style="--x:46%;--y:64%" aria-label="Play the boy stuck in the snow"></button>
+    <button class="ski-spot" type="button" data-scene="dog" style="--x:16%;--y:49.5%" aria-label="Play the dog chasing its owner"></button>
+    <button class="ski-spot" type="button" data-scene="snowballs" style="--x:87%;--y:53%" aria-label="Play the snowball fight"></button>
+  </div>
+  <button class="ski-greeting" type="button"><span>jingle all the way</span></button>
+  <span class="ski-announce" role="status" lang="en"></span>
+  <noscript><p lang="en">Merry Christmas.</p></noscript>
+</article>
+
+<script>
+(() => {
+  const svg = document.querySelector('.ski-art');
+  const vignettes = svg.querySelector('#ski-vignettes');
+  const writing = svg.querySelector('#ski-writing');
+  const greetingButton = document.querySelector('.ski-greeting');
+  const announcement = document.querySelector('.ski-announce');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const namespace = 'http://www.w3.org/2000/svg';
+
+  function draw(parent, tag, attributes) {
+    const element = document.createElementNS(namespace, tag);
+    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+    parent.append(element);
+    return element;
+  }
+
+  const frame = document.querySelector('.ski-frame');
+  const frameLine = frame.querySelector('.ski-frame-stems');
+  const frameLeaves = frame.querySelector('.ski-frame-leaves');
+
+  function layOutFrame() {
+    const width = frame.clientWidth;
+    const height = frame.clientHeight;
+    if (!width || !height) return;
+    frame.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    frameLeaves.replaceChildren();
+    const branches = [
+      ['d', 15, -15, .88, .92], ['b', 19, 6, 1.13, .88], ['f', 22, 13, .78, 1.08],
+      ['a', 14, -13, .95, 1.02], ['c', 19, 5, 1.11, .87], [null, 13, 0, 1, 1],
+      ['e', 23, -10, 1.12, 1.07], ['d', 13, 10, .82, 1.04], ['c', 16, 15, 1.03, .95],
+      ['f', 20, -3, 1.01, .77], ['b', 16, -15, .88, 1.06], ['e', 24, 2, 1.02, .9],
+      ['a', 17, 12, 1.09, 1.08], [null, 11, 0, 1, 1], ['d', 16, -8, 1.03, .8],
+      ['c', 23, -16, .87, 1.01], ['f', 12, 9, .74, .96], ['b', 20, 0, 1.12, 1.05]
+    ];
+    const stems = [];
+    for (const [baseline, direction] of [[14, 1], [height - 14, -1]]) {
+      const stemY = x => baseline + direction * (Math.sin(x / 41) * 1.1 + Math.sin((x + 31 * direction) / 87) * 1.45);
+      let stem = `M-10 ${stemY(-10)}`;
+      for (let x = -10; x < width + 10; x += 14) {
+        stem += `Q${x + 7} ${stemY(x + 7)} ${x + 14} ${stemY(x + 14)}`;
+      }
+      stems.push(stem);
+      for (let x = direction > 0 ? -4 : -9, index = direction > 0 ? 0 : 8; x < width + 3; index++) {
+        const [leaf, gap, tilt, stretch, rise] = branches[index % branches.length];
+        if (leaf) {
+          draw(frameLeaves, 'use', {
+            href: '#ski-vine-leaves-' + leaf,
+            'stroke-width': index % 3 === 0 ? .82 : 1.04,
+            transform: `translate(${x} ${stemY(x)}) rotate(${tilt * direction}) scale(${stretch} ${rise * direction})`
+          });
+        }
+        x += gap;
+      }
+    }
+    frameLine.setAttribute('d', stems.join(' '));
+  }
+  new ResizeObserver(layOutFrame).observe(frame);
+  layOutFrame();
+
+  const footprints = svg.querySelector('#ski-footprints');
+  const footpaths = [
+    ['M21 298q23 2 30 19t39 22', 1],
+    ['M167 287q9 10 26 13t33 17', .8],
+    ['M615 288q-13 9-23 9t-23 12', .88],
+    ['M89 646q15 7 14 18t19 15', .87],
+    ['M-185 305q15 14 30 17t34 6', .94],
+    ['M755 476q22 4 38 23t36 18', 1.05]
+  ];
+  for (const [pathIndex, [route, scale]] of footpaths.entries()) {
+    const guide = draw(footprints, 'path', { d: route, fill: 'none' });
+    const length = guide.getTotalLength();
+    for (let distance = 4, index = 0; distance < length; distance += 7.5, index++) {
+      const point = guide.getPointAtLength(distance);
+      const ahead = guide.getPointAtLength(Math.min(length, distance + 1));
+      const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x);
+      const side = index % 2 === 0 ? 2.2 : -2.2;
+      const x = point.x - Math.sin(angle) * side;
+      const y = point.y + Math.cos(angle) * side;
+      const turn = pathIndex === 0 && index === 5 ? 56 : 0;
+      draw(footprints, 'use', {
+        href: '#ski-boot-print',
+        transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(angle * 180 / Math.PI + 90 + side * 3 + turn).toFixed(1)}) scale(${scale})`
+      });
+    }
+    guide.remove();
+  }
+
+  const outfits = {
+    red: ['tuck', 'var(--gold)', 'var(--blue)', '#c78c67'],
+    blue: ['upright', 'var(--rust)', 'var(--plum)', '#a96d50'],
+    green: ['upright', 'var(--pink)', 'var(--blue)', '#e4b38c'],
+    gold: ['upright', 'var(--teal)', '#3f3a4c', '#bd805a'],
+    plum: ['upright', 'var(--gold)', 'var(--teal)', '#e4ad83'],
+    pink: ['upright', 'var(--berry)', 'var(--plum)', '#9e6147'],
+    teal: ['tuck', 'var(--pink)', '#38435b', '#e5ac86'],
+    rust: ['upright', 'var(--blue)', 'var(--fir)', '#ba7b52']
+  };
+
+  let skierNumber = 0;
+  const winterAccents = ['#ecdfbd', 'var(--gold)', 'var(--pink)', 'var(--teal)', 'var(--rust)', 'var(--fir-light)'];
+
+  function skier(parent, coat, scale = 1, stance) {
+    const [pose, trim, pants, skin] = outfits[coat];
+    const number = skierNumber++;
+    const accent = winterAccents[number % winterAccents.length];
+    const shade = 13 + number % 6 * 5;
+    const figure = draw(parent, 'g', {
+      style: `--trim:color-mix(in srgb,${trim},${accent} ${shade + 20}%);--pants:color-mix(in srgb,${pants},${accent} ${shade}%);--skin:${skin};--badge:${accent}`
+    });
+    const poses = {
+      upright: '#ski-person', tuck: '#ski-person-tuck', carve: '#ski-person-carve',
+      hop: '#ski-person-hop', board: '#ski-person-board', edge: '#ski-person-board-edge'
+    };
+    draw(figure, 'use', {
+      href: poses[stance ?? pose],
+      class: 'ski-coat-' + coat,
+      transform: `scale(${scale})`
+    });
+    return figure;
+  }
+
+  function place(figure, x, y, angle = 0) {
+    figure.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
+  }
+
+  const skierFacing = new WeakMap();
+  function orientSkier(figure, trail, fraction, scale, lean = 0, lift = 0) {
+    const before = trail.pointAt(Math.max(0, fraction - .023));
+    const after = trail.pointAt(Math.min(1, fraction + .023));
+    const horizontal = after.x - before.x;
+    const previous = skierFacing.get(figure) ?? 1;
+    const facing = Math.abs(horizontal) > .8 ? Math.sign(horizontal) : previous;
+    skierFacing.set(figure, facing);
+    const tilt = 8 * Math.atan2(after.y - before.y, Math.max(4, Math.abs(horizontal)));
+    figure.firstElementChild.setAttribute('transform',
+      `translate(0 ${-lift}) rotate(${facing * (tilt + lean)}) scale(${facing * scale} ${scale})`);
+  }
+
+  function progress(duration, update, finish) {
+    if (reducedMotion.matches) {
+      update(1);
+      finish();
+      return;
+    }
+    let start;
+    function frame(now) {
+      start ??= now;
+      const fraction = Math.min(1, (now - start) / duration);
+      const eased = fraction * fraction * (3 - 2 * fraction);
+      update(.24 * fraction + .76 * eased);
+      if (fraction < 1) requestAnimationFrame(frame);
+      else finish();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function track(parent, route, width, opacity) {
+    const line = draw(parent, 'path', { d: route, class: 'ski-trail', 'stroke-width': width, opacity });
+    const length = line.getTotalLength();
+    line.style.strokeDasharray = length + ' ' + length;
+    line.style.strokeDashoffset = length;
+    line.style.visibility = 'hidden';
+    return {
+      length,
+      pointAt: fraction => line.getPointAtLength(fraction * length),
+      update(fraction, figure) {
+        const distance = fraction * length;
+        line.style.strokeDashoffset = length - distance;
+        line.style.visibility = fraction > 0 ? 'visible' : 'hidden';
+        if (figure) {
+          const point = line.getPointAtLength(distance);
+          place(figure, point.x, point.y);
+        }
+      }
+    };
+  }
+
+  function angel(parent, x, y, angle, coat) {
+    const figure = draw(parent, 'g', { class: 'ski-coat-' + coat });
+    place(figure, x, y, angle);
+    const imprint = draw(figure, 'use', { href: '#ski-angel', opacity: '.22' });
+    const limbs = [
+      ['M0-5-11-3', -45], ['M0-5 11-3', 45],
+      ['M-1 3-4 13', 24], ['M1 3 4 13', -24]
+    ].map(([d, sweep], index) => ({
+      sweep,
+      limb: draw(figure, 'path', {
+        d, fill: 'none', stroke: index < 2 ? 'currentColor' : 'var(--snow)',
+        'stroke-width': 3.6, 'stroke-linecap': 'round'
+      })
+    }));
+    draw(figure, 'path', { d: 'M-4-8Q0-10 4-8L3 5H-3Z', fill: 'currentColor' });
+    draw(figure, 'circle', { cy: -11, r: 2.8, fill: '#e1ad89' });
+    draw(figure, 'path', { d: 'M-3-12q3-6 6 0Z', fill: 'currentColor' });
+    return fraction => {
+      const reach = fraction === 1 ? .85 : (1 - Math.cos(fraction * Math.PI * 6)) / 2;
+      for (const { limb, sweep } of limbs) limb.setAttribute('transform', `rotate(${reach * sweep})`);
+      imprint.setAttribute('opacity', .22 + .78 * fraction);
+    };
+  }
+
+  const scenes = {
+    couple: {
+      duration: 2350,
+      riders: [
+        ['red', 'M151 319q-38 15-9 31t34 30q-4 10-26 17', .86],
+        ['blue', 'M169 323q-37 15-8 31t34 30q-4 10-26 17', .86]
+      ]
+    },
+    kids: {
+      duration: 1750,
+      riders: [
+        ['gold', 'M468 315q-35 17-11 36q15 13 31 15', .76],
+        ['plum', 'M493 317q34 18 9 38q-7 7-14 11', .76]
+      ]
+    },
+    lesson: {
+      duration: 4400,
+      riders: [['green', null, .9], ['gold', null, .65], ['red', null, .67],
+        ['pink', null, .66], ['blue', null, .64]],
+      route: 'M43 367C46 390 100 384 104 411S37 435 45 462 106 471 115 490 146 510 179 511'
+    },
+    dog: {
+      duration: 2550,
+      riders: [['green', 'M111 379q44 4 57 28t56 30', .86]]
+    },
+    pro: {
+      duration: 3250,
+      riders: [['blue', 'M355 364q57 2 51 27t-54 26q-51 0-27 29t67 6', 1]]
+    }
+  };
+
+  function snowLanding(group) {
+    const drift = draw(group, 'path', {
+      d: 'M-13 2Q-9-5-2-2 3-8 9-3 16-3 17 2 3 8-13 2Z',
+      fill: 'color-mix(in srgb, var(--snowfield) 88%, var(--snow))',
+      stroke: 'var(--shade)', 'stroke-width': .8, opacity: 0
+    });
+    const powder = [[-19, -11], [-13, -16], [-7, -12], [1, -19], [8, -15], [14, -9], [21, -10]]
+      .map(([x, y], index) => ({
+        x, y, dot: draw(group, 'circle', {
+          r: index % 2 ? 1.15 : 1.65, fill: 'var(--snow)', opacity: 0
+        })
+      }));
+    return (x, y, impact) => {
+      place(drift, x, y);
+      drift.setAttribute('opacity', Math.min(1, impact * 3));
+      const bloom = Math.sqrt(impact);
+      for (const { x: dx, y: dy, dot } of powder) {
+        place(dot, x + dx * bloom, y + dy * bloom + 5 * impact * impact);
+        dot.setAttribute('opacity', Math.min(1, impact * 6) * (1 - impact));
+      }
+    };
+  }
+
+  function stuckInSnow(group) {
+    const drift = draw(group, 'g', { transform: 'translate(294 493) scale(.68)' });
+    draw(drift, 'path', {
+      d: 'M-27 2q10-5 16-4m16-8q11-2 22 5m-53 6q4 9 22 9 20 0 34-9',
+      fill: 'none', stroke: 'var(--shade)', 'stroke-width': 1.2, 'stroke-linecap': 'round'
+    });
+    const kid = draw(drift, 'g', { class: 'ski-coat-teal' });
+    draw(kid, 'path', {
+      d: 'M-6 1q-3-7 2-12 6-2 10 3L9 2Z', fill: 'currentColor'
+    });
+    draw(kid, 'path', {
+      d: 'M-5-8q-5 1-10-3l-2-4m23 6q4 5 10 1l2-3',
+      fill: 'none', stroke: 'currentColor', 'stroke-width': 4, 'stroke-linecap': 'round'
+    });
+    draw(kid, 'path', {
+      d: 'M-18-15l-1-2m36 6 2-3M-3-10q6 3 10-1m-3 1q4 4 8 2',
+      fill: 'none', stroke: 'var(--gold)', 'stroke-width': 2.6, 'stroke-linecap': 'round'
+    });
+    draw(kid, 'ellipse', { cx: 1, cy: -14, rx: 4.3, ry: 4.1, fill: '#d99872' });
+    draw(kid, 'path', { d: 'M-4-15q-1-8 5-7 5-1 6 5l-5-1Z', fill: 'var(--berry)' });
+    draw(kid, 'circle', { cx: 1.3, cy: -22.5, r: 1.5, fill: 'var(--gold)' });
+    draw(kid, 'path', { d: 'M-.5-15h.3m3-.2h.3m-2 2.5q1-.8 2 0', fill: 'none', stroke: '#5b3936', 'stroke-linecap': 'round' });
+    draw(drift, 'path', {
+      d: 'M-25 2q9-8 18-1 6-6 16-2 8-4 16-1-4 8-20 9-22 2-30-5Z',
+      fill: 'var(--snowfield)', stroke: 'var(--trail-ink)', 'stroke-width': 1.2, 'stroke-linejoin': 'round'
+    });
+    const flakes = draw(drift, 'path', {
+      d: 'M-22-16l-3-3m9-3-2-4m27 1 2-3m8 7 4-2',
+      class: 'ski-trail', 'stroke-width': 1.4
+    });
+    return fraction => {
+      const wiggle = Math.sin(fraction * Math.PI * 8) * Math.sin(fraction * Math.PI);
+      place(kid, 2.5 * wiggle, -2.2 * Math.abs(wiggle), 13 * wiggle);
+      flakes.setAttribute('opacity', .85 * Math.abs(wiggle));
+    };
+  }
+
+  function snowballFight(group) {
+    const children = [538, 576].map((x, index) => {
+      const child = draw(group, 'g', { class: index ? 'ski-coat-blue' : 'ski-coat-red' });
+      child.setAttribute('transform', `translate(${x} ${406 + index * 4}) scale(${index ? -1 : 1} 1)`);
+      draw(child, 'use', { href: '#ski-child' });
+      return draw(child, 'path', {
+        d: 'M0-13l8-1', stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round'
+      });
+    });
+    const ball = draw(group, 'circle', { r: 2.7, fill: 'var(--snow)', stroke: 'var(--track)', 'stroke-width': .75 });
+    return fraction => {
+      const flight = (fraction * 4) % 1;
+      const reverse = Math.floor(fraction * 4) % 2;
+      children.forEach((arm, index) => {
+        const pitch = index === reverse ? -38 * Math.sin(flight * Math.PI) : 0;
+        arm.setAttribute('transform', `rotate(${pitch} 0 -13)`);
+      });
+      ball.setAttribute('cx', reverse ? 568 - 22 * flight : 546 + 22 * flight);
+      ball.setAttribute('cy', 393 - 58 * flight * (1 - flight));
+      ball.setAttribute('opacity', fraction > 0 && fraction < 1 ? 1 : 0);
+    };
+  }
+
+  const extraSkiers = [
+    [238, 314, 'pink', 'q-28 7-35 28t-33 25', 'carve', 'board'],
+    [250, 386, 'rust', 'q18 12 39 13t42 37', 'wedges'],
+    [303, 292, 'gold', 'q20 9 39 9t22 22', 'carve', 'edge'],
+    [420, 410, 'green', 'q-38 3-40 17t-36 13', 'hop'],
+    [588, 351, 'plum', 'q-27 14-39 13t-44 34', 'tuck'],
+    [202, 504, 'teal', 'q26 5 31 19t32 18', 'tuck'],
+    [379, 514, 'pink', 'q-25 10-33 24t-30 13', 'carve', 'carve'],
+    [167, 435, 'rust', 'q23 13 11 28t33 17', 'wedges'],
+    [526, 448, 'teal', 'q32 5 28 19t24 21', 'carve', 'edge']
+  ];
+  const characterScenes = {
+    sled: { label: 'Play the wooden sled rider', x: 60, y: 571, spread: -.91, duration: 1900,
+      animate: group => slidingCharacter(group, '#ski-sledder', 'red', 'M60 578q-22 19-18 42t9 28') },
+    tube: { label: 'Play the rider in the snow tube', x: 603, y: 536, spread: .93, duration: 2200,
+      animate: group => slidingCharacter(group, '#ski-tube-rider', 'pink', 'M603 542q19 13 16 33t5 30', 10) },
+    grizzly: { label: 'Play the grizzly chasing a skier', x: 203, y: 466, spread: -.36, duration: 3100,
+      animate: grizzlyChase },
+    huskies: { label: 'Play the huskies pulling a kid on a sled', x: 508, y: 593, spread: .31, duration: 3300,
+      animate: huskySled },
+    roller: { label: 'Play the kid rolling a snowball', x: 317, y: 431, spread: -.08, duration: 2700,
+      animate: rollSnowball },
+    penguins: { label: 'Play the penguins on sleds', x: 119, y: 603, spread: -.72, wideDrop: 52, duration: 3100,
+      animate: penguinSleds },
+    cat: { label: 'Play the cat skiing in a sweater', x: 106, y: 535, spread: -.12, duration: 2350,
+      animate: group => slidingCharacter(group, '#ski-cat', 'teal', 'M106 542q13 9 27 14t24 20', 8) },
+    treeSled: { label: 'Play the person pulling a Christmas tree', x: 246, y: 716, spread: -.46, duration: 3500,
+      animate: pullTree },
+    santa: { label: 'Play Santa’s boots in the snow', x: 437, y: 508, spread: .04, duration: 2250,
+      animate: santaBoots },
+    reindeer: { label: 'Play the reindeer looking for Santa', x: 340, y: 477, spread: -.24, duration: 2900,
+      animate: lostReindeer },
+    snowman: { label: 'Play the kids building a snowman', x: 587, y: 672, spread: .59, duration: 2100,
+      animate: buildSnowman }
+  };
+
+  function slidingCharacter(group, drawing, coat, route, spin = 0) {
+    const trail = track(group, route, 1.5, .36);
+    const person = draw(group, 'use', { href: drawing, class: 'ski-coat-' + coat });
+    return fraction => {
+      const point = trail.pointAt(fraction);
+      trail.update(fraction);
+      place(person, point.x, point.y, spin * Math.sin(fraction * Math.PI * 3));
+    };
+  }
+
+  function grizzlyChase(group) {
+    const run = track(group, 'M222 473q15 2 21 8t13 4', 1.3, .34);
+    const chase = track(group, 'M187 467q13-1 24 7t16 5', 1, 0);
+    const rider = skier(group, 'rust', .88);
+    const bear = draw(group, 'use', { href: '#ski-grizzly' });
+    return fraction => {
+      const point = chase.pointAt(fraction);
+      const stride = Math.sin(fraction * Math.PI * 16) * Math.sin(fraction * Math.PI);
+      run.update(fraction, rider);
+      orientSkier(rider, run, fraction, .88);
+      place(bear, point.x, point.y - 3 * Math.abs(stride), stride * 7);
+    };
+  }
+
+  function huskySled(group) {
+    const run = track(group, 'M476 599q24-7 36 4t17 18', 1.4, .38);
+    const harness = draw(group, 'path', {
+      fill: 'none', stroke: 'var(--snow)', 'stroke-width': .85, 'stroke-linecap': 'round'
+    });
+    const sled = draw(group, 'use', { href: '#ski-sledder', class: 'ski-coat-plum' });
+    const dogs = [0, 1].map(() => draw(group, 'use', { href: '#ski-husky' }));
+    return fraction => {
+      const { x, y } = run.pointAt(fraction);
+      const stride = Math.sin(fraction * Math.PI * 18) * Math.sin(fraction * Math.PI);
+      run.update(fraction);
+      place(sled, x, y, 3 * stride);
+      place(dogs[0], x + 44, y - 7 - 2.6 * Math.abs(stride), 6 * stride);
+      place(dogs[1], x + 35, y + 3 - 2.6 * Math.abs(stride), -6 * stride);
+      dogs.forEach((dog, index) => {
+        const step = (index ? -1 : 1) * stride * 22;
+        dog.style.setProperty('--dog-stride', step + 'deg');
+        dog.style.setProperty('--dog-back-stride', -step + 'deg');
+      });
+      harness.setAttribute('d', `M${x + 13} ${y - 2}L${x + 23} ${y - 3}L${x + 35} ${y - 12 - 2.6 * Math.abs(stride)}M${x + 23} ${y - 3}L${x + 26} ${y - 2 - 2.6 * Math.abs(stride)}`);
+    };
+  }
+
+  function rollSnowball(group) {
+    const child = draw(group, 'g', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const boots = draw(child, 'path', { fill: 'none', stroke: 'var(--blue)', 'stroke-width': 3.25 });
+    draw(child, 'path', {
+      d: 'M-6-7q1-7 7-9l5 4-2 4-5 5Z', fill: 'var(--teal)'
+    });
+    draw(child, 'path', { d: 'm2-13 4 4 5 1', fill: 'none', stroke: 'var(--teal)', 'stroke-width': 3.2 });
+    draw(child, 'path', { d: 'm1-13-6 1-4 3m19 1h1', fill: 'none', stroke: 'var(--gold)', 'stroke-width': 1.9 });
+    draw(child, 'circle', { cx: 4, cy: -17, r: 2.8, fill: '#b77c5e' });
+    draw(child, 'path', { d: 'M1-17q-.5-4 2.5-4 3.3-.4 4.2 3Z', fill: 'var(--berry)' });
+    draw(child, 'circle', { cx: 3, cy: -21.4, r: 1.2, fill: 'var(--gold)' });
+    const ball = draw(group, 'g', {});
+    const snow = draw(ball, 'circle', {
+      r: 7.5, fill: 'color-mix(in srgb, var(--snow) 45%, var(--bg-color))',
+      stroke: 'var(--trail-ink)', 'stroke-width': .65
+    });
+    draw(ball, 'path', {
+      d: 'M-5-1q3-4 6-3m1 8q2-.5 3-2', fill: 'none', stroke: 'var(--snow)',
+      'stroke-linecap': 'round', 'stroke-width': 1
+    });
+    return fraction => {
+      const stride = Math.sin(fraction * Math.PI * 8);
+      const x = 310 + 26 * fraction;
+      const y = 439 + 8 * fraction;
+      const radius = 7.5 + 2 * fraction;
+      place(child, x, y - .9 * Math.abs(stride), 3 * stride);
+      boots.setAttribute('d', `M-3-6l${-2+stride*3} 6M1-5l${3-stride*3} 5`);
+      snow.setAttribute('r', radius);
+      place(ball, x + 11 + radius, y - radius, 164 * fraction);
+    };
+  }
+
+  function penguinSleds(group) {
+    const run = track(group, 'M87 601q30-5 50 8t31 28', 1.2, .27);
+    const sleds = [0, 1].map(index => {
+      const sled = draw(group, 'g', {});
+      draw(sled, 'use', { href: '#ski-penguin-sled' });
+      if (!index) draw(sled, 'use', { href: '#ski-penguin', x: -6, class: 'ski-coat-green' });
+      draw(sled, 'use', { href: '#ski-penguin', x: index ? 0 : 5, class: index ? 'ski-coat-blue' : 'ski-coat-rust' });
+      return sled;
+    });
+    return fraction => {
+      sleds.forEach((sled, index) => {
+        const position = fraction * .64 + (index ? 0 : .36);
+        const { x, y } = run.pointAt(position);
+        place(sled, x, y, 7 * Math.sin(position * Math.PI) + 4 * Math.sin(fraction * Math.PI * 4));
+      });
+      run.update(fraction === 0 ? 0 : .36 + .64 * fraction);
+    };
+  }
+
+  function pullTree(group) {
+    const sled = draw(group, 'use', { href: '#ski-tree-sled' });
+    const rope = draw(group, 'path', {
+      fill: 'none', stroke: 'var(--gold)', 'stroke-width': .85, 'stroke-linecap': 'round'
+    });
+    const walker = draw(group, 'g', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const legs = draw(walker, 'path', { fill: 'none', stroke: 'var(--blue)', 'stroke-width': 3.25 });
+    draw(walker, 'path', { d: 'M-4-15q6-4 10-1l-4 10-8-1Z', fill: 'var(--berry)' });
+    draw(walker, 'path', { d: 'm0-14-4 5-5 1m13-6 4 2', fill: 'none', stroke: 'var(--berry)', 'stroke-width': 3 });
+    draw(walker, 'circle', { cx: 4, cy: -18, r: 2.8, fill: '#d39168' });
+    draw(walker, 'path', { d: 'M1-19q0-4 4-4.5 3 0 3 4Zm-2 3q-4 2-6 1l.5-2q3 .5 6-1Z', fill: 'var(--gold)' });
+    return fraction => {
+      const stride = Math.sin(fraction * Math.PI * 8) * Math.sin(fraction * Math.PI);
+      const x = 248 + 54 * fraction;
+      const y = 723 + 5 * fraction;
+      place(walker, x, y - Math.abs(stride));
+      legs.setAttribute('d', `M-2-7l${-4 + 5 * stride} 7m5-7l${1 - 5 * stride} 7`);
+      place(sled, x - 17 - 1.4 * Math.abs(stride), y, stride * 2);
+      rope.setAttribute('d', `M${x - 21 - 1.4 * Math.abs(stride)} ${y - 5}q7 1 12 ${-3 - Math.abs(stride)}`);
+    };
+  }
+
+  function santaBoots(group) {
+    const drift = draw(group, 'g', { transform: 'translate(437 514) scale(.73)' });
+    const boot = 'M-2 2v-9l-2-4q-.3-3 2-3h4q2 0 2 2l-.8 3L2 2Z';
+    const feet = [-3.5, 3.5].map(x => {
+      const foot = draw(drift, 'g', {});
+      draw(foot, 'path', { d: boot, fill: 'light-dark(#393545, #8e8199)' });
+      draw(foot, 'path', { d: 'M-3-12h7m-6 10h4', fill: 'none', stroke: 'var(--snow)', 'stroke-width': .8 });
+      return { foot, x };
+    });
+    draw(drift, 'path', {
+      d: 'M-13 3q5-4 10-2 4-2 8 0 5-1 8 2-7 3-26 0Z',
+      fill: 'var(--snowfield)', stroke: 'var(--shade)', 'stroke-width': .8
+    });
+    draw(drift, 'use', { href: '#ski-lost-hat', transform: 'translate(19 4) rotate(-24) scale(.49)' });
+    draw(drift, 'use', { href: '#ski-present', class: 'ski-coat-red', transform: 'translate(-19 4) rotate(-13)' });
+    draw(drift, 'use', { href: '#ski-present', class: 'ski-coat-teal', transform: 'translate(-26 7) rotate(10) scale(.76)' });
+    draw(drift, 'use', { href: '#ski-present', class: 'ski-coat-plum', transform: 'translate(26 7) rotate(14) scale(.67)' });
+    return fraction => {
+      const wiggle = Math.sin(fraction * Math.PI * 8) * Math.sin(fraction * Math.PI);
+      feet.forEach(({ foot, x }, index) => place(foot, x, 0, (index ? 17 : -17) + (index ? -1 : 1) * 18 * wiggle));
+    };
+  }
+
+  function lostReindeer(group) {
+    const herd = [[329, 477, 1, .91], [358, 487, -1, .76]].map(([x, y, facing, size], index) => {
+      const deer = draw(group, 'g', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      const russet = index ? '#956751' : '#a56851';
+      const golden = index ? '#bc976e' : '#d1a67c';
+      draw(deer, 'path', {
+        d: 'M-11-10q-5 0-6-3 4-1 7 1 6-3 12-3 3-3 5-9l6 2-3 10q-2 7-10 7-8 0-11-5Z',
+        fill: russet
+      });
+      draw(deer, 'path', {
+        d: 'M1-15q4-4 7-8l2 2-2 5-3 7q-3 2-5 1 2-4 1-7Z', fill: golden
+      });
+      draw(deer, 'path', {
+        d: 'm-9-8-2 4 1 4m3-7 2 4-1 3m11-8 4 3-2 4m2-10 2 4v6',
+        fill: 'none', stroke: russet, 'stroke-width': 1.8
+      });
+      draw(deer, 'path', { d: 'M-10-.5v.7m4-.7v.7m13-1v.8m4-.8v.8', fill: 'none', stroke: '#523f3a', 'stroke-width': 1.45 });
+      const head = draw(deer, 'g', {});
+      draw(head, 'path', { d: 'M7-21q-3-3-6-2-1 2 4 4m7-3q5-2 7 .4 1 2-4 3l-4 1q-4-1-4-3Z', fill: russet });
+      draw(head, 'path', { d: 'M8-23q-5-4-4-9m1 5-5-3m5 3 2-5m4 8q3-3 4-8m-2 5 5-2', fill: 'none', stroke: golden, 'stroke-width': 1.26 });
+      draw(head, 'circle', { cx: 13.1, cy: -21.2, r: .66, fill: '#392b2a' });
+      draw(head, 'circle', { cx: 18, cy: -20.1, r: 1.1, fill: index ? '#664940' : '#d46550' });
+      for (const [cx, cy] of [[-8,-11], [-5,-12], [-4,-9]]) draw(deer, 'circle', { cx, cy, r: .66, fill: golden });
+      return { deer, head, x, y, facing, size };
+    });
+    return fraction => {
+      const motion = Math.sin(Math.PI * fraction);
+      for (const { deer, head, x, y, facing, size } of herd) {
+        const pause = (1 - Math.cos(Math.PI * 2 * fraction)) / 2;
+        deer.setAttribute('transform', `translate(${x + 3 * facing * pause} ${y - motion}) scale(${facing * size} ${size})`);
+        head.setAttribute('transform', `rotate(${Math.sin(fraction * Math.PI * 4 * facing) * 17 * motion} 8 -21)`);
+      }
+    };
+  }
+
+  function buildSnowman(group) {
+    draw(group, 'use', { href: '#ski-child', class: 'ski-coat-teal', x: 569, y: 680 });
+    draw(group, 'use', { href: '#ski-child', class: 'ski-coat-rust', x: 606, y: 681 });
+    const body = draw(group, 'g', {
+      stroke: 'var(--trail-ink)', 'stroke-width': 1.1, fill: 'var(--snowfield)'
+    });
+    draw(body, 'path', { d: 'M581 670l-5-4m17 4 6-6', fill: 'none', 'stroke-linecap': 'round' });
+    draw(body, 'circle', { cx: 587, cy: 675, r: 7 });
+    draw(body, 'circle', { cx: 587, cy: 667, r: 5 });
+    const head = draw(group, 'g', {});
+    draw(head, 'circle', { r: 4, fill: 'var(--snowfield)', stroke: 'var(--trail-ink)', 'stroke-width': 1.1 });
+    draw(head, 'path', { d: 'M-4-3h8m-6-1v-3h4v3', stroke: 'var(--berry)', 'stroke-width': 1.2 });
+    draw(head, 'path', { d: 'm0 0 4 .5', stroke: 'var(--gold)', 'stroke-width': 1.3, 'stroke-linecap': 'round' });
+    return fraction => {
+      place(head, 601 - 14 * fraction, 671 - 9 * fraction - 10 * Math.sin(fraction * Math.PI));
+    };
+  }
+
+  const stage = document.querySelector('.ski-stage');
+  const desktop = matchMedia('(min-width: 768px)');
+  const placements = [];
+  const greetingLoops = new Set(['angels', 'stuck', 'snowballs']);
+  const movingRiders = [];
+  const cabins = [...svg.querySelectorAll('use[href^="#ski-cabin"][class^="ski-coat-"]')].map(cabin => {
+    const [, x, y, scale] = cabin.getAttribute('transform').match(/translate\((-?\d+) (\d+)\) scale\(([.\d]+)\)/);
+    return { x: Number(x), y: Number(y), scale: Number(scale) };
+  });
+
+  function nearCabin(point, shift, riderScale) {
+    const x = point.x + shift;
+    return cabins.some(cabin =>
+      Math.abs(x - cabin.x) < 24 * cabin.scale + 10 * riderScale &&
+      point.y > cabin.y - 38 * cabin.scale - 4 * riderScale &&
+      point.y < cabin.y + 5 * cabin.scale + 25 * riderScale
+    );
+  }
+
+  // Each downhill run yields to other groups while leaving its own choreography intact.
+  function advanceRider(rider, target) {
+    const step = Math.min(.06, 3 / rider.trail.length);
+    while (rider.travel < target) {
+      const next = Math.min(target, rider.travel + step);
+      const point = rider.trail.pointAt(next);
+      const current = rider.trail.pointAt(rider.travel);
+      const obstacles = [...movingRiders, ...placements.filter(scene => !scene.hasRiders)];
+      const blocked = obstacles.some(other => {
+        if (other.scene === rider.scene || other === rider.scene) return false;
+        const shift = other.scene?.shift ?? other.shift;
+        const x = other.point.x + shift - rider.scene.shift;
+        const y = other.point.y + (other.scene?.verticalShift ?? other.verticalShift) - rider.scene.verticalShift;
+        const distance = Math.hypot(point.x - x, point.y - y);
+        return distance < 23 && distance < Math.hypot(current.x - x, current.y - y) - .05;
+      });
+      if (blocked || (nearCabin(point, rider.scene.shift, rider.scale) &&
+        !nearCabin(current, rider.scene.shift, rider.scale))) break;
+      rider.travel = next;
+    }
+    rider.point = rider.trail.pointAt(rider.travel);
+    rider.trail.update(rider.travel, rider.figure);
+  }
+  const sceneSpread = {
+    couple: -.52, kids: .55, lesson: -1.12, pro: .27,
+    angels: .68, stuck: -.27, dog: -.96, snowballs: .96
+  };
+
+  function fitSlope() {
+    const aspect = stage.clientWidth / stage.clientHeight;
+    const width = desktop.matches ? Math.max(640, 760 * aspect) : 640;
+    const height = desktop.matches ? Math.max(760, 640 / aspect) : 760;
+    if (!Number.isFinite(width + height)) return;
+    svg.setAttribute('viewBox', `${(640 - width) / 2} ${(760 - height) / 2} ${width} ${height}`);
+    stage.style.setProperty('--scene-x', 640 / width);
+    stage.style.setProperty('--scene-y', 760 / height);
+    const expansion = Math.min(520, (width - 640) * .44);
+    for (const scene of placements) {
+      const { button, group, x, y, spread, wideDrop } = scene;
+      const shift = scene.shift = spread * expansion;
+      const verticalShift = scene.verticalShift = wideDrop * expansion / 520;
+      button.style.setProperty('--x', x + shift / 6.4 + '%');
+      button.style.setProperty('--y', y + verticalShift / 7.6 + '%');
+      place(group, shift, verticalShift);
+    }
+  }
+
+  function addSpot(name, label, x, y) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ski-spot';
+    button.dataset.scene = name;
+    button.style.setProperty('--x', x / 6.4 + '%');
+    button.style.setProperty('--y', y / 7.6 + '%');
+    button.setAttribute('aria-label', label);
+    stage.append(button);
+  }
+
+  extraSkiers.forEach(([x, y, coat, route, style, stance], index) => {
+    const name = 'skier-' + index;
+    const pace = { tuck: 1420, carve: 2280, hop: 1880, wedges: 2840 };
+    const scale = [.65, .87, .69, .8, .92, .73, .78, .83, .78][index];
+    scenes[name] = { duration: pace[style] + index * 45, style, riders: [[coat, `M${x} ${y}${route}`, scale, stance ?? (style === "wedges" ? "upright" : style)]] };
+    sceneSpread[name] = [-.2, -.34, .02, .56, .97, -.58, .26, -.64, .72][index];
+    const kind = stance === 'board' || stance === 'edge' ? 'snowboarder' : 'skier';
+    addSpot(name, `Play the ${coat} ${kind}`, x, y - 7);
+  });
+  for (const [name, { label, x, y }] of Object.entries(characterScenes)) {
+    addSpot(name, label, x, y);
+  }
+
+  for (const button of document.querySelectorAll('.ski-spot[data-scene]')) {
+    const name = button.dataset.scene;
+    const group = draw(vignettes, 'g', {});
+    const character = characterScenes[name];
+    const x = parseFloat(button.style.getPropertyValue('--x'));
+    const y = parseFloat(button.style.getPropertyValue('--y'));
+    const scene = {
+      button, group, x, y, loops: greetingLoops.has(name), spread: character?.spread ?? sceneSpread[name],
+      wideDrop: character?.wideDrop ?? 0, shift: 0, verticalShift: 0,
+      duration: character?.duration ?? scenes[name]?.duration ?? 2200,
+      point: { x: x * 6.4, y: y * 7.6 + 6 }, hasRiders: Boolean(scenes[name])
+    };
+    placements.push(scene);
+    let animate;
+
+    if (character) {
+      animate = character.animate(group);
+    } else if (name === 'stuck') {
+      animate = stuckInSnow(group);
+    } else if (name === 'snowballs') {
+      animate = snowballFight(group);
+    } else if (name === 'angels') {
+      const people = [angel(group, 484, 470, -23, 'rust'), angel(group, 510, 485, 26, 'teal')];
+      animate = fraction => people.forEach(update => update(fraction));
+    } else {
+      const { riders, route: sharedRoute, style } = scenes[name];
+      const trails = draw(group, 'g', {});
+      const figures = riders.map(([coat, route, scale, stance], index) => {
+        const trail = track(trails, sharedRoute ?? route, 1.3, sharedRoute && index > 0 ? 0 : .34);
+        const figure = skier(group, coat, scale, stance ?? (sharedRoute ? index % 2 ? 'carve' : 'upright' : undefined));
+        const rider = { trail, figure, scale, scene, point: trail.pointAt(0), travel: 0 };
+        movingRiders.push(rider);
+        return rider;
+      });
+      const dog = name === 'dog' && draw(group, 'use', { href: '#ski-dog' });
+      const chase = dog && track(trails, 'M92 376q50 11 68 38t60 29', 1, 0);
+      const spray = name === 'kids' && draw(group, 'path', {
+        d: 'M472 349l-4-4m9 0-2-6m15 7 3-6m4 10 5-4m-30 24-4 2m34-3 4 2',
+        class: 'ski-trail', 'stroke-width': 1.6, opacity: 0
+      });
+      const landInSnow = name === 'pro' ? snowLanding(group) : null;
+      animate = fraction => {
+        const collided = spray && fraction > .68;
+        figures.forEach((rider, index) => {
+          const { trail, figure } = rider;
+          const spacing = sharedRoute ? 23 / trail.length : 0;
+          const start = spacing * (figures.length - index - 1);
+          let travel = start + fraction * (1 - spacing * (figures.length - 1));
+          if (spray) travel = Math.min(1, fraction / .68);
+          if (landInSnow) travel = Math.min(1, fraction / .59);
+          if (spacing && index > 0) travel = Math.min(travel, figures[index - 1].travel - spacing);
+          if (fraction === 0) rider.travel = start;
+          advanceRider(rider, travel);
+          const motion = Math.sin(Math.PI * rider.travel);
+          const lift = style === 'hop' ? 10 * motion ** 3 : 0;
+          const lean = style === 'carve' ? 17 * Math.sin(rider.travel * Math.PI * 2)
+            : style === 'wedges' ? 7 * Math.sin(rider.travel * Math.PI * 5)
+            : style ? 10 * motion : 0;
+          orientSkier(figure, trail, rider.travel, rider.scale, lean, lift);
+          if (landInSnow) {
+            const flight = Math.max(0, Math.min(1, (fraction - .59) / .26));
+            const impact = Math.max(0, (fraction - .85) / .15);
+            const x = rider.point.x + 12 * flight;
+            const y = rider.point.y + 6 * flight - 24 * Math.sin(Math.PI * flight);
+            place(figure, x, y + 5 * impact, 360 * flight + 72 * impact);
+            landInSnow(x, y + 4, impact);
+            rider.point = { x, y };
+          } else if (collided && rider.travel === 1) {
+            const fall = (fraction - .68) / .32;
+            rider.point = { x: 488 + (index === 0 ? 1 : -1) * 12 * fall, y: 366 + 4 * fall };
+            place(figure, rider.point.x, rider.point.y, (index === 0 ? 1 : -1) * 85 * fall);
+          }
+        });
+        if (chase) {
+          chase.update(Math.min(figures[0].travel, Math.max(0, (fraction - .12) / .88)), dog);
+          dog.setAttribute('y', -2.6 * Math.abs(Math.sin(fraction * Math.PI * 14)));
+        }
+        if (spray) spray.setAttribute('opacity', collided && figures.every(rider => rider.travel === 1) ? .85 * (1 - fraction) / .32 : 0);
+      };
+    }
+
+    animate(0);
+    let playing = false;
+    button.addEventListener('click', () => {
+      if (playing) return;
+      playing = true;
+      const storytellingLoop = scene.loops && greetingButton.getAttribute('aria-disabled') === 'true' && !reducedMotion.matches;
+      function playCycle() {
+        animate(0);
+        progress(scene.duration, fraction => {
+          const stillWriting = greetingButton.getAttribute('aria-disabled') === 'true';
+          animate(storytellingLoop && !stillWriting ? 1 : fraction);
+        }, () => {
+          if (storytellingLoop && greetingButton.getAttribute('aria-disabled') === 'true') playCycle();
+          else playing = false;
+        });
+      }
+      playCycle();
+    });
+  }
+
+  const liftLoop = svg.querySelector('#ski-lift-loop');
+  const liftLayer = svg.querySelector('#ski-lift-chairs');
+  const liftLength = liftLoop.getTotalLength();
+  const boardingTrail = track(liftLayer, 'M320 303q19 0 30 11t24 6', 1.05, .42);
+  const boardingKid = skier(liftLayer, 'pink', .72);
+  const liftChairs = ['red', 'blue', 'gold', 'plum'].map((coat, index) => {
+    const chair = draw(liftLayer, 'g', { class: 'ski-coat-' + coat });
+    const passenger = draw(chair, 'use', { href: '#ski-lift-passenger', opacity: index ? 1 : 0 });
+    draw(chair, 'use', { href: '#ski-lift-chair' });
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ski-spot';
+    button.setAttribute('aria-label', `Run the chairlift from chair ${index + 1}`);
+    stage.append(button);
+    return { chair, passenger, button };
+  });
+  const boardButton = document.createElement('button');
+  boardButton.type = 'button';
+  boardButton.className = 'ski-spot';
+  boardButton.setAttribute('aria-label', 'Watch the kid ski onto the chairlift');
+  boardButton.style.setProperty('--x', 320 / 6.4 + '%');
+  boardButton.style.setProperty('--y', 296 / 7.6 + '%');
+  stage.append(boardButton);
+
+  function positionLift(offset, swing = 0) {
+    liftChairs.forEach(({ chair, button }, index) => {
+      const position = (offset + index / liftChairs.length) % 1;
+      const point = liftLoop.getPointAtLength(position * liftLength);
+      const angle = swing * Math.sin(position * Math.PI * 8);
+      place(chair, point.x, point.y, angle);
+      button.style.setProperty('--x', point.x / 6.4 + '%');
+      button.style.setProperty('--y', (point.y + 19) / 7.6 + '%');
+    });
+  }
+
+  let liftRunning = false;
+  positionLift(0);
+  boardingTrail.update(0, boardingKid);
+  function runLift(loopThroughGreeting = false) {
+    if (liftRunning) return;
+    liftRunning = true;
+    boardingKid.setAttribute('visibility', 'visible');
+    boardingTrail.update(0, boardingKid);
+    const passenger = liftChairs[0].passenger;
+    passenger.setAttribute('opacity', '0');
+    progress(1450, fraction => {
+      boardingTrail.update(fraction, boardingKid);
+      orientSkier(boardingKid, boardingTrail, fraction, .72);
+    }, () => {
+      boardingKid.setAttribute('visibility', 'hidden');
+      passenger.setAttribute('opacity', '1');
+      const runtime = loopThroughGreeting ? greetingDuration - 1450 : 16500;
+      progress(runtime, fraction => {
+        const travelled = fraction;
+        positionLift(travelled, 5 * Math.sin(Math.PI * (travelled % 1)));
+        if (travelled > .5) {
+          passenger.setAttribute('opacity', '0');
+          boardingKid.setAttribute('visibility', 'visible');
+          const arrival = Math.min(1, (travelled - .5) * 6);
+          place(boardingKid, 628 - arrival * 16, 192 + arrival * 13);
+        }
+      }, () => {
+        positionLift(0);
+        liftRunning = false;
+      });
+    });
+  }
+  boardButton.addEventListener('click', () => runLift());
+  for (const { button } of liftChairs) button.addEventListener('click', () => runLift());
+
+  new ResizeObserver(fitSlope).observe(stage);
+  desktop.addEventListener('change', fitSlope);
+  fitSlope();
+
+  // The main strokes join at the baseline. The dots and t-bar are short return passes.
+  const cursive = {
+    M: [36, 'c4-3 8-11 12-22 1-3 4-5 5-3 2 3-1 12-5 23 7-5 13-19 18-22 4-3 6 1 3 8l-3 10q-2 6 6 6'],
+    C: [28, 'c-8-6-21 2-23 16q-2 15 25 9'],
+    c: [17, 'c3-2 7-10 12-11 7-1 1 7 0 4 4-6-6-4-8 3-3 7 6 8 13 4'],
+    y: [21, 'c3-2 6-8 8-11-7 12-5 15 3 9l8-9c-5 9-10 23-18 25-9 2 0-8 10-11l10-3'],
+    s: [14, 'c4-3 8-8 10-12q-2 4 2 8c4 5-3 5-7-1-4 0 1 2 4 1q0 3 5 4'],
+    r: [17, 'c4-2 7-7 9-12-3 7 3 6 6 3-5 8-5 12 2 9'],
+    h: [23, 'c5-4 15-15 16-23 0-6-6 1-9 8l-5 16c4-5 10-12 14-11 4 2-6 13 0 12q4-1 7-2'],
+    i: [12, 'c3-3 5-7 7-11-6 11-5 15 5 11', 'M9 12v.55'],
+    m: [27, 'c3-2 6-9 8-12l-4 12c4-6 8-11 11-10 3 1-3 8-4 10 5-6 9-11 12-10 4 2-5 12-1 12l5-2'],
+    e: [17, 'c8-3 14-8 11-11-3-3-10 5-9 10 1 5 9 5 15 1'],
+    a: [21, 'c4-2 6-10 12-11 6-1 4 4 2 6-2 4-5 7-8 5-5-3 2-14 9-10l3-2c-5 10-5 16 3 12'],
+    t: [14, 'c4-3 12-14 13-20 1-6-7 7-10 16-3 9 5 10 11 4', 'M1 17q7-2 13-1']
+  };
+
+  function brushStroke(group, pass) {
+    const ink = draw(group, 'path', { fill: 'var(--greeting-ink)' });
+    const nib = draw(group, 'circle', { fill: 'var(--greeting-ink)', visibility: 'hidden' });
+    const count = Math.ceil(pass.length / .88);
+    const edges = [];
+    const segments = [];
+    for (let index = 0; index <= count; index++) {
+      const at = index / count;
+      const point = pass.pointAt(at);
+      const before = pass.pointAt(Math.max(0, (index - 1) / count));
+      const after = pass.pointAt(Math.min(1, (index + 1) / count));
+      const dx = after.x - before.x;
+      const dy = after.y - before.y;
+      const length = Math.hypot(dx, dy) || 1;
+      const taper = Math.min(1, .5 + Math.min(index, count - index) / 10);
+      const radius = (.63 + .74 * Math.max(0, dy / length) + .1 * Math.sin(index / 3.7)) * taper;
+      const ox = -dy / length * radius;
+      const oy = dx / length * radius;
+      const edge = {
+        left: `${(point.x + ox).toFixed(2)} ${(point.y + oy).toFixed(2)}`,
+        right: `${(point.x - ox).toFixed(2)} ${(point.y - oy).toFixed(2)}`,
+        radius
+      };
+      edges.push(edge);
+      if (index) {
+        const prior = edges[index - 1];
+        segments.push(`M${prior.left}L${edge.left} ${edge.right} ${prior.right}Z`);
+      }
+    }
+
+    let painted = 0;
+    let outline = '';
+    return fraction => {
+      const next = Math.floor(fraction * count);
+      if (next > painted) {
+        outline += segments.slice(painted, next).join('');
+        ink.setAttribute('d', outline);
+        painted = next;
+      }
+      const point = pass.pointAt(fraction);
+      nib.setAttribute('cx', point.x);
+      nib.setAttribute('cy', point.y);
+      nib.setAttribute('r', edges[next].radius);
+      nib.setAttribute('visibility', fraction > 0 ? 'visible' : 'hidden');
+    };
+  }
+
+  function wordPasses(parent, word, y, size) {
+    const width = [...word].reduce((sum, letter) => sum + cursive[letter][0], 0);
+    const slant = -12;
+    const shear = Math.tan(slant * Math.PI / 180);
+    const x = (640 - width * size) / 2 - 18 * shear * size;
+    const group = draw(parent, 'g', { transform: `translate(${x} ${y}) skewX(${slant}) scale(${size})` });
+    const marks = [];
+    const measure = draw(group, 'path', { visibility: 'hidden' });
+    let outline = word[0] === 'C' ? 'M26 4' : 'M0 29';
+    let offset = 0;
+    for (const letter of word) {
+      const [advance, stroke, mark] = cursive[letter];
+      outline += stroke;
+      if (mark) {
+        measure.setAttribute('d', outline);
+        const dot = mark.match(/^M(\d+) (\d+)v\.55$/);
+        const element = dot
+          ? draw(group, 'circle', {
+            cx: Number(dot[1]) + offset, cy: dot[2], r: .91, fill: 'var(--greeting-ink)'
+          })
+          : draw(group, 'path', {
+            d: mark.replace(/^M(\d+)/, (_, start) => 'M' + (Number(start) + offset)),
+            fill: 'none', stroke: 'var(--greeting-ink)', 'stroke-width': 1.45, 'stroke-linecap': 'round'
+          });
+        element.setAttribute('visibility', 'hidden');
+        marks.push({ element, distance: measure.getTotalLength() });
+      }
+      offset += advance;
+    }
+    measure.remove();
+    const pass = track(group, outline, 1, 0);
+    const paint = brushStroke(group, pass);
+    return [{
+      length: pass.length * size,
+      update(fraction) {
+        paint(fraction);
+        for (const { element, distance } of marks) {
+          element.setAttribute('visibility', fraction * pass.length >= distance - .01 ? 'visible' : 'hidden');
+        }
+      },
+      pointAt(fraction) {
+        const point = pass.pointAt(fraction);
+        return { x: x + (point.x + shear * point.y) * size, y: y + point.y * size };
+      }
+    }];
+  }
+
+  function skiGreeting() {
+    const first = wordPasses(writing, 'Merry', 514, 2.55);
+    const second = wordPasses(writing, 'Christmas', 604, 2.2);
+    const passes = [...first, ...second];
+    const rider = skier(writing, 'red', .92);
+    let distance = 0;
+    let previous;
+    const sections = [];
+    function addSection(length, update) {
+      sections.push({ start: distance, length, update });
+      distance += length;
+    }
+    const smooth = fraction => fraction * fraction * (3 - 2 * fraction);
+    for (const pass of passes) {
+      const start = pass.pointAt(0);
+      if (previous) {
+        const from = previous;
+        const flip = pass === second[0];
+        const glide = Math.hypot(start.x - from.x, start.y - from.y);
+        addSection(flip ? Math.max(200, glide) : Math.max(20, glide * .72), fraction => {
+          const ease = smooth(fraction);
+          const arc = Math.sin(Math.PI * fraction) ** 2;
+          return {
+            x: from.x + (start.x - from.x) * ease,
+            y: from.y + (start.y - from.y) * ease - (flip ? 54 : 10) * arc,
+            angle: flip ? -360 * smooth(fraction) : (start.x < from.x ? -1 : 1) * 14 * arc
+          };
+        });
+      }
+      addSection(pass.length, fraction => {
+        const point = pass.pointAt(fraction);
+        const before = pass.pointAt(Math.max(0, fraction - .014));
+        const after = pass.pointAt(Math.min(1, fraction + .014));
+        const incline = (after.y - before.y) / Math.max(2, Math.abs(after.x - before.x));
+        const lean = 16 * Math.tanh(incline) * Math.sin(Math.PI * fraction) ** .5;
+        pass.update(fraction);
+        return { x: point.x, y: point.y, angle: lean };
+      });
+      previous = pass.pointAt(1);
+    }
+    // Leave the lettering clear after the final letter, without adding an ink stroke.
+    const lastMark = previous;
+    addSection(126, fraction => {
+      const ease = smooth(fraction);
+      return {
+        x: lastMark.x + (503 - lastMark.x) * ease,
+        y: lastMark.y + (739 - lastMark.y) * (1 - (1 - ease) ** 2),
+        angle: 12 * Math.sin(Math.PI * ease)
+      };
+    });
+    return fraction => {
+      const travelled = fraction * distance;
+      let position;
+      for (const section of sections) {
+        if (travelled < section.start) break;
+        position = section.update(Math.min(1, (travelled - section.start) / section.length));
+      }
+      place(rider, position.x, position.y, position.angle);
+    };
+  }
+
+  const greetingDuration = 16500;
+
+  function runGreeting({ scrollToGreeting = false, fullScene = false } = {}) {
+    if (greetingButton.getAttribute('aria-disabled') === 'true') return;
+    greetingButton.setAttribute('aria-disabled', 'true');
+    announcement.textContent = '';
+    writing.replaceChildren();
+    svg.classList.add('ski-sky-playing');
+    if (fullScene) {
+      for (const { button, loops } of placements) {
+        if (loops) button.click();
+      }
+      runLift(true);
+    }
+    const artBounds = svg.getBoundingClientRect();
+    const greetingTop = artBounds.top + artBounds.height * .69;
+    if (scrollToGreeting && greetingTop < 0 && !desktop.matches) {
+      window.scrollBy({ top: greetingTop - 24, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    }
+    progress(greetingDuration, skiGreeting(), () => {
+      svg.classList.remove('ski-sky-playing');
+      greetingButton.removeAttribute('aria-disabled');
+      announcement.textContent = 'Merry Christmas!';
+    });
+  }
+  greetingButton.addEventListener('click', () => runGreeting({ scrollToGreeting: true }));
+
+  const peakButton = document.querySelector('.ski-break-peak');
+  document.querySelector('.ski-tip-label').addEventListener('click', () => peakButton.click());
+  const mountain = svg.querySelector('#ski-breakable-range');
+  const fragment = svg.querySelector('#ski-peak-fragment');
+  let peakBreaking = false;
+  peakButton.addEventListener('click', () => {
+    if (peakBreaking || greetingButton.getAttribute('aria-disabled') === 'true') return;
+    peakBreaking = true;
+    mountain.setAttribute('mask', 'url(#ski-broken-peak)');
+    fragment.setAttribute('visibility', 'visible');
+    progress(980, fraction => {
+      const fall = fraction * fraction;
+      fragment.setAttribute('transform', `translate(${42 * fraction} ${132 * fall}) rotate(${31 * fraction} 369 80)`);
+      fragment.setAttribute('opacity', String(Math.min(1, 1.7 * (1 - fraction))));
+    }, () => {
+      fragment.setAttribute('visibility', 'hidden');
+      peakBreaking = false;
+    });
+    runGreeting({ fullScene: true });
+    if (reducedMotion.matches) {
+      for (const { button, loops } of placements) {
+        if (!loops) button.click();
+      }
+      return;
+    }
+
+    // Set completion times across the greeting so short and long scenes both
+    // remain visible during the wider sequence.
+    const oneShots = placements.filter(scene => !scene.loops);
+    oneShots.forEach(({ button, duration }, index) => {
+      const finishAt = 2350 + (greetingDuration - 2350) * index / (oneShots.length - 1);
+      window.setTimeout(() => button.click(), Math.max(0, finishAt - duration));
+    });
+  });
+})();
+</script>

@@ -45,3 +45,13 @@ collections:
     output: false
   race_logs:
     output: false
+  advent:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: advent
+    values:
+      layout: default
+      sitemap: false

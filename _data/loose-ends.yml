@@ -35,8 +35,8 @@
 - title: Advent Calendar
   url: /advent/
   paths:
-    - advent.html
-    - assets/advent-heading.svg
+    - _advent
+    - _includes/advent-heading.svg
     - assets/css/advent.css
     - assets/js/advent.js
 - title: Going Bananas
