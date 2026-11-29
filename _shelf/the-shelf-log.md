@@ -1,6 +1,16 @@
 ---
 entries:
 
+  - title: "The Mentalist"
+    creator: "Bruno Heller"
+    creator_role: "Creator"
+    medium: "tv"
+    edition: "2008"
+    status: "Watching"
+    status_date: "2026-11-29"
+    logged_on: "2026-11-29"
+    credit_source: "https://www.netflix.com/title/70155590"
+
   - title: "The Altruists"
     creator: "Graham Moore"
     creator_role: "Creator"
