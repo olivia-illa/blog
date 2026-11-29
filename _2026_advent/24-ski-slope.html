@@ -114,6 +114,8 @@ robots: noindex
   :root[data-theme="lombard"] .ski-aurora { display: inline; }
   .ski-stage { position: relative; isolation: isolate; flex: 1 1 0; min-height: 0; }
   .ski-art { display: block; width: 100%; height: 100%; }
+  .ski-mountain-trigger { cursor: pointer; }
+  :is(.ski-art, .ski-break-peak, .ski-tip-label) { touch-action: manipulation; }
   .ski-outskirts { display: none; }
   .ski-smoke {
     fill: var(--night-smoke);
@@ -672,7 +674,7 @@ robots: noindex
       </g>
       <circle cx="522" cy="49" r="48" fill="url(#ski-moon-glow)"/>
       <path d="M530 34q-9 10-3 20 3 5 10 7a17 17 0 1 1-7-27Z" fill="var(--night-sky)"/>
-      <g class="ski-mountain-position">
+      <g class="ski-mountain-position ski-mountain-trigger">
       <g transform="translate(0 60) scale(1 .76)">
       <path fill="url(#ski-distant-mountains)"
         d="M-1800 209Q-1514 202-1405 132l50-25 41 7 36-18q43 14 78 52l58 14 65-7 52-38 69-43 45 19 48 4 35 23 57 15q45 26 111 39l91-12 62-28 37 1 53-26 38 8 36-3 57 47q31 21 75 29
@@ -704,7 +706,6 @@ robots: noindex
           fill="none" stroke="var(--terrain-light)" stroke-opacity=".33" stroke-width="1.1" stroke-linecap="round"/>
       </g>
       </g>
-      <g id="ski-avalanche" visibility="hidden" pointer-events="none"></g>
       <g id="ski-peak-fragment" visibility="hidden">
         <use href="#ski-peak-tip" fill="var(--peak-snow)"/>
         <path d="M369 70l15 8 8 10-11-3-8 5 3-9Z" fill="var(--terrain-shadow)" opacity=".76"/>
@@ -778,6 +779,9 @@ robots: noindex
         <use href="#ski-lost-skis" transform="translate(604 487) scale(.75)"/>
         <use href="#ski-broken-sled" transform="translate(70 683) rotate(-8)"/>
         <use href="#ski-broken-sled" class="ski-outskirts" transform="translate(921 638) rotate(9)"/>
+      </g>
+      <g class="ski-mountain-position" pointer-events="none">
+        <g id="ski-avalanche" transform="translate(0 60) scale(1 .76)" visibility="hidden"></g>
       </g>
       <g id="ski-footprints" opacity=".45"></g>
       <g id="ski-vignettes"></g>
@@ -1829,37 +1833,45 @@ robots: noindex
 
   const peakButton = document.querySelector('.ski-break-peak');
   document.querySelector('.ski-tip-label').addEventListener('click', () => peakButton.click());
+  svg.querySelector('.ski-mountain-trigger').addEventListener('click', () => peakButton.click());
   const mountain = svg.querySelector('#ski-breakable-range');
   const fragment = svg.querySelector('#ski-peak-fragment');
   const avalanche = svg.querySelector('#ski-avalanche');
   const powder = [
-    [0, 14, 7, -8], [.08, 11, 6, 9], [.15, 17, 8, -5],
-    [.22, 9, 5, 12], [.28, 14, 7, -14], [.34, 10, 6, 7]
-  ].map(([delay, rx, ry, drift]) => ({
-    delay, drift,
-    puff: draw(avalanche, 'ellipse', { rx, ry, fill: 'var(--terrain-light)' })
+    [0, -5, 1], [.035, 8, .82], [.067, -12, .91], [.096, 3, 1.12],
+    [.13, 13, .85], [.17, -10, .82], [.21, 5, .94], [.26, -2, .76]
+  ].map(([delay, drift, size], index) => ({
+    delay, drift, size,
+    puff: draw(avalanche, 'path', {
+      d: 'M-16 4C-20 0-15-5-11-4c0-5 7-8 11-4 4-4 10-1 10 2 6-1 10 5 6 9-4 5-26 6-32 1Z',
+      fill: index % 3 ? 'color-mix(in srgb, var(--terrain-light) 28%, #fff9ed)' : 'var(--terrain-light)'
+    })
   }));
   const snowChunks = [
     [0, -5, 1], [.06, 8, .85], [.12, 1, .65], [.17, -14, .55], [.21, 16, .43]
   ].map(([delay, drift, size]) => ({
     delay, drift, size,
     chip: draw(avalanche, 'path', {
-      d: 'M-5 1-2-4 3-3 5 1 2 4Z', fill: 'var(--peak-snow)'
+      d: 'M-6 1-2-5 4-3 6 1 2 5Z', fill: 'var(--terrain-light)',
+      stroke: 'var(--terrain-shadow)', 'stroke-width': .7
     })
   }));
 
   function slideSnow(fraction) {
-    for (const { puff, delay, drift } of powder) {
-      const age = Math.max(0, Math.min(1, (fraction - delay) / .65));
-      const x = 368 + 87 * age + drift * (1 + age);
-      const y = 85 + 142 * age ** 1.35;
-      puff.setAttribute('transform', `translate(${x} ${y}) scale(${.55 + 1.35 * age})`);
-      puff.setAttribute('opacity', String(.58 * Math.sin(Math.PI * age) ** .85));
+    const time = .045 + .955 * fraction;
+    for (const { puff, delay, drift, size } of powder) {
+      const age = Math.max(0, Math.min(1, (time - delay) / .73));
+      const x = 373 + 94 * age + 9 * Math.sin(Math.PI * age) + drift * (.45 + age);
+      const y = 92 + 174 * age - 8 * Math.sin(Math.PI * age * 2);
+      const roll = 20 + drift * 2.5 * age;
+      const spread = size * (.55 + 1.05 * age);
+      puff.setAttribute('transform', `translate(${x} ${y}) rotate(${roll}) scale(${spread} ${spread * .95})`);
+      puff.setAttribute('opacity', String(.88 * Math.min(1, age * 13, (1 - age) * 5)));
     }
     for (const { chip, delay, drift, size } of snowChunks) {
-      const age = Math.max(0, Math.min(1, (fraction - delay) / .72));
-      const x = 369 + (65 + drift) * age ** 1.2;
-      const y = 83 + 145 * age ** 1.6 - 10 * Math.abs(Math.sin(Math.PI * age * 3)) * (1 - age);
+      const age = Math.max(0, Math.min(1, (time - delay) / .72));
+      const x = 369 + (101 + drift) * age;
+      const y = 85 + 179 * age - 12 * Math.abs(Math.sin(Math.PI * age * 5)) * (1 - age);
       chip.setAttribute('transform', `translate(${x} ${y}) rotate(${(170 + drift * 7) * age}) scale(${size})`);
       chip.setAttribute('opacity', String(Math.min(1, age * 14, (1 - age) * 5)));
     }
@@ -1867,36 +1879,54 @@ robots: noindex
 
   let peakBreaking = false;
   peakButton.addEventListener('click', () => {
-    if (peakBreaking || greetingButton.getAttribute('aria-disabled') === 'true') return;
+    if (peakBreaking) return;
+    const greetingInProgress = greetingButton.getAttribute('aria-disabled') === 'true';
     peakBreaking = true;
-    mountain.setAttribute('mask', 'url(#ski-broken-peak)');
-    fragment.setAttribute('visibility', 'visible');
     avalanche.setAttribute('visibility', 'visible');
-    slideSnow(0);
-    progress(1450, fraction => {
-      const chipFall = Math.min(1, fraction / .72);
-      fragment.setAttribute('transform', `translate(${42 * chipFall} ${132 * chipFall ** 2}) rotate(${31 * chipFall} 369 80)`);
-      fragment.setAttribute('opacity', String(Math.min(1, 1.7 * (1 - chipFall))));
-      slideSnow(fraction);
-    }, () => {
+    const finishSlide = () => {
       fragment.setAttribute('visibility', 'hidden');
+      mountain.removeAttribute('mask');
       avalanche.setAttribute('visibility', 'hidden');
       peakBreaking = false;
-    });
-    runGreeting({ fullScene: true });
+    };
+
     if (reducedMotion.matches) {
+      // Keep the snowfall visible without moving it down the mountain.
+      slideSnow(.55);
+      avalanche.animate([{ opacity: 1 }, { opacity: 1, offset: .4 }, { opacity: 0 }], {
+        duration: 900
+      }).onfinish = finishSlide;
+      if (greetingInProgress) return;
+      runGreeting({ fullScene: true });
       for (const { button, loops } of placements) {
         if (!loops) button.click();
       }
       return;
     }
 
+    fragment.removeAttribute('transform');
+    fragment.setAttribute('opacity', '1');
+    slideSnow(0);
+    mountain.setAttribute('mask', 'url(#ski-broken-peak)');
+    fragment.setAttribute('visibility', 'visible');
+    progress(2750, fraction => {
+      const chipFall = Math.min(1, fraction / .72);
+      const bounce = 9 * Math.abs(Math.sin(3 * Math.PI * chipFall)) * (1 - chipFall);
+      fragment.setAttribute('transform', `translate(${88 * chipFall} ${165 * chipFall - bounce}) rotate(${84 * chipFall} 369 80)`);
+      fragment.setAttribute('opacity', String(Math.min(1, 2.5 * (1 - chipFall))));
+      slideSnow(fraction);
+    }, finishSlide);
+    if (greetingInProgress) return;
+    runGreeting({ fullScene: true });
+
     // Set completion times across the greeting so short and long scenes both
     // remain visible during the wider sequence.
     const oneShots = placements.filter(scene => !scene.loops);
     oneShots.forEach(({ button, duration }, index) => {
       const finishAt = 2350 + (greetingDuration - 2350) * index / (oneShots.length - 1);
-      window.setTimeout(() => button.click(), Math.max(0, finishAt - duration));
+      const delay = finishAt - duration;
+      if (delay <= 0) button.click();
+      else window.setTimeout(() => button.click(), delay);
     });
   });
 })();
