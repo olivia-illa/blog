@@ -704,6 +704,7 @@ robots: noindex
           fill="none" stroke="var(--terrain-light)" stroke-opacity=".33" stroke-width="1.1" stroke-linecap="round"/>
       </g>
       </g>
+      <g id="ski-avalanche" visibility="hidden" pointer-events="none"></g>
       <g id="ski-peak-fragment" visibility="hidden">
         <use href="#ski-peak-tip" fill="var(--peak-snow)"/>
         <path d="M369 70l15 8 8 10-11-3-8 5 3-9Z" fill="var(--terrain-shadow)" opacity=".76"/>
@@ -1830,18 +1831,56 @@ robots: noindex
   document.querySelector('.ski-tip-label').addEventListener('click', () => peakButton.click());
   const mountain = svg.querySelector('#ski-breakable-range');
   const fragment = svg.querySelector('#ski-peak-fragment');
+  const avalanche = svg.querySelector('#ski-avalanche');
+  const powder = [
+    [0, 14, 7, -8], [.08, 11, 6, 9], [.15, 17, 8, -5],
+    [.22, 9, 5, 12], [.28, 14, 7, -14], [.34, 10, 6, 7]
+  ].map(([delay, rx, ry, drift]) => ({
+    delay, drift,
+    puff: draw(avalanche, 'ellipse', { rx, ry, fill: 'var(--terrain-light)' })
+  }));
+  const snowChunks = [
+    [0, -5, 1], [.06, 8, .85], [.12, 1, .65], [.17, -14, .55], [.21, 16, .43]
+  ].map(([delay, drift, size]) => ({
+    delay, drift, size,
+    chip: draw(avalanche, 'path', {
+      d: 'M-5 1-2-4 3-3 5 1 2 4Z', fill: 'var(--peak-snow)'
+    })
+  }));
+
+  function slideSnow(fraction) {
+    for (const { puff, delay, drift } of powder) {
+      const age = Math.max(0, Math.min(1, (fraction - delay) / .65));
+      const x = 368 + 87 * age + drift * (1 + age);
+      const y = 85 + 142 * age ** 1.35;
+      puff.setAttribute('transform', `translate(${x} ${y}) scale(${.55 + 1.35 * age})`);
+      puff.setAttribute('opacity', String(.58 * Math.sin(Math.PI * age) ** .85));
+    }
+    for (const { chip, delay, drift, size } of snowChunks) {
+      const age = Math.max(0, Math.min(1, (fraction - delay) / .72));
+      const x = 369 + (65 + drift) * age ** 1.2;
+      const y = 83 + 145 * age ** 1.6 - 10 * Math.abs(Math.sin(Math.PI * age * 3)) * (1 - age);
+      chip.setAttribute('transform', `translate(${x} ${y}) rotate(${(170 + drift * 7) * age}) scale(${size})`);
+      chip.setAttribute('opacity', String(Math.min(1, age * 14, (1 - age) * 5)));
+    }
+  }
+
   let peakBreaking = false;
   peakButton.addEventListener('click', () => {
     if (peakBreaking || greetingButton.getAttribute('aria-disabled') === 'true') return;
     peakBreaking = true;
     mountain.setAttribute('mask', 'url(#ski-broken-peak)');
     fragment.setAttribute('visibility', 'visible');
-    progress(980, fraction => {
-      const fall = fraction * fraction;
-      fragment.setAttribute('transform', `translate(${42 * fraction} ${132 * fall}) rotate(${31 * fraction} 369 80)`);
-      fragment.setAttribute('opacity', String(Math.min(1, 1.7 * (1 - fraction))));
+    avalanche.setAttribute('visibility', 'visible');
+    slideSnow(0);
+    progress(1450, fraction => {
+      const chipFall = Math.min(1, fraction / .72);
+      fragment.setAttribute('transform', `translate(${42 * chipFall} ${132 * chipFall ** 2}) rotate(${31 * chipFall} 369 80)`);
+      fragment.setAttribute('opacity', String(Math.min(1, 1.7 * (1 - chipFall))));
+      slideSnow(fraction);
     }, () => {
       fragment.setAttribute('visibility', 'hidden');
+      avalanche.setAttribute('visibility', 'hidden');
       peakBreaking = false;
     });
     runGreeting({ fullScene: true });
