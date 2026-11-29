@@ -408,6 +408,52 @@ nav > a:first-child,
   font-style: normal; /* Keep nav links normal */
 }
 
+.advent-date-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  vertical-align: middle;
+}
+
+.advent-date-nav a + a {
+  margin-left: 0;
+}
+
+.advent-date-link,
+.advent-date-stamp {
+  display: inline-flex;
+}
+
+.nav-links .advent-date-link {
+  color: var(--header-color);
+  background: none;
+}
+
+.nav-links .advent-date-link:hover,
+.nav-links .advent-date-link:focus-visible {
+  color: light-dark(#ad263a, #ff7584);
+  text-decoration: none;
+}
+
+.advent-date-stamp svg {
+  display: block;
+  width: 1.75rem;
+  height: auto;
+  transform: rotate(-7deg);
+}
+
+.advent-date-stamp path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.advent-date-stamp text {
+  fill: currentColor;
+  font-size: 12px;
+}
+
 @media (max-width: 599px) {
   body > header > nav { flex-direction: column; align-items: flex-start; gap: .35rem; }
   .site-title { white-space: nowrap; font-size: clamp(1rem, 5.2vw, 1.4rem); }

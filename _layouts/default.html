@@ -72,7 +72,20 @@
       </details>
       {% endif %}
       <div class="nav-links">
+        {% if page.advent_date %}<span class="advent-date-nav">{% endif %}
+        {% if page.advent_date %}
+          <a class="advent-date-link" href="{{ '/advent/' | relative_url }}" aria-label="Back to the Advent calendar, December {{ page.advent_date | date: '%-d' }}">
+            <time class="advent-date-stamp" datetime="{{ page.advent_date | escape }}">
+              <svg viewBox="0 -5 32 37" aria-hidden="true">
+                <path d="M16 5C13 1.6 9 2.4 7.7 6.3 4.1 6.1 2.6 9.7 4 13c-2.8 2.4-2.6 6.2.1 8.3-.6 3.8 2.1 6.5 5.7 6.1 1.8 3 5 3.4 7.2 1.2 2.8 2 6.4.9 7.3-2.2 3.6-.4 5.5-3.8 4.1-6.9 2.3-2.7 1.9-6.3-.8-8.2.5-3.8-2.4-6.4-5.9-6.1C20 2.8 17.7 3 16 5Z"/>
+                <path stroke-linecap="round" d="M16 4.7C12.8 4.1 7.7 1.5 9.8-.9 12.1-3.1 15 .7 16 4.7c.8-3.8 4.5-7.8 6.6-5.3 1.4 2-2.8 4.4-6.6 5.3Zm0 0c-2.4 1.2-4.7 2.7-5.5 5m5.5-5c2.8.7 4.3 2.4 5.2 4.3"/>
+                <text x="16" y="20.5" text-anchor="middle">{{ page.advent_date | date: '%-d' }}</text>
+              </svg>
+            </time>
+          </a>
+        {% endif %}
         <a href="{{ "/dates/" | relative_url }}">Dates</a>
+        {% if page.advent_date %}</span>{% endif %}
         <a href="{{ "/tag/" | relative_url }}">Tags</a>
         <a href="{{ "/feed.xml" | relative_url }}">RSS</a>
       </div>

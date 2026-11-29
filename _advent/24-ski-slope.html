@@ -791,7 +791,7 @@ robots: noindex
   </div>
   <button class="ski-greeting" type="button"><span>jingle all the way</span></button>
   <span class="ski-announce" role="status" lang="en"></span>
-  <noscript><p lang="en">Merry Christmas.</p></noscript>
+  <noscript><p lang="en">Merry Christmas xoxo</p></noscript>
 </article>
 
 <script>
@@ -1607,7 +1607,7 @@ robots: noindex
   desktop.addEventListener('change', fitSlope);
   fitSlope();
 
-  // The main strokes join at the baseline. The dots and t-bar are short return passes.
+  // The main strokes join at the baseline. Letter marks appear as each letter finishes.
   const cursive = {
     M: [36, 'c4-3 8-11 12-22 1-3 4-5 5-3 2 3-1 12-5 23 7-5 13-19 18-22 4-3 6 1 3 8l-3 10q-2 6 6 6'],
     C: [28, 'c-8-6-21 2-23 16q-2 15 25 9'],
@@ -1620,7 +1620,9 @@ robots: noindex
     m: [27, 'c3-2 6-9 8-12l-4 12c4-6 8-11 11-10 3 1-3 8-4 10 5-6 9-11 12-10 4 2-5 12-1 12l5-2'],
     e: [17, 'c8-3 14-8 11-11-3-3-10 5-9 10 1 5 9 5 15 1'],
     a: [21, 'c4-2 6-10 12-11 6-1 4 4 2 6-2 4-5 7-8 5-5-3 2-14 9-10l3-2c-5 10-5 16 3 12'],
-    t: [14, 'c4-3 12-14 13-20 1-6-7 7-10 16-3 9 5 10 11 4', 'M1 17q7-2 13-1']
+    t: [14, 'c4-3 12-14 13-20 1-6-7 7-10 16-3 9 5 10 11 4', 'M1 17q7-2 13-1'],
+    x: [18, 'q4-3 6-8c1-3 4-4 5-.5q1 9 7 8.5', 'M4 29q5-6 11-12'],
+    o: [18, 'c4-2 7-8 11-11 5-3 7 3 4 8-3 6-11 4-9-2 1-3 5-7 8-6q-1 7 4 11']
   };
 
   function brushStroke(group, pass) {
@@ -1670,11 +1672,10 @@ robots: noindex
     };
   }
 
-  function wordPasses(parent, word, y, size) {
+  function wordPasses(parent, word, y, size, { center = 320, slant = -12 } = {}) {
     const width = [...word].reduce((sum, letter) => sum + cursive[letter][0], 0);
-    const slant = -12;
     const shear = Math.tan(slant * Math.PI / 180);
-    const x = (640 - width * size) / 2 - 18 * shear * size;
+    const x = center - width * size / 2 - 18 * shear * size;
     const group = draw(parent, 'g', { transform: `translate(${x} ${y}) skewX(${slant}) scale(${size})` });
     const marks = [];
     const measure = draw(group, 'path', { visibility: 'hidden' });
@@ -1720,7 +1721,8 @@ robots: noindex
   function skiGreeting() {
     const first = wordPasses(writing, 'Merry', 514, 2.55);
     const second = wordPasses(writing, 'Christmas', 604, 2.2);
-    const passes = [...first, ...second];
+    const signoff = wordPasses(writing, 'xoxo', 681, 1.15, { center: 431, slant: -23 });
+    const passes = [...first, ...second, ...signoff];
     const rider = skier(writing, 'red', .92);
     let distance = 0;
     let previous;
@@ -1800,7 +1802,7 @@ robots: noindex
     progress(greetingDuration, skiGreeting(), () => {
       svg.classList.remove('ski-sky-playing');
       greetingButton.removeAttribute('aria-disabled');
-      announcement.textContent = 'Merry Christmas!';
+      announcement.textContent = 'Merry Christmas xoxo';
     });
   }
   greetingButton.addEventListener('click', () => runGreeting({ scrollToGreeting: true }));
