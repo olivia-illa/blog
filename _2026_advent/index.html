@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Merry Christmas · Advent Calendar 2026
+title: 24 Days of Blogmas · Advent Calendar 2026
 advent_year: 2026
 advent_calendar: true
 permalink: /advent/
@@ -12,10 +12,10 @@ body_class: page-advent
 {% assign december = advent_year | append: "-12-" %}
 
 <link rel="stylesheet" href="{{ '/assets/css/advent.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<p class="catalogue-intro-line advent-intro-line">let me try blogmas</p>
+<p class="catalogue-intro-line advent-intro-line">a fun challenge perhaps</p>
 <article class="advent-calendar">
   <h1>
-    <button class="advent-heading-trigger" type="button" aria-label="Merry Christmas · Advent Calendar 2026 — play the Christmas animations">
+    <button class="advent-heading-trigger" type="button" aria-label="{{ page.title | escape }} — play the Christmas animations">
       {% include advent-heading.svg %}
     </button>
   </h1>

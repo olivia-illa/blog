@@ -1,18 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="advent-heading" viewBox="0 0 480 73" role="img" aria-labelledby="advent-heading-title">
-  <title id="advent-heading-title">Merry Christmas · Advent Calendar 2026</title>
-  <g transform="translate(35.65 1) scale(1.34 1)" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Merry -->
-    <path d="M0 21C3 10 13 6 16 11Q19 16 9 40Q14 27 24 13Q30 5 31 13Q32 21 23 38Q30 24 38 15Q47 6 45 17L39 34Q37 42 44 39L51 32
-      Q58 32 61 27Q64 21 59 22Q53 23 51 32Q49 42 57 40Q62 39 67 32L72 23Q68 28 73 29Q78 28 78 25Q76 31 74 36Q72 43 79 39L85 33L90 23Q86 28 91 29Q96 28 96 25Q94 31 92 36Q90 43 97 39L103 33
-      Q106 29 107 24Q99 41 108 39Q114 38 120 23Q117 34 112 45Q107 54 102 50Q98 46 111 42L126 36"/>
-    <!-- Christmas -->
-    <path d="M157 19Q163 17 161 11Q159 5 152 9Q142 14 138 29Q135 42 145 42Q153 42 158 35L164 29
-      Q172 19 174 12Q175 5 171 7Q166 12 160 39Q170 23 175 24Q178 25 174 34Q170 44 178 39L184 33L189 23Q185 28 190 29Q195 28 195 25Q193 31 191 36Q189 43 196 39L202 33L206 24Q201 34 201 37Q202 44 210 37L215 31
-      Q222 25 223 21Q218 23 220 29Q227 37 220 40Q214 43 211 37Q218 39 227 35L233 29Q243 9 239 10Q235 11 231 27Q225 44 234 40L242 33L246 24L241 39Q250 24 254 24Q257 24 252 36Q260 23 264 24Q268 24 263 33Q259 43 267 39L272 34
-      Q275 24 280 24Q286 23 282 32Q278 42 273 40Q269 38 272 33M285 24Q278 42 286 39L294 32
-      Q299 25 301 21Q297 22 297 28Q304 36 298 40Q291 44 289 37Q296 40 305 35"/>
-    <path stroke-width="1.35" d="M208 18l1-.5M227 24l14-1"/>
-    <path class="advent-heading-bulbs" stroke-width="3.1" d="M12 12h0m10 5h0m13 4h0m4 13h0m18 5h0m15-10h0m18-3h0m13 9h0m13 3h0m-12 10h0m48-36h0m-13 19h0m10 10h0m18-20h0m8 14h0m16-6h0m12 9h0m15 3h0m13-14h0m21 3h0m13 8h0m14-13h0m8 14h0m13-12h0"/>
+  <title id="advent-heading-title">{{ page.title | escape }}</title>
+  <g transform="translate(46 0) scale(1.26 1)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 0)" stroke-width="1.75">
+      <path transform="translate(0 0)" d="M1 17C4 6 23 6 22 15C21 23 5 27 0 37C7 34 13 41 22 35"/>
+      <path transform="translate(22 0)" d="M18 8 1 29Q11 30 24 27M22 10 13 39"/>
+    </g>
+    <g transform="translate(58 5) scale(.86)" stroke-width="1.9">
+      <path d="M1 38C7 29 11 18 15 9M2 16C12 3 27 6 26 17c-1 12-13 24-22 22-5-1-4-6 1-6 6 0 9 7 15 3"/>
+      <path transform="translate(20 0)" d="M0 36c4-2 6-11 12-11 5 0 3 5 1 9-4 7-12 7-11 1 1-5 6-10 11-10m3 0c-5 9-8 16-2 14l4-3"/>
+      <path transform="translate(38 0)" d="M0 36q5-4 8-11c-6 12-4 16 3 10l8-10C12 41 8 50 1 51c-7 0 2-9 10-12l8-3"/>
+      <path transform="translate(57 0)" d="M0 36q6-5 9-13-1 4 3 9c4 6-6 11-9 6q-2-4 3-3 3 5 8 1"/>
+      <path transform="translate(84 0)" d="M0 36q4-5 7-9c4-5 12-2 8 5-4 8-14 10-13 3 0-5 5-9 9-9q-1 9 6 10"/>
+      <path transform="translate(101 0)" d="M0 36C9 26 19 11 16 8c-4-4-12 17-15 31-4 14-12 13-7 6q5-7 22-9M1 28l13-2"/>
+    </g>
+    <g transform="translate(170 0)" stroke-width="1.75">
+      <path transform="translate(0 0)" d="M0 38Q9 28 15 12M4 14C15 2 33 7 29 16q-4 7-15 7c20-5 17 8 8 13-8 4-18 5-22 2m22-2q4 2 7 0"/>
+      <path transform="translate(29 0)" d="M0 36C8 27 18 11 14 8 9 5-1 30 0 36q1 7 13 0"/>
+      <path transform="translate(42 0)" d="M0 36q4-5 7-9c4-5 12-2 8 5-4 8-14 10-13 3 0-5 5-9 9-9q-1 9 6 10"/>
+      <path transform="translate(59 0)" d="M0 36q4-9 10-11c7-2 7 5 2 10-4 5-11 6-10 0 1-6 8-11 13-9m2-1C10 42 7 51 0 51c-7 0 0-8 8-11l11-4"/>
+      <path transform="translate(78 0)" d="M0 36q5-5 8-11l-5 14q10-16 13-13l-4 12q10-15 13-12c3 3-7 16 0 10"/>
+      <path transform="translate(103 0)" d="M0 36c4-2 6-11 12-11 5 0 3 5 1 9-4 7-12 7-11 1 1-5 6-10 11-10m3 0c-5 9-8 16-2 14l4-3"/>
+      <path transform="translate(121 0)" d="M0 36q6-5 9-13-1 4 3 9c4 6-6 11-9 6q-2-4 3-3 3 5 8 1"/>
+    </g>
+    <path class="advent-heading-bulbs" stroke-width="2.55" d="M1 17h0M40 8h0M35 39h0M174 14h0M199 16h0M213 8h0M227 32h0M239 25h0M256 25h0M285 25h0M300 23h0M70.9 12.74h0M85.52 26.5h0M91.54 48.86h0M114.76 24.78h0M143.14 32.52h0M158.62 11.88h0"/>
   </g>
   <text x="240" y="68" font-family="Baskerville, 'Times New Roman', serif" text-anchor="middle"
     font-size="14" letter-spacing="2.4" fill="currentColor">ADVENT CALENDAR 2026</text>
