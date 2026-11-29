@@ -11,13 +11,20 @@ robots: noindex
 <style>
   :root.page-ski-slope {
     --ski-frame-height: 28px;
+    overflow: hidden;
+    overscroll-behavior: none;
+    scrollbar-gutter: auto;
   }
   body.page-ski-slope {
     --snowfield: var(--bg-color);
     --trail-ink: light-dark(#28597e, #e7e3f0);
     padding-inline: 0;
     padding-block-end: 0;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
   }
+  body.page-ski-slope > :is(header, footer) { flex-shrink: 0; }
   body.page-ski-slope > header {
     margin-inline: 1rem;
     padding-bottom: var(--ski-frame-height);
@@ -80,6 +87,8 @@ robots: noindex
     flex-direction: column;
     align-items: stretch;
     max-width: none;
+    box-sizing: border-box;
+    height: 100%;
   }
 
   :root[data-theme="sakura"] body.page-ski-slope {
@@ -103,8 +112,8 @@ robots: noindex
     background-size: 100% clamp(255px, 46vh, 440px);
   }
   :root[data-theme="lombard"] .ski-aurora { display: inline; }
-  .ski-stage { position: relative; isolation: isolate; min-height: 0; }
-  .ski-art { display: block; width: 100%; height: auto; }
+  .ski-stage { position: relative; isolation: isolate; flex: 1 1 0; min-height: 0; }
+  .ski-art { display: block; width: 100%; height: 100%; }
   .ski-outskirts { display: none; }
   .ski-smoke {
     fill: var(--night-smoke);
@@ -144,20 +153,12 @@ robots: noindex
   }
 
   @media (min-width: 768px) {
-    html.page-ski-slope,
-    body.page-ski-slope { overflow: hidden; }
-
-    body.page-ski-slope { height: 100dvh; min-height: 0; }
-    .page-ski-slope > :is(header, footer) { flex-shrink: 0; }
-
-    .ski-card {
-      box-sizing: border-box;
-      height: 100%;
-    }
-    .ski-stage { flex: 1 1 0; }
-    .ski-art { height: 100%; }
     .ski-outskirts { display: inline; }
     .ski-card .ski-spot { width: clamp(14px, 4%, 44px); }
+  }
+  @media (max-width: 767px) {
+    .ski-mountain-position { transform: translateY(-20px); }
+    .ski-break-peak { --peak-y: 13.2%; }
   }
   .ski-spot {
     position: absolute;
@@ -671,6 +672,8 @@ robots: noindex
       </g>
       <circle cx="522" cy="49" r="48" fill="url(#ski-moon-glow)"/>
       <path d="M530 34q-9 10-3 20 3 5 10 7a17 17 0 1 1-7-27Z" fill="var(--night-sky)"/>
+      <g class="ski-mountain-position">
+      <g transform="translate(0 60) scale(1 .76)">
       <path fill="url(#ski-distant-mountains)"
         d="M-1800 209Q-1514 202-1405 132l50-25 41 7 36-18q43 14 78 52l58 14 65-7 52-38 69-43 45 19 48 4 35 23 57 15q45 26 111 39l91-12 62-28 37 1 53-26 38 8 36-3 57 47q31 21 75 29
           C-119 204-80 178-35 145l50-24 29-26 24 1 35-22 37 12 25 18 31 7q57 45 103 52l59-11 28-34 31-16 18-24 31-8 25 12 28-1 30 21 32 11 24 21 43 12Q684 171 731 155
@@ -706,6 +709,8 @@ robots: noindex
         <path d="M369 70l15 8 8 10-11-3-8 5 3-9Z" fill="var(--terrain-shadow)" opacity=".76"/>
         <path d="m345 93-3 3m56-4 4 4m-42-1-2 4" fill="none"
           stroke="var(--peak-snow)" stroke-width="1.3" stroke-linecap="round"/>
+      </g>
+      </g>
       </g>
       <path id="ski-snow-ground" d="M-1800 293C-1465 320-1197 246-915 270C-692 289-486 284-317 258C-186 233-117 244 0 245C143 245 206 264 323 250C453 235 528 240 640 230C807 230 942 270 1108 256C1393 235 1619 269 1930 286V1100H-1800Z"
         fill="var(--snowfield)"/>
@@ -778,7 +783,7 @@ robots: noindex
       <g id="ski-writing"></g>
     </svg>
     <button class="ski-tip-label" type="button"><span>tip the iceberg</span></button>
-    <button class="ski-spot ski-break-peak" type="button" style="--x:57.66%;--y:10.4%"
+    <button class="ski-spot ski-break-peak" type="button" style="--x:57.66%;--y:var(--peak-y, 15.8%)"
       aria-label="Break off the mountain tip and play all animations" title="Break off the mountain tip"></button>
     <button class="ski-spot" type="button" data-scene="couple" style="--x:25%;--y:42.1%" aria-label="Play the couple skiing together"></button>
     <button class="ski-spot" type="button" data-scene="kids" style="--x:75%;--y:41.45%" aria-label="Play the kids bumping into each other"></button>
@@ -1352,12 +1357,18 @@ robots: noindex
     return { x: Number(x), y: Number(y), scale: Number(scale) };
   });
 
-  function nearCabin(point, shift, riderScale) {
-    const x = point.x + shift;
+  function scenePoint(scene, point) {
+    return {
+      x: scene.point.x + (point.x - scene.point.x) * scene.scale + scene.shift,
+      y: scene.point.y + (point.y - scene.point.y) * scene.scale + scene.verticalShift
+    };
+  }
+
+  function nearCabin({ x, y }, riderScale) {
     return cabins.some(cabin =>
       Math.abs(x - cabin.x) < 24 * cabin.scale + 10 * riderScale &&
-      point.y > cabin.y - 38 * cabin.scale - 4 * riderScale &&
-      point.y < cabin.y + 5 * cabin.scale + 25 * riderScale
+      y > cabin.y - 38 * cabin.scale - 4 * riderScale &&
+      y < cabin.y + 5 * cabin.scale + 25 * riderScale
     );
   }
 
@@ -1366,19 +1377,17 @@ robots: noindex
     const step = Math.min(.06, 3 / rider.trail.length);
     while (rider.travel < target) {
       const next = Math.min(target, rider.travel + step);
-      const point = rider.trail.pointAt(next);
-      const current = rider.trail.pointAt(rider.travel);
+      const point = scenePoint(rider.scene, rider.trail.pointAt(next));
+      const current = scenePoint(rider.scene, rider.trail.pointAt(rider.travel));
       const obstacles = [...movingRiders, ...placements.filter(scene => !scene.hasRiders)];
       const blocked = obstacles.some(other => {
         if (other.scene === rider.scene || other === rider.scene) return false;
-        const shift = other.scene?.shift ?? other.shift;
-        const x = other.point.x + shift - rider.scene.shift;
-        const y = other.point.y + (other.scene?.verticalShift ?? other.verticalShift) - rider.scene.verticalShift;
+        const { x, y } = scenePoint(other.scene ?? other, other.point);
         const distance = Math.hypot(point.x - x, point.y - y);
         return distance < 23 && distance < Math.hypot(current.x - x, current.y - y) - .05;
       });
-      if (blocked || (nearCabin(point, rider.scene.shift, rider.scale) &&
-        !nearCabin(current, rider.scene.shift, rider.scale))) break;
+      const scale = rider.scale * rider.scene.scale;
+      if (blocked || (nearCabin(point, scale) && !nearCabin(current, scale))) break;
       rider.travel = next;
     }
     rider.point = rider.trail.pointAt(rider.travel);
@@ -1388,23 +1397,37 @@ robots: noindex
     couple: -.52, kids: .55, lesson: -1.12, pro: .27,
     angels: .68, stuck: -.27, dog: -.96, snowballs: .96
   };
+  // Portrait positions leave room below the lift and keep the lettering area open.
+  const portraitPositions = {
+    couple: [96, 325], kids: [476, 374], lesson: [78, 431], pro: [364, 418],
+    angels: [505, 510], stuck: [82, 551], dog: [219, 405], snowballs: [568, 450],
+    sled: [54, 694], tube: [597, 594], grizzly: [196, 497], huskies: [527, 667],
+    roller: [425, 474], penguins: [139, 653], cat: [56, 604], treeSled: [296, 722],
+    santa: [388, 348], reindeer: [118, 599], snowman: [578, 725],
+    'skier-0': [219, 329], 'skier-1': [287, 448], 'skier-2': [314, 314],
+    'skier-3': [598, 499], 'skier-4': [584, 390], 'skier-5': [155, 717],
+    'skier-6': [559, 551], 'skier-7': [153, 548], 'skier-8': [255, 365]
+  };
 
   function fitSlope() {
     const aspect = stage.clientWidth / stage.clientHeight;
     const width = desktop.matches ? Math.max(640, 760 * aspect) : 640;
     const height = desktop.matches ? Math.max(760, 640 / aspect) : 760;
     if (!Number.isFinite(width + height)) return;
+    svg.setAttribute('preserveAspectRatio', desktop.matches ? 'xMidYMid meet' : 'none');
     svg.setAttribute('viewBox', `${(640 - width) / 2} ${(760 - height) / 2} ${width} ${height}`);
     stage.style.setProperty('--scene-x', 640 / width);
     stage.style.setProperty('--scene-y', 760 / height);
     const expansion = Math.min(520, (width - 640) * .44);
     for (const scene of placements) {
       const { button, group, x, y, spread, wideDrop } = scene;
-      const shift = scene.shift = spread * expansion;
-      const verticalShift = scene.verticalShift = wideDrop * expansion / 520;
+      const portrait = !desktop.matches && portraitPositions[button.dataset.scene];
+      const shift = scene.shift = portrait ? portrait[0] - x * 6.4 : spread * expansion;
+      const verticalShift = scene.verticalShift = portrait ? portrait[1] - y * 7.6 : wideDrop * expansion / 520;
+      const scale = scene.scale = portrait ? .8 : 1;
       button.style.setProperty('--x', x + shift / 6.4 + '%');
       button.style.setProperty('--y', y + verticalShift / 7.6 + '%');
-      place(group, shift, verticalShift);
+      group.setAttribute('transform', `translate(${shift + scene.point.x * (1 - scale)} ${verticalShift + scene.point.y * (1 - scale)}) scale(${scale})`);
     }
   }
 
@@ -1440,7 +1463,7 @@ robots: noindex
     const y = parseFloat(button.style.getPropertyValue('--y'));
     const scene = {
       button, group, x, y, loops: greetingLoops.has(name), spread: character?.spread ?? sceneSpread[name],
-      wideDrop: character?.wideDrop ?? 0, shift: 0, verticalShift: 0,
+      wideDrop: character?.wideDrop ?? 0, shift: 0, verticalShift: 0, scale: 1,
       duration: character?.duration ?? scenes[name]?.duration ?? 2200,
       point: { x: x * 6.4, y: y * 7.6 + 6 }, hasRiders: Boolean(scenes[name])
     };
@@ -1724,6 +1747,7 @@ robots: noindex
     const signoff = wordPasses(writing, 'xoxo', 681, 1.15, { center: 431, slant: -23 });
     const passes = [...first, ...second, ...signoff];
     const rider = skier(writing, 'red', .92);
+    writing.prepend(rider);
     let distance = 0;
     let previous;
     const sections = [];
@@ -1782,7 +1806,7 @@ robots: noindex
 
   const greetingDuration = 16500;
 
-  function runGreeting({ scrollToGreeting = false, fullScene = false } = {}) {
+  function runGreeting({ fullScene = false } = {}) {
     if (greetingButton.getAttribute('aria-disabled') === 'true') return;
     greetingButton.setAttribute('aria-disabled', 'true');
     announcement.textContent = '';
@@ -1794,18 +1818,13 @@ robots: noindex
       }
       runLift(true);
     }
-    const artBounds = svg.getBoundingClientRect();
-    const greetingTop = artBounds.top + artBounds.height * .69;
-    if (scrollToGreeting && greetingTop < 0 && !desktop.matches) {
-      window.scrollBy({ top: greetingTop - 24, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-    }
     progress(greetingDuration, skiGreeting(), () => {
       svg.classList.remove('ski-sky-playing');
       greetingButton.removeAttribute('aria-disabled');
       announcement.textContent = 'Merry Christmas xoxo';
     });
   }
-  greetingButton.addEventListener('click', () => runGreeting({ scrollToGreeting: true }));
+  greetingButton.addEventListener('click', () => runGreeting());
 
   const peakButton = document.querySelector('.ski-break-peak');
   document.querySelector('.ski-tip-label').addEventListener('click', () => peakButton.click());
