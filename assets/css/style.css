@@ -506,7 +506,7 @@ body > footer::before { top: 0; border-top: 1px solid var(--section-border); }
 
 .advent-border-scallops {
   --advent-divider: url("../images/advent-post-scallops.svg");
-  --advent-divider-width: 48px;
+  --advent-divider-width: 84px;
 }
 
 .advent-border-bows {
@@ -516,7 +516,7 @@ body > footer::before { top: 0; border-top: 1px solid var(--section-border); }
 
 .advent-border-scrolls {
   --advent-divider: url("../images/advent-post-scrolls.svg");
-  --advent-divider-width: 64px;
+  --advent-divider-width: 96px;
 }
 
 .page-advent-post > header > nav::after,
