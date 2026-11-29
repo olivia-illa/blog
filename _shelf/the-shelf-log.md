@@ -1,6 +1,17 @@
 ---
 entries:
 
+  - title: "The Great Gatsby"
+    creator: "Baz Luhrmann"
+    creator_role: "Director"
+    spine_cast: ["Leonardo DiCaprio", "Tobey Maguire"]
+    medium: "dvd"
+    edition: "2013"
+    status: "Finished"
+    status_date: "2026-11-30"
+    logged_on: "2026-11-30"
+    publication_source: "https://wbpinewmedia.warnerbros.com/thegreatgatsby/"
+
   - title: "The Mentalist"
     creator: "Bruno Heller"
     creator_role: "Creator"
