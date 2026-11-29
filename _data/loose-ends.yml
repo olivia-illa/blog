@@ -35,7 +35,7 @@
 - title: Advent Calendar
   url: /advent/
   paths:
-    - _advent
+    - _2026_advent
     - _includes/advent-heading.svg
     - assets/css/advent.css
     - assets/js/advent.js

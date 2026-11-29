@@ -4,7 +4,7 @@ Jekyll::Hooks.register :site, :post_read do |site|
   # Observe the site's build clock so previews and production share the date boundary.
   today = site.time.getlocal("+08:00").to_date
   site.config["advent_today"] = today.strftime("%Y%m%d").to_i
-  calendar = site.collections["advent"]
+  calendar = site.collections["2026_advent"]
   next unless calendar
 
   calendar.docs.reject! do |entry|

@@ -499,6 +499,16 @@ body > footer::before {
 body > header > nav::after { bottom: 0; border-bottom: 1px solid var(--section-border); }
 body > footer::before { top: 0; border-top: 1px solid var(--section-border); }
 
+.page-advent-post > header > nav::after,
+.page-advent-post > footer::before {
+  height: 9px;
+  border: 0;
+  background: url("../images/advent-post-divider.svg") repeat-x center / 35px 9px;
+}
+
+.page-advent-post > header > nav::after { bottom: -4px; }
+.page-advent-post > footer::before { top: -4px; }
+
 footer p {
   margin: 0;
 }

@@ -45,13 +45,14 @@ collections:
     output: false
   race_logs:
     output: false
-  advent:
+  2026_advent:
     output: true
+    permalink: /advent/:name/
 
 defaults:
   - scope:
       path: ""
-      type: advent
+      type: 2026_advent
     values:
       layout: default
       sitemap: false

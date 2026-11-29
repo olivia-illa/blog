@@ -25,5 +25,5 @@ layout: default
       </time>
     </div>
   {% endif %}
-  {% include post-navigation.html %}
+  {% unless page.advent_date %}{% include post-navigation.html %}{% endunless %}
 </article>
