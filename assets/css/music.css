@@ -110,3 +110,47 @@ html.page-music::-webkit-scrollbar, body.page-music::-webkit-scrollbar, .page-mu
 .music-shelf:nth-child(2) .shelf-bracket-right { transform:none; }
 .music-shelf:nth-child(2) .shelf-album > .shelf-bracket-middle { transform:translateX(18px) rotate(2deg); }
 .music-shelf:nth-child(2) .shelf-album:nth-of-type(odd) > .shelf-bracket-middle { transform:translateX(18px) rotate(-2deg) scaleX(-1); }
+
+/* The Advent shelves sit inside a scrolling post instead of a fixed-height room. */
+.music-room-christmas {
+  display:block;
+  top:auto;
+  margin:0 0 2rem;
+}
+
+.music-room-christmas .music-shelf {
+  min-height:clamp(11rem, 30vw, 16rem);
+}
+
+.music-room-christmas .music-shelf-scroll {
+  height:auto;
+  container-type:normal;
+}
+
+.music-room-christmas .music-shelf-track {
+  min-height:clamp(11rem, 30vw, 16rem);
+  padding-top:1rem;
+}
+
+.music-room-christmas .shelf-album {
+  flex-basis:clamp(85px, 22vw, 150px);
+  width:clamp(85px, 22vw, 150px);
+}
+
+.music-room-christmas .music-shelf-garland {
+  position:absolute;
+  z-index:2;
+  bottom:60px;
+  left:0;
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:7rem;
+  margin:0;
+  transform:translateY(77%);
+  pointer-events:none;
+}
+
+@media (max-width:600px) {
+  .music-room-christmas .music-shelf-garland { bottom:46px; }
+}

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 95" preserveAspectRatio="none">
+  <defs>
+    <path id="leaf" d="M0 0Q-7-9-2-22Q7-17 0 0Z"/>
+    <g id="sprig" stroke="#364335" stroke-width="1">
+      <use href="#leaf" fill="#56634a" transform="rotate(-66) scale(1.15)"/>
+      <use href="#leaf" fill="#6c7758" transform="rotate(-40)"/>
+      <use href="#leaf" fill="#4c6048" transform="rotate(-13) scale(1.12)"/>
+      <use href="#leaf" fill="#74805f" transform="rotate(28) scale(.92)"/>
+      <use href="#leaf" fill="#566b4e" transform="rotate(57)"/>
+      <use href="#leaf" fill="#657452" transform="rotate(113) scale(.9)"/>
+      <use href="#leaf" fill="#4e6249" transform="rotate(155)"/>
+    </g>
+    <g id="berries" stroke="#5a473a" stroke-width=".8">
+      <circle cx="-5" cy="1" r="3.3" fill="#ac513d"/>
+      <circle cx="2" cy="-3" r="3" fill="#c16851"/>
+      <circle cx="5" cy="4" r="2.6" fill="#e9d6ad"/>
+    </g>
+    <pattern id="ribbon" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(21)">
+      <rect width="7" height="7" fill="#eccebe"/>
+      <path d="M1 0v7M4 0v7" stroke="#b77c74" stroke-width="1.15"/>
+    </pattern>
+    <g id="bow" fill="url(#ribbon)" stroke="#79594d" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M-3 2C-6 18-14 28-23 39l9-2 4 7C-2 25 1 14 2 4Z"/>
+      <path d="M1 3C4 18 12 29 19 42l3-9 8 1C17 23 11 12 5 2Z"/>
+      <path d="M0 0C-9-10-21-16-25-8c-3 5-4 12 0 14C-18 10-7 5 0 2Z"/>
+      <path d="M1 0C12-12 24-16 28-8c3 6 4 13-1 14C18 10 8 6 1 2Z"/>
+      <rect x="-4" y="-4" width="9" height="10" rx="2"/>
+    </g>
+  </defs>
+  <path d="M30 26Q124 86 241 25Q356 86 450 26M30 26q-2 21 5 41m415-41q2 22-4 41" fill="none" stroke="#485941" stroke-width="5" stroke-linecap="round"/>
+  <g>
+    <use href="#sprig" transform="translate(31 52) rotate(-13)"/>
+    <use href="#sprig" transform="translate(35 69) rotate(24) scale(.85)"/>
+    <use href="#sprig" transform="translate(45 34) rotate(-17)"/>
+    <use href="#sprig" transform="translate(64 42) rotate(-27)"/>
+    <use href="#sprig" transform="translate(85 49) rotate(-10)"/>
+    <use href="#sprig" transform="translate(106 53) rotate(12)"/>
+    <use href="#sprig" transform="translate(127 55) rotate(-14)"/>
+    <use href="#sprig" transform="translate(148 54) rotate(26)"/>
+    <use href="#sprig" transform="translate(170 51) rotate(18)"/>
+    <use href="#sprig" transform="translate(192 45) rotate(38)"/>
+    <use href="#sprig" transform="translate(213 38) rotate(19)"/>
+    <use href="#sprig" transform="translate(231 30) rotate(40)"/>
+    <use href="#sprig" transform="translate(249 30) rotate(-31)"/>
+    <use href="#sprig" transform="translate(268 39) rotate(-15)"/>
+    <use href="#sprig" transform="translate(289 46) rotate(-32)"/>
+    <use href="#sprig" transform="translate(310 51) rotate(-12)"/>
+    <use href="#sprig" transform="translate(331 54) rotate(14)"/>
+    <use href="#sprig" transform="translate(353 55) rotate(-7)"/>
+    <use href="#sprig" transform="translate(375 53) rotate(24)"/>
+    <use href="#sprig" transform="translate(397 49) rotate(-7)"/>
+    <use href="#sprig" transform="translate(417 42) rotate(33)"/>
+    <use href="#sprig" transform="translate(436 34) rotate(19)"/>
+    <use href="#sprig" transform="translate(450 52) rotate(15)"/>
+    <use href="#sprig" transform="translate(445 69) rotate(-20) scale(.85)"/>
+  </g>
+  <use href="#berries" x="35" y="66"/>
+  <use href="#berries" x="66" y="39"/>
+  <use href="#berries" x="106" y="56"/>
+  <use href="#berries" x="151" y="52"/>
+  <use href="#berries" x="190" y="42"/>
+  <use href="#berries" x="277" y="42"/>
+  <use href="#berries" x="318" y="55"/>
+  <use href="#berries" x="366" y="52"/>
+  <use href="#berries" x="412" y="42"/>
+  <use href="#berries" x="445" y="66"/>
+  <use href="#bow" transform="translate(31 25) rotate(-8) scale(.83)"/>
+  <use href="#bow" transform="translate(240 24) rotate(4) scale(.9)"/>
+  <use href="#bow" transform="translate(449 25) rotate(8) scale(.83)"/>
+</svg>
