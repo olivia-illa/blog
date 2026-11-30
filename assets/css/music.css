@@ -115,11 +115,12 @@ html.page-music::-webkit-scrollbar, body.page-music::-webkit-scrollbar, .page-mu
 .music-room-christmas {
   display:block;
   top:auto;
-  margin:0 0 2rem;
+  margin:0 -1.375rem 2rem;
 }
 
 .music-room-christmas .music-shelf {
   min-height:clamp(11rem, 30vw, 16rem);
+  margin-bottom:2.75rem;
 }
 
 .music-room-christmas .music-shelf-scroll {
@@ -137,18 +138,37 @@ html.page-music::-webkit-scrollbar, body.page-music::-webkit-scrollbar, .page-mu
   width:clamp(85px, 22vw, 150px);
 }
 
+.music-room-christmas .album-caption h2 {
+  font:400 .7rem/1.4 var(--font-mono);
+}
+
+.post-article .music-room-christmas .album-link {
+  text-decoration:none;
+}
+
+.post-article .post-kicker {
+  margin:1rem 0 .25rem;
+  font:italic .85rem/1.5 var(--font-mono);
+}
+
+.post-kicker + h1 {
+  margin-top:0;
+}
+
 .music-room-christmas .music-shelf-garland {
   position:absolute;
   z-index:2;
   bottom:60px;
-  left:0;
-  display:block;
-  width:100%;
-  height:auto;
-  max-height:7rem;
-  margin:0;
-  transform:translateY(77%);
+  inset-inline:0;
+  height:clamp(64px, 14vw, 95px);
+  background: url("../images/christmas-shelf-garland.svg") repeat-x 23px top / auto 100%;
+  transform:translateY(85%);
   pointer-events:none;
+}
+
+.music-room-christmas .music-shelf:nth-child(2) .music-shelf-garland {
+  background-position-x:131px;
+  transform:translateY(85%) scaleX(-1);
 }
 
 @media (max-width:600px) {

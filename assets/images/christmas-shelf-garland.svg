@@ -1,70 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 95" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 116">
   <defs>
-    <path id="leaf" d="M0 0Q-7-9-2-22Q7-17 0 0Z"/>
-    <g id="sprig" stroke="#364335" stroke-width="1">
-      <use href="#leaf" fill="#56634a" transform="rotate(-66) scale(1.15)"/>
-      <use href="#leaf" fill="#6c7758" transform="rotate(-40)"/>
-      <use href="#leaf" fill="#4c6048" transform="rotate(-13) scale(1.12)"/>
-      <use href="#leaf" fill="#74805f" transform="rotate(28) scale(.92)"/>
-      <use href="#leaf" fill="#566b4e" transform="rotate(57)"/>
-      <use href="#leaf" fill="#657452" transform="rotate(113) scale(.9)"/>
-      <use href="#leaf" fill="#4e6249" transform="rotate(155)"/>
-    </g>
-    <g id="berries" stroke="#5a473a" stroke-width=".8">
-      <circle cx="-5" cy="1" r="3.3" fill="#ac513d"/>
-      <circle cx="2" cy="-3" r="3" fill="#c16851"/>
-      <circle cx="5" cy="4" r="2.6" fill="#e9d6ad"/>
-    </g>
-    <pattern id="ribbon" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(21)">
-      <rect width="7" height="7" fill="#eccebe"/>
-      <path d="M1 0v7M4 0v7" stroke="#b77c74" stroke-width="1.15"/>
-    </pattern>
-    <g id="bow" fill="url(#ribbon)" stroke="#79594d" stroke-width="1.1" stroke-linejoin="round">
-      <path d="M-3 2C-6 18-14 28-23 39l9-2 4 7C-2 25 1 14 2 4Z"/>
-      <path d="M1 3C4 18 12 29 19 42l3-9 8 1C17 23 11 12 5 2Z"/>
-      <path d="M0 0C-9-10-21-16-25-8c-3 5-4 12 0 14C-18 10-7 5 0 2Z"/>
-      <path d="M1 0C12-12 24-16 28-8c3 6 4 13-1 14C18 10 8 6 1 2Z"/>
-      <rect x="-4" y="-4" width="9" height="10" rx="2"/>
+    <g id="bow">
+      <path fill="currentColor" d="M0 1C-9-2-22-8-21-13c1-7 8-5 11-1C-5-9-5-5 0 1Zm1 0c3-6 8-17 15-16 5 1 5 7 1 9C12-3 8-5 1 1Z"/>
+      <path d="M-17-13Q-12-15-3-3m6 1q8-10 13-10" fill="none" stroke="#fff6e6" stroke-width="1.1" opacity=".43"/>
+      <path d="M-4 0q4-5 8-1l-1 5q-2 2-6-1Z" fill="currentColor" stroke="#673529" stroke-opacity=".44"/>
     </g>
   </defs>
-  <path d="M30 26Q124 86 241 25Q356 86 450 26M30 26q-2 21 5 41m415-41q2 22-4 41" fill="none" stroke="#485941" stroke-width="5" stroke-linecap="round"/>
-  <g>
-    <use href="#sprig" transform="translate(31 52) rotate(-13)"/>
-    <use href="#sprig" transform="translate(35 69) rotate(24) scale(.85)"/>
-    <use href="#sprig" transform="translate(45 34) rotate(-17)"/>
-    <use href="#sprig" transform="translate(64 42) rotate(-27)"/>
-    <use href="#sprig" transform="translate(85 49) rotate(-10)"/>
-    <use href="#sprig" transform="translate(106 53) rotate(12)"/>
-    <use href="#sprig" transform="translate(127 55) rotate(-14)"/>
-    <use href="#sprig" transform="translate(148 54) rotate(26)"/>
-    <use href="#sprig" transform="translate(170 51) rotate(18)"/>
-    <use href="#sprig" transform="translate(192 45) rotate(38)"/>
-    <use href="#sprig" transform="translate(213 38) rotate(19)"/>
-    <use href="#sprig" transform="translate(231 30) rotate(40)"/>
-    <use href="#sprig" transform="translate(249 30) rotate(-31)"/>
-    <use href="#sprig" transform="translate(268 39) rotate(-15)"/>
-    <use href="#sprig" transform="translate(289 46) rotate(-32)"/>
-    <use href="#sprig" transform="translate(310 51) rotate(-12)"/>
-    <use href="#sprig" transform="translate(331 54) rotate(14)"/>
-    <use href="#sprig" transform="translate(353 55) rotate(-7)"/>
-    <use href="#sprig" transform="translate(375 53) rotate(24)"/>
-    <use href="#sprig" transform="translate(397 49) rotate(-7)"/>
-    <use href="#sprig" transform="translate(417 42) rotate(33)"/>
-    <use href="#sprig" transform="translate(436 34) rotate(19)"/>
-    <use href="#sprig" transform="translate(450 52) rotate(15)"/>
-    <use href="#sprig" transform="translate(445 69) rotate(-20) scale(.85)"/>
-  </g>
-  <use href="#berries" x="35" y="66"/>
-  <use href="#berries" x="66" y="39"/>
-  <use href="#berries" x="106" y="56"/>
-  <use href="#berries" x="151" y="52"/>
-  <use href="#berries" x="190" y="42"/>
-  <use href="#berries" x="277" y="42"/>
-  <use href="#berries" x="318" y="55"/>
-  <use href="#berries" x="366" y="52"/>
-  <use href="#berries" x="412" y="42"/>
-  <use href="#berries" x="445" y="66"/>
-  <use href="#bow" transform="translate(31 25) rotate(-8) scale(.83)"/>
-  <use href="#bow" transform="translate(240 24) rotate(4) scale(.9)"/>
-  <use href="#bow" transform="translate(449 25) rotate(8) scale(.83)"/>
+
+  <!-- Each colour follows its own line, loose enough to cross and twist. -->
+  <path fill="#963f36" d="M0 13C40 57 69 61 112 23q1-1 3 1C75 72 36 66 0 19Zm112 9c35 21 53 55 97 20l3 2c-40 47-71 8-101-18Zm97 19c33 32 79 42 125-7l2 3c-42 60-95 46-127 8Zm125-8c48 25 74 43 120-12l3 2c-39 65-76 47-123 15Zm119-12c44 34 76 31 127-8v6c-46 44-91 38-127 7Z"/>
+  <path fill="#a6aeb0" d="M0 17c35 17 71 46 114 9l-1 4C75 75 31 47 0 22Zm112 8c27 40 58 55 98 18l2 4c-40 46-77 30-100-18Zm97 18c37 45 85 40 125-9l2 5c-44 59-90 58-126 9Zm125-7c38 35 76 41 122-13l1 5c-41 64-86 49-124 12Zm120-12c48 45 82 34 126-6v5c-38 43-81 56-126 5Z"/>
+  <path fill="#d5a58e" d="M0 15c37 29 75 14 113 9l1 4C81 34 39 53 0 20Zm112 8c44 19 55 41 98 19l1 4c-43 28-60 3-99-18Zm96 19c37 26 84 26 128-7l1 3c-37 38-88 42-128 8Zm126-8c40 14 78 24 122-12l1 4c-41 44-86 32-123 12Zm120-13c47 15 83 30 126-6v5c-43 38-76 24-125 6Z"/>
+  <path fill="#e8d2b3" d="M0 22c58 41 77 31 113 7l1 2C80 61 46 64 0 25Zm114 4c37 40 62 47 95 19l1 3c-34 33-67 24-96-18Zm96 19c40 41 87 25 125-8l1 3c-38 38-90 55-126 9Zm125-8c40 29 85 30 121-13v3c-31 48-77 47-121 13Zm120-11c43 32 82 37 125-1v3c-44 40-83 37-125 2Z"/>
+
+  <!-- Tails vary in length and curl. -->
+  <path fill="#a6aeb0" d="M7 16c35 23 0 43 17 62l-6 6C2 60 28 39 4 20Zm108 8c19 22-8 43 5 52l-6 6c-13-19 9-37-2-53Zm94 19c23 22-4 48 15 56l-7 7c-16-13 3-39-10-60Zm125-9c-12 21 3 32 0 46l-8 3c6-18-10-30 4-47Zm123-11c21 39-11 48-1 71l-9-5c-8-17 18-38 6-61Z"/>
+  <path fill="#a34337" d="M5 16c-3 15 12 26 5 44l-5-6c7-13-6-24-4-37Zm107 10c-5 32 30 46 19 69l-4-8c5-16-26-37-19-59Zm222 8c2 28 26 42 16 58l-7-4c12-14-18-35-13-52Zm121-12c-13 20 4 34-13 49l-5 1c14-17 0-32 14-48Z"/>
+  <path fill="#d7a18b" d="M4 17c15 8 26 26 26 41l-7-4c1-12-6-25-23-34Zm205 27c-2 24-16 36-6 66l-8-6c-5-23 8-40 9-57Zm125-8c-3 42 22 45 15 72l-6-6c6-18-22-31-13-65Zm122-13c27 11 21 29 35 47l-8 2c-12-22-8-36-31-46Z"/>
+  <path d="M15 30q22 22 41 25m72-22q23 24 46 27m53-3q41 23 82-6m39-7q38 26 76 6m48-16q52 27 92-4" fill="none" stroke="#fff4e3" stroke-width="1.1" stroke-linecap="round" opacity=".43"/>
+  <use href="#bow" color="#9b4438" transform="translate(1 16) rotate(18) scale(.84)"/>
+  <use href="#bow" color="#a1a9ab" transform="translate(113 26) rotate(-13) scale(.78 .64)"/>
+  <use href="#bow" color="#d4a593" transform="translate(209 44) rotate(11) scale(.63)"/>
+  <use href="#bow" color="#8d3d33" transform="translate(334 36) rotate(-17) scale(.83 .65)"/>
+  <use href="#bow" color="#cf9c89" transform="translate(455 23) rotate(12) scale(1.02 .87)"/>
+  <use href="#bow" color="#9b4438" transform="translate(581 16) rotate(18) scale(.84)"/>
 </svg>

@@ -1,8 +1,12 @@
 <section class="music-room{% if include.christmas %} music-room-christmas{% endif %}" aria-label="My music shelves">
-  {% assign shelves = 'singles|albums' | split: '|' %}
+  {% if include.christmas %}
+    {% assign shelves = 'upper|lower' | split: '|' %}
+  {% else %}
+    {% assign shelves = 'singles|albums' | split: '|' %}
+  {% endif %}
   {% for shelf in shelves %}
   <section class="music-shelf" aria-label="Music shelf {{ forloop.index }}">
-    <div class="music-shelf-scroll" role="region" aria-label="Shelf {{ forloop.index }} albums, scroll left and right"{% if include.tracks and include.tracks.size > 0 %} tabindex="0"{% endif %}>
+    <div class="music-shelf-scroll" role="region" aria-label="Shelf {{ forloop.index }} {% if include.christmas %}tracks{% else %}albums{% endif %}, scroll left and right"{% if include.tracks and include.tracks.size > 0 %} tabindex="0"{% endif %}>
       <div class="music-shelf-track">
         <svg class="shelf-bracket shelf-bracket-left" viewBox="0 0 30 60" aria-hidden="true"><path class="bracket-side" d="M20 3 L28 -3 L27 52 L19 59 Z"/><path class="bracket-front" d="M2 1 L20 3 L19 59 L1 57 Z"/><ellipse cx="10.5" cy="14" rx="2.5" ry="3"/><ellipse cx="9.8" cy="46" rx="2.5" ry="3"/></svg>
         <svg class="shelf-bracket shelf-bracket-right" viewBox="0 0 30 60" aria-hidden="true"><path class="bracket-side" d="M20 3 L28 -3 L27 52 L19 59 Z"/><path class="bracket-front" d="M2 1 L20 3 L19 59 L1 57 Z"/><ellipse cx="10.5" cy="14" rx="2.5" ry="3"/><ellipse cx="9.8" cy="46" rx="2.5" ry="3"/></svg>
@@ -11,14 +15,14 @@
         <article class="shelf-album">
           {% assign add_bracket = false %}
           {% assign bracket_cycle = shelf_position | modulo: 5 %}
-          {% if shelf == 'singles' %}
+          {% if shelf == 'singles' or shelf == 'upper' %}
             {% if shelf_position > 0 %}{% if bracket_cycle == 2 or bracket_cycle == 4 %}{% assign add_bracket = true %}{% endif %}{% endif %}
           {% else %}
             {% if bracket_cycle == 1 or bracket_cycle == 3 %}{% assign add_bracket = true %}{% endif %}
           {% endif %}
           {% if add_bracket %}<svg class="shelf-bracket shelf-bracket-middle" viewBox="0 0 30 60" aria-hidden="true"><path class="bracket-side" d="M20 3 L28 -3 L27 52 L19 59 Z"/><path class="bracket-front" d="M2 1 L20 3 L19 59 L1 57 Z"/><ellipse cx="10.5" cy="14" rx="2.5" ry="3"/><ellipse cx="9.8" cy="46" rx="2.5" ry="3"/></svg>{% endif %}
           {% assign shelf_position = shelf_position | plus: 1 %}
-          <a class="album-link" href="{{ album.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Listen to {{ album.title | escape }} by {{ album.artist | escape }} on Spotify">
+          <a class="album-link" href="{{ album.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{% if album.url contains '/search/' %}Find{% else %}Listen to{% endif %} {{ album.title | escape }} by {{ album.artist | escape }} on Spotify">
             <div class="album-art" style="--cover-scale:{{ album.cover_scale | default: 1 }};--cover-offset-x:{{ album.cover_offset_x | default: '0%' }}">
               <span class="album-monogram" aria-hidden="true">{{ album.artist | slice: 0 }}<small>♫</small></span>
               {% if album.cover %}<img src="{% if album.cover contains '://' %}{{ album.cover | escape }}{% else %}{{ album.cover | relative_url }}{% endif %}" alt="{{ album.title | escape }} cover" loading="lazy">{% endif %}
@@ -38,7 +42,7 @@
       </svg>
     </div>
     {% if include.christmas %}
-    <img class="music-shelf-garland" src="{{ '/assets/images/christmas-shelf-garland.svg' | relative_url }}" alt="" width="480" height="95">
+    <div class="music-shelf-garland" aria-hidden="true"></div>
     {% endif %}
   </section>
   {% endfor %}

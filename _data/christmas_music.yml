@@ -1,0 +1,125 @@
+- title: "All I Want for Christmas Is You"
+  artist: "Mariah Carey"
+  url: https://open.spotify.com/track/4Afwhq3Z3diUZAaNzQSvfL
+  cover: /assets/images/christmas-music/all-i-want.jpg
+  shelf: upper
+
+- title: "Happy Xmas (War Is Over)"
+  artist: "Miley Cyrus, Mark Ronson, Sean Ono Lennon"
+  url: https://open.spotify.com/search/Happy%20Xmas%20%28War%20Is%20Over%29%20Miley%20Cyrus%2C%20Mark%20Ronson%2C%20Sean%20Ono%20Lennon
+  cover: /assets/images/christmas-music/happy-xmas.jpg
+  shelf: upper
+
+- title: "Mistletoe"
+  artist: "Justin Bieber"
+  url: https://open.spotify.com/track/40THlY7rVvkCj4mQpk0jUq
+  cover: /assets/images/christmas-music/mistletoe.jpg
+  shelf: upper
+
+- title: "Last Christmas"
+  artist: "Wham!"
+  url: https://open.spotify.com/track/2yVRURlW6lq9HZOq6ON5vI
+  cover: /assets/images/christmas-music/last-christmas.jpg
+  shelf: upper
+
+- title: "White Christmas (with Shy'm)"
+  artist: "Michael Bublé, Shy'm"
+  url: https://open.spotify.com/search/White%20Christmas%20%28with%20Shy%27m%29%20Michael%20Bubl%C3%A9%2C%20Shy%27m
+  cover: /assets/images/christmas-music/white-christmas.jpg
+  shelf: upper
+
+- title: "Baby, It's Cold Outside"
+  artist: "Brett Eldredge, Meghan Trainor"
+  url: https://open.spotify.com/track/19Cf3CqOcfhxfuP9yGUYoK
+  cover: /assets/images/christmas-music/baby-its-cold-outside.jpg
+  shelf: upper
+
+- title: "Snow In California"
+  artist: "Ariana Grande"
+  url: https://open.spotify.com/search/Snow%20In%20California%20Ariana%20Grande
+  cover: /assets/images/christmas-music/snow-in-california.jpg
+  shelf: upper
+
+- title: "My Only Wish (This Year)"
+  artist: "Britney Spears"
+  url: https://open.spotify.com/track/0Gpi874gHLJ63L5eOn8r8C
+  cover: /assets/images/christmas-music/my-only-wish.jpg
+  shelf: upper
+
+- title: "Santa Tell Me"
+  artist: "Ariana Grande"
+  url: https://open.spotify.com/track/5wiEgTtkciYkZFivVDnYeo
+  cover: /assets/images/christmas-music/santa-tell-me.jpg
+  shelf: upper
+
+- title: "Jingle Bell Rock"
+  artist: "Glee Cast"
+  url: https://open.spotify.com/search/Jingle%20Bell%20Rock%20Glee%20Cast
+  cover: /assets/images/christmas-music/jingle-bell-rock.jpg
+  shelf: upper
+
+- title: "Feliz Navidad - Recorded at Spotify Studios NYC"
+  artist: "Why Don't We"
+  url: https://open.spotify.com/track/4uqRDeCgXPLQFYqA5uf5Tr
+  cover: /assets/images/christmas-music/feliz-navidad.jpg
+  shelf: upper
+
+- title: "You Make It Feel Like Christmas"
+  artist: "Gwen Stefani, Blake Shelton"
+  url: https://open.spotify.com/track/5pnSdExX9xFD0qGhct8JSy
+  cover: /assets/images/christmas-music/you-make-it-feel-like-christmas.jpg
+  shelf: lower
+
+- title: "Christmas All Over Again"
+  artist: "Tom Petty and the Heartbreakers"
+  url: https://open.spotify.com/search/Christmas%20All%20Over%20Again%20Tom%20Petty%20and%20the%20Heartbreakers
+  cover: /assets/images/christmas-music/christmas-all-over-again.jpg
+  shelf: lower
+
+- title: "One More Sleep"
+  artist: "Leona Lewis"
+  url: https://open.spotify.com/track/5S3ocycAMGHIqjiaFHXGlz
+  cover: /assets/images/christmas-music/one-more-sleep.jpg
+  shelf: lower
+
+- title: "The Christmas Song (Chestnuts Roasting on an Open Fire)"
+  artist: "John Legend"
+  url: https://open.spotify.com/search/The%20Christmas%20Song%20%28Chestnuts%20Roasting%20on%20an%20Open%20Fire%29%20John%20Legend
+  cover: /assets/images/christmas-music/christmas-song-john-legend.jpg
+  shelf: lower
+
+- title: "Christmas Time"
+  artist: "Bryan Adams"
+  url: https://open.spotify.com/track/29J5Yg2SgDXHrml1p67r1x
+  cover: /assets/images/christmas-music/christmas-time.jpg
+  shelf: lower
+
+- title: "Christmas Tree Farm"
+  artist: "Taylor Swift"
+  url: https://open.spotify.com/track/6JqoTm9c3NJaZnpqhC9x0E
+  cover: /assets/images/christmas-music/christmas-tree-farm.jpg
+  shelf: lower
+
+- title: "santa doesn’t know you like i do"
+  artist: "Sabrina Carpenter"
+  url: https://open.spotify.com/track/5mi0HQrZMhRb2MRdFiUP6v
+  cover: /assets/images/christmas-music/santa-doesnt-know-you.jpg
+  shelf: lower
+
+- title: "The Christmas Song"
+  artist: "Olivia Dean"
+  url: https://open.spotify.com/album/188uNeWZebUfjk70yKgWg6
+  cover: /assets/images/christmas-music/christmas-song-olivia-dean.jpg
+  shelf: lower
+
+- title: "take me home (4 christmas)"
+  artist: "Olivia Rodrigo"
+  url: https://open.spotify.com/search/take%20me%20home%20%284%20christmas%29%20Olivia%20Rodrigo
+  cover: /assets/images/christmas-music/take-me-home.jpg
+  shelf: lower
+
+- title: "New Year’s Day"
+  artist: "Taylor Swift"
+  url: https://open.spotify.com/search/New%20Year%E2%80%99s%20Day%20Taylor%20Swift
+  cover: /assets/images/christmas-music/new-years-day.jpg
+  shelf: lower
