@@ -1,5 +1,5 @@
 {% assign reaction_title = page.title | downcase %}
-{% if page.layout == 'thoughts_style' or reaction_title == 'thoughts' or page.tags contains 'thoughts' %}
+{% if page.hide_post_reaction or page.layout == 'thoughts_style' or reaction_title == 'thoughts' or page.tags contains 'thoughts' %}
   {% include post-tags.html tags=page.tags %}
 {% else %}
   <div class="post-tags-reaction">

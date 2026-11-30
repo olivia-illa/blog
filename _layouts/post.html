@@ -5,13 +5,20 @@ layout: default
   {% if page.post_kicker %}
   <p class="post-kicker">{{ page.post_kicker | escape }}</p>
   {% endif %}
+  {% unless page.hide_post_title %}
   <h1>{{ page.title }}</h1>
+  {% endunless %}
+  {% if page.catalogue_path %}
+    {% include catalogue-edited.html path=page.catalogue_path %}
+  {% endif %}
 
+  {% unless page.hide_post_date %}
   <p class="post-date">
     <time class="js-format-date" datetime="{{ page.date | date_to_xmlschema }}">
       {{ page.date | date: "%d %B %Y %H:%M" }}
     </time>
   </p>
+  {% endunless %}
 
   <div class="post-body">
     {{ content }}
@@ -20,7 +27,7 @@ layout: default
   {% include post-tags-reaction.html %}
 
   <!-- Last Updated Line: per-post git commit date via jekyll-last-modified-at -->
-  {% if page.last_modified_at %}
+  {% if page.last_modified_at and page.catalogue_path == nil %}
     <div class="post-tags post-updated">
       Last updated:
       <time class="js-format-date" datetime="{{ page.last_modified_at | date_to_xmlschema }}">
