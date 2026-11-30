@@ -12,9 +12,9 @@ tags: [weeknotes]
 - Made a full loaf of chocolate banana bread.
 - Celebrated Mom’s birthday at a pickled cabbage hotpot spot. d gave it a 6/10, Dad thought it was overpriced, and I was just picturing *the four of us* back in Porto.
 - g brought back a heavy haul from Tianjin: soy sauce, two cold-weather meal kits, and a bag of palmiers (4-winged) with not a single one shattered. Mad respect for the dedication.
-- Hit a menu-less seafood stir-fry spot for $15 a person. A drunk lady fell right into the glass door which held, but jolted everyone.
+- Hit a menu-less seafood stir-fry spot for $15 a person. A drunk lady fell right into the glass door which held, but jolted 4 of us.
 - Burnt the matcha financiers after two hours of prep plus a three-hour chill.
-- d picked up ciabatta and a sesame loaf from Purebread that went stale fast. I soaked it with water before toasting, though d was already visibly annoyed and headed out for a weekend trip.
+- d picked up ciabatta and a sesame loaf from *Purebread* that went stale fast. I soaked it with water before toasting, though d was already visibly annoyed and headed out for a weekend trip.
 - My cousin treated everyone to 新葡苑[¹](#fn1) Best dim sum and Shanghainese food I’ve had this year.
 - Dad cooked spicy boiled fish, ribeye stir-fried with celery, and gambas al ajillo, all in a single meal. I guess we eat pretty well.
 
