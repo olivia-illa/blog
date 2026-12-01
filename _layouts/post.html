@@ -1,7 +1,11 @@
 ---
 layout: default
 ---
-<article class="post-article post-long">
+{% if page.advent_date %}
+<link rel="stylesheet" href="{{ '/assets/css/advent-effects.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script src="{{ '/assets/js/advent-effects.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% endif %}
+<article class="post-article post-long"{% if page.advent_date %} data-advent-effects{% endif %}>
   {% if page.post_kicker %}
   <p class="post-kicker">{{ page.post_kicker | escape }}</p>
   {% endif %}

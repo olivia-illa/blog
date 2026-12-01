@@ -1,0 +1,68 @@
+.advent-effect-word {
+  appearance: none;
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: .16em;
+  cursor: pointer;
+}
+
+.advent-effect-word:hover { text-decoration-style: solid; }
+.advent-effect-word:focus-visible {
+  outline: 1px dashed currentColor;
+  outline-offset: 3px;
+}
+
+.advent-effects-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.advent-effect-ornament {
+  position: absolute;
+  top: 0;
+  width: var(--ornament-size);
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.advent-effect-string {
+  position: absolute;
+  top: 0;
+  bottom: var(--ornament-height);
+  left: 50%;
+  border-left: 2px solid currentColor;
+  opacity: .8;
+  transform-origin: 50% 0;
+}
+
+.advent-effect-ornament svg {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advent-effect-word:focus { text-decoration-style: solid; }
+}
+
+.advent-effect-shard {
+  position: absolute;
+  height: .58em;
+  opacity: 0;
+  background: currentColor;
+  clip-path: polygon(10% 3%, 97% 27%, 40% 100%);
+}
