@@ -4,7 +4,7 @@
   const post = document.querySelector('[data-advent-effects]');
   if (!post || typeof Element.prototype.animate !== 'function') return;
 
-  const wordPattern = /\b(christmas|xmas|merry)\b/gi;
+  const wordPattern = /\b(christmas(?:es)?|xmas|merry)\b/gi;
   const excluded = 'a, button, code, pre, kbd, samp, script, style, textarea, svg, summary, label, [contenteditable], [hidden], [aria-hidden="true"]';
   const bowAndCap = `
     <path d="M48 2c-1 6 1 11-1 16m0 0C39 6 24 3 23 11c-1 8 13 12 24 7
