@@ -14,9 +14,15 @@ layout: default
 
   {% unless page.hide_post_date %}
   <p class="post-date">
+    {% if page.advent_date %}
+    <time datetime="{{ page.date | date_to_xmlschema }}">
+      {{ page.date | date: "%d %B %Y at %H:%M" }}
+    </time>
+    {% else %}
     <time class="js-format-date" datetime="{{ page.date | date_to_xmlschema }}">
       {{ page.date | date: "%d %B %Y %H:%M" }}
     </time>
+    {% endif %}
   </p>
   {% endunless %}
 

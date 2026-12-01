@@ -1,7 +1,6 @@
 require "date"
 
-# Advent uses its window date as the release time. The ordinary post timestamp
-# is still displayed on the page, even when it falls later that same day.
+# Advent uses its window's evening release time instead of Jekyll's post-date check.
 module AdventWindowPublisher
   def hidden_in_the_future?(document)
     return false if document.respond_to?(:collection) &&
@@ -15,8 +14,10 @@ Jekyll::Publisher.prepend(AdventWindowPublisher)
 
 Jekyll::Hooks.register :site, :post_read do |site|
   # Observe the site's build clock so previews and production share the date boundary.
-  today = site.time.getlocal("+08:00").to_date
-  site.config["advent_today"] = today.strftime("%Y%m%d").to_i
+  local_time = site.time.getlocal("+08:00")
+  # Before 21:00, the most recently released window is yesterday's.
+  released_through = (local_time - 21 * 60 * 60).to_date
+  site.config["advent_released_through"] = released_through.strftime("%Y%m%d").to_i
   calendar = site.collections["2026_advent"]
   next unless calendar
 
@@ -24,6 +25,6 @@ Jekyll::Hooks.register :site, :post_read do |site|
     next false if entry.data["advent_calendar"]
 
     date = Date.iso8601(entry.data.fetch("advent_date").to_s)
-    Jekyll.env == "production" && date > today
+    Jekyll.env == "production" && date > released_through
   end
 end
