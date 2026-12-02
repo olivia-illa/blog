@@ -204,16 +204,23 @@ body.page-advent > main {
 .advent-panel-left { transform-origin: -18px 30px; }
 .advent-panel-right { transform-origin: 18px 30px; }
 
-.advent-door.is-opening .advent-panel-left {
+.advent-door:is(.is-opening, .is-released) .advent-panel-left {
   transform: scaleX(.14) skewY(11deg);
 }
 
-.advent-door.is-opening .advent-panel-right {
+.advent-door:is(.is-opening, .is-released) .advent-panel-right {
   transform: scaleX(.14) skewY(-11deg);
 }
 
-.advent-door.is-opening :is(.advent-window-number, .advent-hinge-line, .advent-closed-window-decoration) {
+.advent-door:is(.is-opening, .is-released) :is(.advent-hinge-line, .advent-closed-window-decoration),
+.advent-door.is-opening .advent-window-number {
   visibility: hidden;
+}
+
+.advent-door.is-released .advent-window-number {
+  stroke: var(--bg-color);
+  stroke-width: 2px;
+  paint-order: stroke fill;
 }
 
 @media (prefers-reduced-motion: reduce) {

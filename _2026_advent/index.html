@@ -876,7 +876,7 @@ body_class: page-advent
             {{ door }}
           </g>
         {% elsif entry %}
-          <a class="advent-door" href="{{ entry.url | relative_url }}" aria-label="December {{ day }}. {{ entry.title | escape }}">
+          <a class="advent-door{% if calendar_key <= site.advent_released_through %} is-released{% endif %}" href="{{ entry.url | relative_url }}" aria-label="December {{ day }}. {{ entry.title | escape }}">
             {{ door }}
           </a>
         {% else %}
@@ -1102,4 +1102,4 @@ body_class: page-advent
   </blockquote>
   <figcaption>— <cite>A Christmas Carol</cite></figcaption>
 </figure>
-<script src="{{ '/assets/js/advent.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/advent.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
