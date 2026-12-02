@@ -1193,6 +1193,12 @@ a:hover {
   margin-top: 0;
 }
 
+.home-made .bullet-item > .custom-bullet {
+  flex: 0 0 1.25em;
+  text-align: center;
+  line-height: 1;
+}
+
 .weeknotes-rewind {
   display: none;
 }

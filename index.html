@@ -136,8 +136,12 @@ body_class: home
 <section class="home-made">
   <h2>Loose Ends</h2>
   <ul class="post-list">
+    <li class="post-item bullet-item">
+      <span class="custom-bullet" aria-hidden="true">🧣</span><a href="{{ '/advent/' | relative_url }}">Advent Calendar</a>
+    </li>
     {% assign loose_ends = site.data['loose-ends'] | catalogue_recently_edited %}
     {% for entry in loose_ends %}
+    {% if entry.url == '/advent/' %}{% continue %}{% endif %}
     <li class="post-item bullet-item"><span class="custom-bullet" aria-hidden="true">☘︎</span><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></li>
     {% endfor %}
   </ul>
