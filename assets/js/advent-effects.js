@@ -87,10 +87,11 @@
     }
   }
 
-  function breakOrnament(ornament, string, color, height, depth, delay, quiet) {
-    const available = Math.max(0, window.innerHeight * .92 - depth);
-    const travel = quiet ? Math.min(available, 38) : available;
-    const duration = quiet ? 650 : 820;
+  function breakOrnament(ornament, string, color, height, depth, delay, quiet, viewportHeight) {
+    const glassCenter = depth - height * .48;
+    const available = Math.max(0, viewportHeight * .96 - glassCenter);
+    const travel = quiet ? Math.min(available, 76) : available;
+    const duration = quiet ? 770 : 1050;
     const sideways = quiet ? 3 : 12;
     const tilt = quiet ? 5 : 37;
     const x = ornament.style.left;
@@ -102,7 +103,7 @@
       { transform: 'translate(0, 0)' },
       { transform: `translate(${sideways}px, ${travel}px) rotate(${tilt}deg)`, opacity: 1, offset: .98 },
       { transform: `translate(${sideways}px, ${travel}px) rotate(${tilt}deg)`, opacity: 0 }
-    ], { delay, duration, easing: 'cubic-bezier(.55, .05, .92, .55)', fill: 'forwards' });
+    ], { delay, duration, easing: 'cubic-bezier(.38, .03, .74, .64)', fill: 'forwards' });
 
     const impact = delay + duration;
     const shardCount = quiet ? 5 : 11;
@@ -110,7 +111,7 @@
       const shard = document.createElement('span');
       shard.className = 'advent-effect-shard';
       shard.style.left = `calc(${x} + ${sideways}px)`;
-      shard.style.top = (depth + travel - height * .16) + 'px';
+      shard.style.top = (glassCenter + travel) + 'px';
       shard.style.color = index % 3 ? color : '#fff1d7';
       shard.style.width = between(4, 14) + 'px';
       layer.append(shard);
@@ -137,6 +138,7 @@
     layer.replaceChildren();
 
     const smallScreen = window.innerWidth < 640;
+    const viewportHeight = window.visualViewport?.height || window.innerHeight;
     const count = quiet ? 3 : window.innerWidth < 1000 ? 4 : 6;
     const loose = Math.floor(Math.random() * count);
     const firstShape = Math.floor(Math.random() * shapes.length);
@@ -157,8 +159,8 @@
       ornament.prepend(string);
       layer.append(ornament);
 
-      const depth = Math.max(height + 26, window.innerHeight * between(.24, .53));
-      const bounce = quiet ? 3 : Math.min(32, window.innerHeight * .04);
+      const depth = Math.max(height + 26, viewportHeight * between(.24, .53));
+      const bounce = quiet ? 6 : Math.min(smallScreen ? 44 : 52, viewportHeight * .065);
       const rest = depth + 'px';
       const sway = between(1.25, 3.5) * (index % 2 ? 1 : -1);
       const pose = (angle) => 'translateX(-50%) rotate(' + angle + 'deg)';
@@ -170,10 +172,10 @@
         { height: rest, opacity: 1, offset: .88 },
         { height: rest, opacity: 0 }
       ] : [
-        { height: '0px', transform: pose(0), easing: 'ease-in' },
-        { height: (depth + bounce) + 'px', transform: pose(sway), offset: .24, easing: 'ease-out' },
-        { height: (depth - bounce * .5) + 'px', transform: pose(-sway * .65), offset: .34, easing: 'ease-in-out' },
-        { height: (depth + bounce * .25) + 'px', transform: pose(sway * .55), offset: .43, easing: 'ease-in-out' },
+        { height: '0px', transform: pose(0), easing: 'cubic-bezier(.4, 0, .25, 1)' },
+        { height: (depth + bounce) + 'px', transform: pose(sway), offset: .24, easing: 'ease-in-out' },
+        { height: (depth - bounce * .6) + 'px', transform: pose(-sway * .65), offset: .35, easing: 'ease-in-out' },
+        { height: (depth + bounce * .38) + 'px', transform: pose(sway * .55), offset: .46, easing: 'ease-in-out' },
         { height: rest, transform: pose(-sway), offset: .56, easing: 'ease-in-out' },
         { height: rest, transform: pose(sway * .65), offset: .72, easing: 'ease-in-out' },
         { height: rest, transform: pose(-sway * .35), opacity: 1, offset: .87 },
@@ -186,7 +188,9 @@
         delay,
         fill: 'both'
       });
-      if (index === loose) breakOrnament(ornament, string, palette[variant], height, depth, delay + duration * .67, quiet);
+      if (index === loose) {
+        breakOrnament(ornament, string, palette[variant], height, depth, delay + duration * .62, quiet, viewportHeight);
+      }
       animation.finished.then(() => ornament.remove(), () => ornament.remove());
     }
   }
