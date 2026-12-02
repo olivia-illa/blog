@@ -87,9 +87,12 @@
     }
   }
 
-  function breakOrnament(ornament, string, color, height, depth, delay) {
-    const travel = Math.max(0, window.innerHeight * .92 - depth);
-    const duration = 820;
+  function breakOrnament(ornament, string, color, height, depth, delay, quiet) {
+    const available = Math.max(0, window.innerHeight * .92 - depth);
+    const travel = quiet ? Math.min(available, 38) : available;
+    const duration = quiet ? 650 : 820;
+    const sideways = quiet ? 3 : 12;
+    const tilt = quiet ? 5 : 37;
     const x = ornament.style.left;
     string.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.82)' }, { transform: 'scaleY(.87)' }], {
       delay, duration: 310, fill: 'forwards', easing: 'ease-out'
@@ -97,25 +100,27 @@
     const glass = ornament.querySelector('svg');
     glass.animate([
       { transform: 'translate(0, 0)' },
-      { transform: `translate(12px, ${travel}px) rotate(37deg)`, opacity: 1, offset: .98 },
-      { transform: `translate(12px, ${travel}px) rotate(39deg)`, opacity: 0 }
+      { transform: `translate(${sideways}px, ${travel}px) rotate(${tilt}deg)`, opacity: 1, offset: .98 },
+      { transform: `translate(${sideways}px, ${travel}px) rotate(${tilt}deg)`, opacity: 0 }
     ], { delay, duration, easing: 'cubic-bezier(.55, .05, .92, .55)', fill: 'forwards' });
 
     const impact = delay + duration;
-    for (let index = 0; index < 11; index++) {
+    const shardCount = quiet ? 5 : 11;
+    for (let index = 0; index < shardCount; index++) {
       const shard = document.createElement('span');
       shard.className = 'advent-effect-shard';
-      shard.style.left = `calc(${x} + 12px)`;
+      shard.style.left = `calc(${x} + ${sideways}px)`;
       shard.style.top = (depth + travel - height * .16) + 'px';
       shard.style.color = index % 3 ? color : '#fff1d7';
       shard.style.width = between(4, 14) + 'px';
       layer.append(shard);
-      const spread = between(14, 93) * (index % 2 ? -1 : 1);
-      const lift = between(14, 82);
+      const spread = (quiet ? between(4, 16) : between(14, 93)) * (index % 2 ? -1 : 1);
+      const lift = quiet ? between(3, 9) : between(14, 82);
+      const spin = quiet ? 12 : 95;
       const flight = shard.animate([
         { transform: 'translate(0, 0) scale(.5)', opacity: 1 },
-        { transform: `translate(${spread * .6}px, ${-lift}px) rotate(95deg)`, opacity: .93, offset: .43 },
-        { transform: `translate(${spread}px, ${between(9, 35)}px) rotate(210deg)`, opacity: 0 }
+        { transform: `translate(${spread * .6}px, ${-lift}px) rotate(${spin}deg)`, opacity: .93, offset: .43 },
+        { transform: `translate(${spread}px, ${quiet ? 6 : between(9, 35)}px) rotate(${spin * 2}deg)`, opacity: 0 }
       ], { delay: impact, duration: between(380, 690), fill: 'none', easing: 'ease-out' });
       flight.finished.then(() => shard.remove(), () => shard.remove());
     }
@@ -133,7 +138,7 @@
 
     const smallScreen = window.innerWidth < 640;
     const count = quiet ? 3 : window.innerWidth < 1000 ? 4 : 6;
-    const loose = quiet ? -1 : Math.floor(Math.random() * count);
+    const loose = Math.floor(Math.random() * count);
     const firstShape = Math.floor(Math.random() * shapes.length);
     for (let index = 0; index < count; index++) {
       const ornament = document.createElement('span');
@@ -153,14 +158,16 @@
       layer.append(ornament);
 
       const depth = Math.max(height + 26, window.innerHeight * between(.24, .53));
-      const bounce = Math.min(32, window.innerHeight * .04);
+      const bounce = quiet ? 3 : Math.min(32, window.innerHeight * .04);
       const rest = depth + 'px';
       const sway = between(1.25, 3.5) * (index % 2 ? 1 : -1);
       const pose = (angle) => 'translateX(-50%) rotate(' + angle + 'deg)';
       const frames = quiet ? [
-        { height: rest, opacity: 0 },
-        { height: rest, opacity: 1, offset: .18 },
-        { height: rest, opacity: 1, offset: .75 },
+        { height: (depth - 20) + 'px', opacity: 0, easing: 'ease-out' },
+        { height: (depth + bounce) + 'px', opacity: 1, offset: .23, easing: 'ease-in-out' },
+        { height: (depth - bounce) + 'px', opacity: 1, offset: .32, easing: 'ease-in-out' },
+        { height: rest, opacity: 1, offset: .43 },
+        { height: rest, opacity: 1, offset: .88 },
         { height: rest, opacity: 0 }
       ] : [
         { height: '0px', transform: pose(0), easing: 'ease-in' },
@@ -172,14 +179,14 @@
         { height: rest, transform: pose(-sway * .35), opacity: 1, offset: .87 },
         { height: rest, transform: pose(0), opacity: 0 }
       ];
-      const duration = quiet ? 1250 : between(4500, 5400);
+      const duration = quiet ? 3900 : between(4500, 5400);
       const delay = quiet ? 0 : between(0, 300);
       const animation = ornament.animate(frames, {
         duration,
         delay,
         fill: 'both'
       });
-      if (index === loose) breakOrnament(ornament, string, palette[variant], height, depth, delay + duration * .67);
+      if (index === loose) breakOrnament(ornament, string, palette[variant], height, depth, delay + duration * .67, quiet);
       animation.finished.then(() => ornament.remove(), () => ornament.remove());
     }
   }
