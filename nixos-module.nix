@@ -4,7 +4,7 @@
 # last-modified dates (jekyll-last-modified-at, _plugins/catalogue_edit_date.rb)
 # come from `git log`, and Nix sources have no .git. So Nix provides the
 # pinned Jekyll toolchain, and a systemd timer clones the repo, builds it into
-# /var/lib/<stateDir>/releases/<rev> and atomically points `current` at it.
+# /var/lib/<stateDir>/releases/<build-key> and atomically points `current` at it.
 #
 # Usage in a host flake:
 #   inputs.blog.url = "github:olivia-illa/blog";
@@ -125,18 +125,30 @@ in
         git -C src reset --hard --quiet FETCH_HEAD
         rev=$(git -C src rev-parse --short=12 HEAD)
 
-        if [ "$(readlink current 2>/dev/null || true)" = "releases/$rev" ]; then
+        # Jekyll's Advent output depends on Taipei time as well as the commit.
+        # Keep the key stable before Dec 1 and after the final window opens.
+        advent_day=$(TZ=Asia/Taipei date -d '21 hours ago' +%Y%m%d)
+        build_key="$rev"
+        if [ "$advent_day" -ge 20261201 ]; then
+          if [ "$advent_day" -gt 20261224 ]; then
+            advent_day=20261224
+          fi
+          build_key="$rev-advent-$advent_day"
+        fi
+        release="releases/$build_key"
+
+        if [ "$(readlink current 2>/dev/null || true)" = "$release" ]; then
           exit 0
         fi
 
         mkdir -p releases
-        rm -rf "releases/$rev"
-        build --source src --destination "releases/$rev"
-        ln -sfn "releases/$rev" current.tmp
+        rm -rf "$release"
+        build --source src --destination "$release"
+        ln -sfn "$release" current.tmp
         mv -T current.tmp current
 
         # Drop old builds, never the live one.
-        ls -1dt releases/* | { grep -vx "releases/$rev" || true; } \
+        ls -1dt releases/* | { grep -Fvx "$release" || true; } \
           | tail -n +${toString cfg.keepReleases} | xargs -r rm -rf
       '';
     };
@@ -146,6 +158,9 @@ in
       timerConfig = {
         OnBootSec = "1m";
         OnUnitActiveSec = cfg.interval;
+        OnCalendar = "2026-12-01..24 21:00:00 Asia/Taipei";
+        AccuracySec = "1s";
+        Persistent = true;
       };
     };
 
