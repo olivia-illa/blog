@@ -27,10 +27,17 @@ Jekyll::Hooks.register :site, :post_read do |site|
   local_time = site.time.getlocal("+08:00")
   # Before 21:00, the most recently released window is yesterday's.
   released_through = (local_time - 21 * 60 * 60).to_date
-  site.config["advent_released_through"] = released_through.strftime("%Y%m%d").to_i
   delayed_windows = site.config["advent_delayed_windows"] = {}
   calendar = site.collections["2026_advent"]
   next unless calendar
+
+  today = local_time.to_date
+  early_release = calendar.docs.any? do |entry|
+    entry.data["advent_release_at_post_time"] &&
+      entry.data["advent_date"].to_s == today.iso8601 && entry.date <= local_time
+  end
+  released_through = today if early_release
+  site.config["advent_released_through"] = released_through.strftime("%Y%m%d").to_i
 
   calendar.docs.reject! do |entry|
     next false if entry.data["advent_calendar"]
