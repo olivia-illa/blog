@@ -1,4 +1,14 @@
 require "date"
+require "time"
+
+module AdventDateFilters
+  def advent_local_time(value)
+    time = value.is_a?(String) ? Time.parse(value) : value.to_time
+    time.getlocal("+08:00")
+  end
+end
+
+Liquid::Template.register_filter(AdventDateFilters)
 
 # Advent uses its window's evening release time instead of Jekyll's post-date check.
 module AdventWindowPublisher

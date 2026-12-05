@@ -40,9 +40,16 @@ layout: default
   {% if page.last_modified_at and page.catalogue_path == nil %}
     <div class="post-tags post-updated">
       Last updated:
+      {% if page.advent_date %}
+      {% assign updated_at = page.last_modified_at | advent_local_time %}
+      <time datetime="{{ updated_at | date_to_xmlschema }}">
+        {{ updated_at | date: "%d %B %Y %H:%M" }}
+      </time>
+      {% else %}
       <time class="js-format-date" datetime="{{ page.last_modified_at | date_to_xmlschema }}">
         {{ page.last_modified_at | date: "%d %B %Y %H:%M" }}
       </time>
+      {% endif %}
     </div>
   {% endif %}
   {% unless page.advent_date %}{% include post-navigation.html %}{% endunless %}
