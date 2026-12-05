@@ -1740,6 +1740,60 @@ html.home[data-theme="custom"] .home-grid .give-me-10-item {
   margin-top: 1em;
 }
 
+.page-advent-post .post-article .post-body ul.sf-shopping-checklist {
+  list-style: none;
+}
+
+.sf-shopping-checklist > li {
+  position: relative;
+}
+
+.sf-shopping-checklist input[type="checkbox"] {
+  appearance: none;
+  position: absolute;
+  inset-block-start: calc((1lh - 1.15em) / 2);
+  inset-inline-end: calc(100% + .4em);
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0;
+  border: 1px solid #a52340;
+  border-radius: .3em;
+  background: repeating-linear-gradient(135deg, #fff8ed 0 3px, #efb3bc 3px 5px);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.sf-shopping-checklist input[type="checkbox"]:checked {
+  border-color: #23533c;
+  background: #23533c;
+}
+
+.sf-shopping-checklist input[type="checkbox"]:checked::after {
+  content: "";
+  width: .28em;
+  height: .52em;
+  border: solid #fff8ed;
+  border-width: 0 .12em .12em 0;
+  transform: translateY(-.05em) rotate(45deg);
+}
+
+.sf-shopping-checklist input[type="checkbox"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .sf-shopping-checklist input[type="checkbox"] {
+    appearance: auto;
+  }
+
+  .sf-shopping-checklist input[type="checkbox"]:checked::after {
+    content: none;
+  }
+}
+
 /* --- Layout: post.html (long form) --------------------------------------- */
 
 .post-long {
