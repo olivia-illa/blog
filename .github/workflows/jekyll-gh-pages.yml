@@ -13,7 +13,9 @@ on:
 
   # 9 p.m. Taipei time is 13:00 UTC on the same date.
   schedule:
-    - cron: "0 13 1-24 12 *"
+    - cron: "0 13 1-4,6-24 12 *"
+    # Day 5 opens at 11:59 p.m. Taipei time.
+    - cron: "59 15 5 12 *"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:

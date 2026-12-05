@@ -28,13 +28,18 @@ Jekyll::Hooks.register :site, :post_read do |site|
   # Before 21:00, the most recently released window is yesterday's.
   released_through = (local_time - 21 * 60 * 60).to_date
   site.config["advent_released_through"] = released_through.strftime("%Y%m%d").to_i
+  delayed_windows = site.config["advent_delayed_windows"] = {}
   calendar = site.collections["2026_advent"]
   next unless calendar
 
   calendar.docs.reject! do |entry|
     next false if entry.data["advent_calendar"]
 
-    date = Date.iso8601(entry.data.fetch("advent_date").to_s)
-    Jekyll.env == "production" && date > released_through
+    calendar_date = entry.data.fetch("advent_date").to_s
+    if entry.data["advent_release_at_post_time"] && entry.date > local_time
+      delayed_windows[calendar_date] = entry.date.getlocal("+08:00").strftime("%H:%M")
+    end
+    Jekyll.env == "production" &&
+      (Date.iso8601(calendar_date) > released_through || delayed_windows.key?(calendar_date))
   end
 end
