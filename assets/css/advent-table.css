@@ -121,7 +121,6 @@ body.page-advent-table {
 }
 
 .advent-table-house path.advent-table-icing-fill {
-  stroke: var(--advent-table-rose);
   stroke-width: 1.2;
 }
 

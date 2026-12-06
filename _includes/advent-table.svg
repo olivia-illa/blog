@@ -207,7 +207,7 @@
               <path d="M183 337q54 35 171 32 130-7 167-40m-321 31q5 8 16 6 6 10 19 6 9 9 24 5 11 8 25 3m105-1q11 4 22-4 14 3 24-4 12 3 21-6 10 2 19-5 14 0 24-8" stroke="var(--advent-table-cream)"/>
               <path d="M213 329q47-20 128-20 99-2 151 15m-273 13q50 25 136 22 85-4 133-26" stroke-width=".95" stroke="var(--advent-table-cream)"/>
             </g>
-            <g transform="translate(0 -48) scale(1 1.14)">
+            <g class="advent-table-icing-line" transform="translate(0 -48) scale(1 1.14)">
               <path class="advent-table-gingerbread-side" stroke-width="1.95" d="m378 210 102-28-2 136q-44 18-101 28z"/>
               <path class="advent-table-gingerbread" stroke-width="1.95" d="M234 193Q282 132 325 73l60 143-7 130q-75 8-139-12z"/>
               <!-- Stretch the roof plane about its eave line, leaving the walls in place. -->
@@ -226,7 +226,7 @@
                 <path class="advent-table-icing-fill" d="M231 207q4-9 14-14 3-10 15-15 3-10 15-15 3-10 13-15 5-11 15-15 5-11 14-16 4-11 9-12 7 3 9 15 10 4 11 17 10 4 11 16 11 5 12 17 11 5 12 17 9 5 11 15 6 3 7 11-8 10-17 4-8-5-10-14-9-3-12-15-10-4-12-16-10-5-13-17-9-5-11-16-8-4-10-14-6 10-15 13-3 11-15 16-3 10-15 14-3 10-14 15-3 11-15 15-4 10-13 11-6 2-6-4z"/>
               </g>
               <path class="advent-table-icing-fill" d="M325 72q4-6 13-5 8-6 16-4 7-5 17-3 8-6 18-4 8-6 17-4 8-6 18-4 8-2 11 4 5 6 0 10-4 3-9 1-4 7-11 4-6 7-14 3-5 6-12 2-6 7-14 3-8 5-15 1-8 7-16 3-8 5-15 0-5-3-4-7z"/>
-              <path d="M339 73q5 0 9-4m21-2q5-1 9-4m17-1q5-1 9-4m15-1 7-4" stroke-width=".85" stroke="var(--advent-table-rose)"/>
+              <path d="M339 73q5 0 9-4m21-2q5-1 9-4m17-1q5-1 9-4m15-1 7-4" stroke-width=".85" stroke="var(--advent-table-cream)"/>
               <g class="advent-table-chimney-smoke" fill="url(#day11-chimney-smoke)" stroke="none">
                 <path d="M416 47c-5-7 1-13 7-17 8-6 12-10 6-16-4-4-4-8-1-12 4-5 14-6 20-13 5-6 4-13-3-21 11 5 17 14 11 22-5 8-17 9-19 15-2 5 7 8 7 15 0 6-5 10-13 14-7 4-9 8-8 12z"/>
                 <path opacity=".5" d="M408 35q-3-8 5-14 7-5 7-11 5 6-1 12-8 7-11 13z"/>
@@ -235,7 +235,7 @@
               <path class="advent-table-icing-fill" d="m400 53 16-10 20 6 2 6q-3 5-7 3-1 8-5 7-4-1-4-7-5 2-8-1-3 5-6 2-2-2-2-4-5 2-6-2z"/>
               <path d="m420 61 1 36m-14-32 1 13m25-12 1 17" stroke-width="1.1"/>
               <path class="advent-table-icing-fill" d="M387 211q8-8 18-5 6-8 17-4 6-9 17-4 7-9 18-5 7-9 18-5 8-9 17-5 7 3 0 9-11 7-18 6-7 8-17 5-8 8-18 5-7 9-17 5-8 7-17 4-10 8-18 5-8-6 0-11z"/>
-              <path class="advent-table-icing-line" stroke-width="1.35" d="M403 219q7 18 17-4 10 19 20-5 12 19 22-5 10 16 17-4M247 330q9 7 17 4 9 7 20 4 8 7 19 3m46 3q10 4 23-2 11 5 25-3 12 4 23-6 11 5 23-5 12 2 23-6"/>
+              <path class="advent-table-icing-line" stroke-width="1.35" d="M403 219q7 18 17-4 10 19 20-5 12 19 22-5 10 16 17-4M388 340q5 3 9-1 12 4 23-6 11 5 23-5 12 2 23-6"/>
               <use href="#day11-window" transform="translate(268 257) scale(.75 .69)"/>
               <use href="#day11-window" transform="translate(311 260) scale(.75 .69)"/>
               <use href="#day11-window" transform="translate(354 262) scale(.75 .69)"/>
@@ -245,9 +245,9 @@
               <use href="#day11-window" transform="translate(451 244) skewY(-12) scale(.66 .7)"/>
               <use href="#day11-window" transform="translate(411 302) skewY(-12) scale(.66 .83)"/>
               <use href="#day11-window" transform="translate(451 291) skewY(-12) scale(.66 .83)"/>
-              <path class="advent-table-icing-line" stroke-width="2.35" d="M244 280q7 7 14 1 8 7 15 1 9 7 16 1 9 7 17 1 9 6 17 0 9 6 17 0 9 5 16-1 9 5 17-1m13-1q8 5 15-3 8 5 16-4 8 5 16-4 8 4 15-4 8 5 16-5 8 4 16-5"/>
+              <path class="advent-table-icing-line" stroke-width="2.35" d="M244 280q7 7 15 1 8 7 16 1 8 7 16 1m45 1q8 6 17 0 10 6 20-2m13-1q8 5 15-3 8 5 16-4 8 5 16-4 8 4 15-4 8 5 16-5 8 4 16-5"/>
               <path class="advent-table-icing-line" stroke-width="1.2" d="M257 295q8-7 17-2m70 3q9-6 18-1m39-9q9-8 18-4m22-6q7-7 17-4m-173-55q-9 14-18 8-5-4 2-7 5-1 4 4m58-9q12 13 19 6 4-4-2-6-4 0-3 4"/>
-              <path class="advent-table-icing-line" stroke-width="2.3" d="M294 342v-34q0-23 19-25 20 1 20 25v36m-34-2v-35q0-18 14-19 14 1 14 19v36m-23-11h1m-21-75q-6-7-11-3-5-5-12 0m109 7q-7-6-13-4-7-4-12 1"/>
+              <path class="advent-table-icing-line" stroke-width="2.3" d="M294 342v-34c0-15 8-24 19-24s20 9 20 24v36m-34-2v-34c0-12 6-19 14-19s15 7 15 19v35m-24-11h1"/>
               <g transform="translate(0 -28)">
                 <path class="advent-table-icing-line" d="M317 177q-14-8-14-15 0-8 7-8 5 0 7 6 4-7 9-5 7 2 4 8-3 6-13 14z" stroke-width="1.9"/>
                 <path class="advent-table-icing-line" d="M312 176q-10 6-21 0-6-4-4-8 2-4 7-2 3 2 1 5m27 5q10 5 21-1 6-4 4-8-2-4-7-2-3 2-1 5" stroke-width="1.65"/>
@@ -268,7 +268,7 @@
                 <path d="M239 330q0 4 5 5 22 8 48 10m42 2q23 1 44-2 26-4 51-12 28-8 48-16"/>
                 <path d="M401 87q9 7 19 11 9-1 17-5" stroke-width="3.3"/>
               </g>
-              <path stroke="var(--advent-table-rose)" stroke-width=".9" d="M247 336q7 4 15 4m12 3q7 3 14 2m56 2q9 2 18 0m33-5q7 0 14-4m18-4q7-1 14-5m16-5q6-2 11-5M404 89q5 4 10 5m8 1 6-2"/>
+              <path stroke="var(--advent-table-cream)" stroke-width=".9" d="M395 342q7 0 14-4m18-4q7-1 14-5m16-5q6-2 11-5M404 89q5 4 10 5m8 1 6-2"/>
               <g class="advent-table-icing-line" stroke-width="2.1">
                 <path d="M236 229q8 5 0 13 8 6 1 13 8 6 0 13 8 6 0 13 8 5 1 13 8 6 0 13 8 6 1 13l0 10"/>
                 <path d="M384 230q-8 5-1 13-8 5 0 13-8 6-1 13-8 6-1 13-8 6 0 13-8 5-1 13-8 6-1 13-7 6 0 13l-1 11"/>
@@ -284,7 +284,6 @@
               <use href="#day11-house-peppermint" transform="translate(395 316) scale(.67)"/>
               <use href="#day11-house-peppermint" transform="translate(430 318) scale(.67)"/>
               <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(461 306) scale(.67)"/>
-              <path class="advent-table-icing-line" d="M246 322q4-9 5-22m-2 13q-4-2-5-6m6 0q5-3 6-8m-8 19q5-2 7-6m114 12q-3-7-5-15m2 9q-5-3-6-8m8 13q5-3 6-7" stroke-width="1.1"/>
             </g>
           </g>
         </g>
