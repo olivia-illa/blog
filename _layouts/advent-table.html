@@ -13,21 +13,14 @@ layout: default
     <defs>
       <path id="day11-greeting-arch" d="M25 161Q320 1 615 161"/>
       <text id="day11-greeting-lettering" text-anchor="middle">
-        <textPath href="#day11-greeting-arch" startOffset="50%" textLength="535" lengthAdjust="spacingAndGlyphs">dearest santa</textPath>
+        <textPath href="#day11-greeting-arch" startOffset="50%" textLength="595" lengthAdjust="spacingAndGlyphs">Dear Santa, it's a long story...</textPath>
       </text>
-      <linearGradient id="day11-greeting-satin" x2=".18" y2="1">
-        <stop stop-color="var(--advent-table-rose)"/>
-        <stop offset=".27" stop-color="var(--advent-table-cream)"/>
-        <stop offset=".67" stop-color="var(--advent-table-cream)"/>
-        <stop offset="1" stop-color="var(--advent-table-rose)"/>
-      </linearGradient>
       <pattern id="day11-greeting-hatching" width="38" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
-        <path d="M0 4h15M0 7h12M0 10h9M0 13h5" fill="none" stroke="var(--advent-table-red)" stroke-width=".85" opacity=".5"/>
-        <path d="M19 19h16m-13 3h10" fill="none" stroke="var(--advent-table-cream)" stroke-width="1.25"/>
+        <path d="M0 4h15M0 7h12M0 10h9M0 13h5" fill="none" stroke="var(--advent-table-red)" stroke-width=".7" opacity=".24"/>
       </pattern>
     </defs>
-    <use href="#day11-greeting-lettering" transform="translate(4 5)" fill="var(--advent-table-red)" stroke="var(--advent-table-red)" stroke-width="1.8"/>
-    <use href="#day11-greeting-lettering" fill="url(#day11-greeting-satin)" stroke="var(--advent-table-red)" stroke-width="1.4" paint-order="stroke fill"/>
+    <use href="#day11-greeting-lettering" transform="translate(2 3)" fill="var(--advent-table-red)"/>
+    <use href="#day11-greeting-lettering" fill="var(--advent-table-cream)" stroke="var(--advent-table-red)" stroke-width="1.2" paint-order="stroke fill"/>
     <use href="#day11-greeting-lettering" fill="url(#day11-greeting-hatching)" stroke="none"/>
   </svg>
   <svg class="advent-table-greeting-stars" viewBox="0 0 900 330" aria-hidden="true">
@@ -103,7 +96,7 @@ layout: default
   }
 
   windowButton.addEventListener('click', () => {
-    greetingStatus.textContent = 'dearest santa';
+    greetingStatus.textContent = greeting.querySelector('textPath').textContent;
     greeting.classList.remove('is-visible');
     // Flush the reset so the next class change starts a fresh CSS animation.
     greeting.getBoundingClientRect();

@@ -275,10 +275,10 @@ body.page-advent-table {
   top: 0;
   left: 50%;
   z-index: 1;
-  width: min(72vw, 42rem);
+  width: min(86vw, 50rem);
   height: auto;
   overflow: visible;
-  font: italic 700 84px/1 "Snell Roundhand", "Apple Chancery", "Segoe Script", Georgia, serif;
+  font: italic 700 52px/1 "Snell Roundhand", "Apple Chancery", "Segoe Script", Georgia, serif;
   transform: translate(-50%, -48%);
   pointer-events: none;
 }
