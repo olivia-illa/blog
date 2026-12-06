@@ -120,6 +120,11 @@ body.page-advent-table {
   fill: var(--advent-table-cream);
 }
 
+.advent-table-house path.advent-table-icing-fill {
+  stroke: var(--advent-table-rose);
+  stroke-width: 1.2;
+}
+
 .advent-table-icing-line {
   stroke: var(--advent-table-cream);
 }
@@ -305,6 +310,28 @@ body.page-advent-table {
 
 @keyframes advent-table-greeting-wipe {
   from { clip-path: polygon(-25% -20%, -4% -20%, -22% 120%, -25% 120%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .advent-table-drawing.is-zapping .advent-table-zap {
+    animation: advent-table-zap .68s steps(1, end) var(--advent-table-zap-delay, 0s);
+  }
+}
+
+@keyframes advent-table-zap {
+  0%, 74%, 100% { opacity: 1; mask-image: none; }
+  12% {
+    opacity: .82;
+    mask-image: repeating-linear-gradient(#000 0 4.5%, transparent 4.5% 6%, #000 6% 9%);
+  }
+  33% {
+    opacity: 0;
+    mask-image: none;
+  }
+  52% {
+    opacity: .9;
+    mask-image: repeating-linear-gradient(transparent 0 1.5%, #000 1.5% 3.5%, transparent 3.5% 4.5%, #000 4.5% 9%);
+  }
 }
 
 .advent-table-greeting-stars {

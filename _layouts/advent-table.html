@@ -98,9 +98,16 @@ layout: default
   windowButton.addEventListener('click', () => {
     greetingStatus.textContent = greeting.querySelector('textPath').textContent;
     greeting.classList.remove('is-visible');
+    tableDrawing.classList.remove('is-zapping');
     // Flush the reset so the next class change starts a fresh CSS animation.
     greeting.getBoundingClientRect();
     greeting.classList.add('is-visible');
+  });
+
+  greeting.addEventListener('animationend', (event) => {
+    if (event.animationName === 'advent-table-greeting-wipe') {
+      tableDrawing.classList.add('is-zapping');
+    }
   });
 
   function setTableView() {

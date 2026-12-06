@@ -196,7 +196,7 @@
       </g>
 
       <!-- Gingerbread house and footed stand -->
-      <g class="advent-table-mobile-prop advent-table-mobile-prop-house">
+      <g class="advent-table-mobile-prop advent-table-mobile-prop-house advent-table-zap">
         <g class="advent-table-upright advent-table-house">
           <g transform="translate(350 320) scale(.87) translate(-350 -428)">
             <g transform="translate(350 340) scale(.86 .75) translate(-350 -340)">
@@ -226,7 +226,7 @@
                 <path class="advent-table-icing-fill" d="M231 207q4-9 14-14 3-10 15-15 3-10 15-15 3-10 13-15 5-11 15-15 5-11 14-16 4-11 9-12 7 3 9 15 10 4 11 17 10 4 11 16 11 5 12 17 11 5 12 17 9 5 11 15 6 3 7 11-8 10-17 4-8-5-10-14-9-3-12-15-10-4-12-16-10-5-13-17-9-5-11-16-8-4-10-14-6 10-15 13-3 11-15 16-3 10-15 14-3 10-14 15-3 11-15 15-4 10-13 11-6 2-6-4z"/>
               </g>
               <path class="advent-table-icing-fill" d="M325 72q4-6 13-5 8-6 16-4 7-5 17-3 8-6 18-4 8-6 17-4 8-6 18-4 8-2 11 4 5 6 0 10-4 3-9 1-4 7-11 4-6 7-14 3-5 6-12 2-6 7-14 3-8 5-15 1-8 7-16 3-8 5-15 0-5-3-4-7z"/>
-              <path d="M339 73q5 0 9-4m21-2q5-1 9-4m17-1q5-1 9-4m15-1 7-4" stroke-width=".85"/>
+              <path d="M339 73q5 0 9-4m21-2q5-1 9-4m17-1q5-1 9-4m15-1 7-4" stroke-width=".85" stroke="var(--advent-table-rose)"/>
               <g class="advent-table-chimney-smoke" fill="url(#day11-chimney-smoke)" stroke="none">
                 <path d="M416 47c-5-7 1-13 7-17 8-6 12-10 6-16-4-4-4-8-1-12 4-5 14-6 20-13 5-6 4-13-3-21 11 5 17 14 11 22-5 8-17 9-19 15-2 5 7 8 7 15 0 6-5 10-13 14-7 4-9 8-8 12z"/>
                 <path opacity=".5" d="M408 35q-3-8 5-14 7-5 7-11 5 6-1 12-8 7-11 13z"/>
@@ -254,11 +254,11 @@
                 <path class="advent-table-icing-line" d="M316 150q-5-5 1-11 5 5-1 11zm-18 31h0m-9-1h0m48-1h0m9-2h0" stroke-width="1.55"/>
               </g>
               <path class="advent-table-icing-line" d="M286 178q6-5 12-1 6 4 12 0m11 0q6-4 11 0 5 4 10 0" stroke-width="1.1"/>
-              <use href="#day11-house-peppermint" transform="translate(315 163) rotate(19) scale(.85)"/>
-              <use href="#day11-house-peppermint" transform="translate(274 177) rotate(-12) scale(.7)"/>
-              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(350 174) rotate(17) scale(.72)"/>
-              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(284 200) rotate(-18) scale(.62)"/>
-              <use href="#day11-house-peppermint" transform="translate(347 199) rotate(12) scale(.65)"/>
+              <use href="#day11-house-peppermint" transform="translate(315 163) rotate(19) scale(1.10)"/>
+              <use href="#day11-house-peppermint" transform="translate(274 177) rotate(-12) scale(0.91)"/>
+              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(350 174) rotate(17) scale(0.94)"/>
+              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(284 200) rotate(-18) scale(0.81)"/>
+              <use href="#day11-house-peppermint" transform="translate(347 199) rotate(12) scale(0.85)"/>
               <circle class="advent-table-window-halo" cx="315" cy="207" r="38" fill="url(#day11-window-light)" stroke="none"/>
               <circle id="day11-round-window" class="advent-table-window-pane advent-table-icing-line" cx="315" cy="207" r="17" stroke-width="2"/>
               <path class="advent-table-icing-line" d="M315 186a21 21 0 0 1 0 42 21 21 0 0 1 0-42z" stroke-width="1.7" stroke-dasharray=".1 5.1"/>
@@ -275,13 +275,12 @@
                 <path d="M480 205q-7 6 0 13-7 6-1 13-7 6 0 13-7 6-1 13-7 6 0 13-7 6 0 13-8 6-1 13-7 6 0 13l0 8"/>
               </g>
               <path class="advent-table-icing-line" stroke-width="1.75" d="M313 307q-6-7-9-2-2 5 9 12 11-7 9-12-3-5-9 2z"/>
-              <use href="#day11-house-peppermint" transform="translate(242 219) scale(.85)"/>
-              <use href="#day11-house-peppermint" transform="translate(261 232) scale(.67)"/>
-              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(283 225) scale(.67)"/>
-              <use href="#day11-house-peppermint" transform="translate(347 227) scale(.67)"/>
-              <use href="#day11-house-peppermint" transform="translate(370 233) scale(.67)"/>
-              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(380 222) scale(.85)"/>
-              <use href="#day11-house-peppermint" transform="translate(480 197) scale(.85)"/>
+              <use href="#day11-house-peppermint" transform="translate(242 219) scale(1.10)"/>
+              <use href="#day11-house-peppermint" transform="translate(261 232) scale(0.87)"/>
+              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(283 225) scale(0.87)"/>
+              <use href="#day11-house-peppermint" transform="translate(347 227) scale(0.87)"/>
+              <use href="#day11-house-peppermint" transform="translate(370 233) scale(0.87)"/>
+              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(380 222) scale(1.10)"/>
               <use href="#day11-house-peppermint" transform="translate(395 316) scale(.67)"/>
               <use href="#day11-house-peppermint" transform="translate(430 318) scale(.67)"/>
               <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(461 306) scale(.67)"/>
@@ -460,7 +459,7 @@
       </g>
 
       <!-- Cookies and popcorn -->
-      <g class="advent-table-mobile-prop advent-table-phone-cookie-position">
+      <g class="advent-table-mobile-prop advent-table-phone-cookie-position advent-table-zap" style="--advent-table-zap-delay: 1.48s">
         <g class="advent-table-cookie-plate" transform="translate(-64 374) rotate(9) scale(.8 .68) translate(-121 -421)">
           <path fill="var(--advent-table-red)" d="M32 414c-2 26 14 47 43 55 42 12 100-1 126-33 9-11 14-22 12-33-6-26-29-45-64-47-47-4-105 21-117 58z"/>
           <path fill="var(--advent-table-red)" stroke-width="1.87" d="M33 408q-6-10 9-19 0-10 17-16 5-10 21-11 7-8 23-8 13-8 28-3 13-5 26 2 15-2 24 7 13 1 19 13 13 6 11 19 9 11 1 24 0 11-13 20-3 11-19 17-6 9-23 12-10 8-25 7-12 6-26 3-16 4-27-2-14 0-21-8-14-3-18-15-11-6-10-20-6-10 2-22z"/>
@@ -543,7 +542,7 @@
         </g>
       </g>
 
-      <g class="advent-table-mobile-prop">
+      <g class="advent-table-mobile-prop advent-table-zap" style="--advent-table-zap-delay: 2.22s">
         <g transform="translate(565 435) scale(1.04 1.13) translate(-512 -442)">
           <g>
             <path class="advent-table-paper" d="M434 445q4-20 35-31 39-15 77-12 36 2 45 19 8 22-26 38-45 21-103 12-29-5-28-26z"/>
@@ -590,7 +589,7 @@
         <use href="#day11-smarties-roll" transform="translate(591 324) rotate(14) scale(.63)"/>
       </g>
       <!-- Hot cocoa in a rounded snowflake mug with a peppermint stirrer. -->
-      <g class="advent-table-mobile-prop advent-table-mobile-prop-upright">
+      <g class="advent-table-mobile-prop advent-table-mobile-prop-upright advent-table-zap" style="--advent-table-zap-delay: 3.7s">
         <g class="advent-table-upright">
           <path class="advent-table-paper" d="M364 505c5-9 23-14 45-14 20 0 34 6 35 14 1 10-18 17-39 18-24 2-47-5-41-18z"/>
           <path d="M370 512q12 7 26 6l13-1m11-2q9-2 15-7" stroke-width=".8"/>
@@ -763,7 +762,7 @@
       </g>
 
       <!-- Whole Black Forest cake with piped cream, cherries, and chocolate curls. -->
-      <g class="advent-table-mobile-prop">
+      <g class="advent-table-mobile-prop advent-table-zap" style="--advent-table-zap-delay: .74s">
         <g transform="translate(81 430) scale(1.68)" stroke-width=".92">
           <defs>
             <g id="day11-cake-cherry">
@@ -861,7 +860,7 @@
       </g>
 
       <!-- Chocolate-coated marzipan, with a couple of red-wrapped pieces beside it. -->
-      <g class="advent-table-mobile-prop">
+      <g class="advent-table-mobile-prop advent-table-zap" style="--advent-table-zap-delay: 2.96s">
         <g transform="translate(324 405) rotate(-11) scale(.87)">
           <g transform="translate(5 -12) rotate(-14)">
             <path class="advent-table-red-candy" d="M-20-6h34l5 5-4 9h-34l-4-5z"/>
