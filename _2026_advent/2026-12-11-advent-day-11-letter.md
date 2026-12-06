@@ -26,4 +26,7 @@ Last year I discovered that U.S. politics had higher stakes and crazier bitches 
 
 So I started writing again this year to check in with myself. Sometimes I joke about going off to live by the vineyards (heck, somewhere in Germany), growing some of my own food and finding a few people I can count on. I think what I want, when I make that joke, is to feel like I could still choose to opt out of this game of convenience and greed.
 
-Not a typical a Merry Christmas letter...
+Well this certainly was not a typical a letter...nevertheless, *Merry Christmas*.
+
+Forever missing you,
+OXOX
