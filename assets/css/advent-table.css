@@ -101,6 +101,12 @@ body.page-advent-table {
   stroke-width: 1.25;
 }
 
+.advent-table-cloth-fold-line {
+  stroke: var(--advent-table-night-cloth, #739eb5);
+  stroke-width: 1.45;
+  stroke-opacity: .42;
+}
+
 .advent-table-house {
   transform-box: fill-box;
   transform-origin: center bottom;

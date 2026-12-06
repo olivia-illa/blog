@@ -145,12 +145,12 @@
       <g clip-path="url(#day11-clip-skirt)" stroke="none">
         <use href="#day11-cloth-skirt" class="advent-table-watercolor" filter="url(#day11-watercolor)" />
         <path class="advent-table-fold-pigment" filter="url(#day11-watercolor-folds)" d="M-139 400q37 13 45 37-10 44 17 139h-64zm104 52q25 7 35 26 13 43 4 102h-42zm130 35 32 10q-4 37 13 84H96zm181 18 34 4 15 73h-49zm202 2 37-5q-13 46 0 81h-40zm173-34 41-16q-7 47 11 119h-60zm134-62 47-22q2 74 21 187h-70z"/>
+        <path class="advent-table-cloth-fold-line" d="M-117 392c9 24 16 48 17 74 2 27-1 54 2 83M-63 426c16 26 25 54 28 81 2 15 3 31 5 44M55 477c9 20 14 44 15 68m589-70c-8 22-12 46-13 70m97-117c-15 27-24 54-28 82-2 13-3 28-3 41m106-158c-11 23-18 48-20 76-2 27-2 55-5 81"/>
       </g>
       <use href="#day11-cloth-top" fill="url(#day11-cloth-light)"/>
       <use href="#day11-cloth-top" class="advent-table-watercolor" filter="url(#day11-watercolor)" stroke="none"/>
       <path class="advent-table-cloth-hem" d="M-130 377c14 43 86 81 181 107 87 24 196 39 308 38 110 1 211-17 295-40 100-25 169-65 187-103"/>
       <path class="advent-table-cloth-seam" d="M-126 371c23 42 90 76 180 101 84 23 194 39 305 38 110 1 209-17 292-39 92-24 161-59 184-98"/>
-      <path class="advent-table-cloth-seam" d="M-111 416q14 37 10 111m45-78q23 32 27 80m85-35q13 21 14 50m585-52q-11 27-12 50m94-79q-19 34-23 76m100-125q-18 51-19 124"/>
     </g>
     <g class="advent-table-phone-outline">
       <use href="#day11-cloth-phone" fill="url(#day11-cloth-light)"/>
