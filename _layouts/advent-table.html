@@ -39,11 +39,13 @@ layout: default
   const tableDrawing = document.querySelector('.advent-table-drawing');
   const phoneTable = window.matchMedia('(max-width: 599px)');
   const roundWindow = tableDrawing.querySelector('#day11-round-window');
+  const envelopeArt = tableDrawing.querySelector('#day11-envelope-art');
+  const envelopeLink = document.querySelector('.advent-table-envelope');
   const windowButton = document.querySelector('.advent-table-window-button');
   const greeting = document.querySelector('.advent-table-greeting');
   const greetingStatus = document.querySelector('.advent-table-greeting-status');
 
-  function positionWindowButton() {
+  function positionSceneControls() {
     const scene = tableDrawing.parentElement.getBoundingClientRect();
     const windowBounds = roundWindow.getBoundingClientRect();
     windowButton.style.left = `${windowBounds.left - scene.left + windowBounds.width / 2}px`;
@@ -51,6 +53,18 @@ layout: default
     windowButton.style.width = `${windowBounds.width}px`;
     windowButton.style.height = `${windowBounds.height}px`;
     windowButton.hidden = false;
+
+    if (phoneTable.matches) {
+      const bounds = envelopeArt.getBoundingClientRect();
+      envelopeLink.style.left = `${bounds.left - scene.left}px`;
+      envelopeLink.style.top = `${bounds.top - scene.top}px`;
+      envelopeLink.style.width = `${bounds.width}px`;
+      envelopeLink.style.height = `${bounds.height}px`;
+    } else {
+      for (const property of ['left', 'top', 'width', 'height']) {
+        envelopeLink.style.removeProperty(property);
+      }
+    }
   }
 
   windowButton.addEventListener('click', () => {
@@ -59,12 +73,12 @@ layout: default
   });
 
   function setTableView() {
-    tableDrawing.setAttribute('viewBox', phoneTable.matches ? '-120 40 960 500' : '-180 -104 1080 621');
+    tableDrawing.setAttribute('viewBox', phoneTable.matches ? '-120 0 960 895' : '-180 -104 1080 621');
     tableDrawing.setAttribute('preserveAspectRatio', phoneTable.matches ? 'none' : 'xMidYMid meet');
-    positionWindowButton();
+    positionSceneControls();
   }
 
   setTableView();
-  new ResizeObserver(positionWindowButton).observe(tableDrawing);
+  new ResizeObserver(positionSceneControls).observe(tableDrawing);
   phoneTable.addEventListener('change', setTableView);
 </script>

@@ -2,7 +2,7 @@
   <defs>
     <path id="day11-cloth-top" d="M-132 364C-133 322-58 285 62 261c85-17 194-24 297-23 120-1 223 9 307 30 110 26 179 61 179 96-1 45-77 89-191 118-84 22-185 41-295 40-112 1-221-15-308-38-108-29-183-73-183-120Z"/>
     <path id="day11-cloth-skirt" d="M-132 364c0 47 75 91 183 120 87 23 196 39 308 38 110 1 211-18 295-40 114-29 190-73 191-118v204h-977Z"/>
-    <path id="day11-cloth-phone" d="M-115 554C-111 455-62 365 25 300c79-59 188-93 326-93 137-1 255 32 339 89 90 62 144 151 145 258Z"/>
+    <path id="day11-cloth-phone" d="M351 202c166-1 305 46 374 140 71 96 112 199 112 298 0 150-176 245-488 245-305 0-473-95-473-245 0-99 34-199 96-293 66-108 213-145 379-145z"/>
     <clipPath id="day11-clip-skirt"><use href="#day11-cloth-skirt"/></clipPath>
     <filter id="day11-watercolor" x="-5%" y="-8%" width="110%" height="116%">
       <feTurbulence type="fractalNoise" baseFrequency=".012 .028" numOctaves="4" seed="11"/>
@@ -63,12 +63,16 @@
     <path id="day11-candy-cane-shape" d="M-4 25V-4q0-4-3.7-4-3.5 0-3.7 4-.2 3.6-4 3.6-3.8 0-3.7-4.4.5-11.5 11.4-11.5Q4-16.3 4.2-4v29q0 4-4.1 4-4 0-4.1-4z"/>
     <clipPath id="day11-candy-cane-clip"><use href="#day11-candy-cane-shape"/></clipPath>
     <g id="day11-candy-cane">
-      <use href="#day11-candy-cane-shape" fill="var(--advent-table-rose)" stroke="none"/>
+      <g class="advent-table-mobile-prop">
+        <use href="#day11-candy-cane-shape" fill="var(--advent-table-rose)" stroke="none"/>
+      </g>
       <g clip-path="url(#day11-candy-cane-clip)" fill="none">
         <path stroke="var(--advent-table-red)" stroke-width="4" d="M-21-5q5-4 11-3m1-10q4 5 3 10m4 7q4-1 8-6M-6 9q7-5 12-6M-6 21q7-5 12-6M-6 32q7-5 12-6"/>
         <path stroke="var(--advent-table-cream)" stroke-width=".8" d="M-22-2q5-5 11-4m-7-6q4-1 8 3m5-10q5 6 3 12m3 1q4-2 6-6M-6 3q7-5 12-6M-6 14q7-5 12-6m-12 8q7-5 12-6M-6 26q7-5 12-6m-12 8q7-5 12-6"/>
       </g>
-      <use href="#day11-candy-cane-shape" fill="none" stroke="var(--advent-table-red)" stroke-width=".65"/>
+      <g class="advent-table-mobile-prop">
+        <use href="#day11-candy-cane-shape" fill="none" stroke="var(--advent-table-red)" stroke-width=".65"/>
+      </g>
     </g>
     <g id="day11-paper-loop">
       <path fill="var(--advent-table-loop, var(--advent-table-cream))" d="M-18-1c1 8 8 13 18 13 11 0 19-5 20-13l-1 5c-1 8-9 13-20 13-10 0-17-5-18-13z"/>
@@ -151,15 +155,15 @@
     <g class="advent-table-phone-outline">
       <use href="#day11-cloth-phone" fill="url(#day11-cloth-light)"/>
       <use href="#day11-cloth-phone" class="advent-table-watercolor" filter="url(#day11-watercolor)" stroke="none"/>
-      <path class="advent-table-cloth-seam" d="M-102 540c8-91 55-173 135-231 78-57 185-91 318-91 134-1 249 32 331 88 84 57 135 138 141 234"/>
+      <use href="#day11-cloth-phone" class="advent-table-cloth-seam" transform="translate(350 544) scale(.97) translate(-350 -544)"/>
     </g>
     <g class="advent-table-items" filter="url(#day11-marker-ink)">
       <!-- Soft contact shadows centered beneath the objects. -->
-      <g fill="url(#day11-contact-shadow)" stroke="none">
+      <g class="advent-table-contact-shadows" fill="url(#day11-contact-shadow)" stroke="none">
         <ellipse cx="346" cy="303" rx="64" ry="12"/>
         <ellipse cx="117" cy="350" rx="37" ry="10"/>
         <ellipse class="advent-table-laptop-outline" cx="-64" cy="400" rx="65" ry="18"/>
-        <ellipse class="advent-table-phone-outline" cx="-60" cy="447" rx="56" ry="15"/>
+        <ellipse class="advent-table-phone-outline" cx="-60" cy="405" rx="56" ry="12"/>
         <ellipse cx="81" cy="473" rx="76" ry="15"/>
         <ellipse cx="566" cy="460" rx="82" ry="15"/>
         <ellipse cx="647" cy="375" rx="24" ry="8"/>
@@ -174,134 +178,140 @@
       <path class="advent-table-phone-outline" stroke-width=".8" d="M-5 349q44-61 123-91m5-1q24-10 50-17m390 5q69 18 113 52m4 3q15 12 24 25M12 375q24-27 55-45m-52 185q48-17 76-20m519 25q49-12 94-45m-106 48-15 4M63 479l30-6m43-191 32-8m444 13q25 8 36 17"/>
 
       <!-- The back of the evergreen garland disappears behind the stand. -->
-      <g class="advent-table-garland" stroke-width="1.35">
-        <path d="M223 281q-6-36 45-50 60-18 122 0 35 9 43 35"/>
-        <path d="M67 267q-20-3-40-18m88 19q-9-8-15-24"/>
-        <use href="#day11-sprig" transform="translate(63 267) rotate(-146) scale(.86)"/>
-        <use href="#day11-sprig" transform="translate(51 263) rotate(-121) scale(.66)"/>
-        <use href="#day11-sprig" transform="translate(110 266) rotate(-98) scale(.61)"/>
-        <use href="#day11-sprig" transform="translate(217 266) rotate(-150) scale(.62)"/>
-        <use href="#day11-sprig" transform="translate(214 255) rotate(-108) scale(.63)"/>
-        <use href="#day11-sprig" transform="translate(204 250) rotate(-157) scale(.51)"/>
-        <path d="M474 245q12-13 17-26"/>
-        <use href="#day11-sprig" transform="translate(479 237) rotate(-74) scale(.69)"/>
-        <use href="#day11-sprig" transform="translate(483 231) rotate(-46) scale(.65)"/>
-        <use href="#day11-sprig" transform="translate(488 226) rotate(-15) scale(.55)"/>
+      <g class="advent-table-phone-greenery">
+        <g class="advent-table-garland" stroke-width="1.35">
+          <path d="M223 281q-6-36 45-50 60-18 122 0 35 9 43 35"/>
+          <path d="M67 267q-20-3-40-18m88 19q-9-8-15-24"/>
+          <use href="#day11-sprig" transform="translate(63 267) rotate(-146) scale(.86)"/>
+          <use href="#day11-sprig" transform="translate(51 263) rotate(-121) scale(.66)"/>
+          <use href="#day11-sprig" transform="translate(110 266) rotate(-98) scale(.61)"/>
+          <use href="#day11-sprig" transform="translate(217 266) rotate(-150) scale(.62)"/>
+          <use href="#day11-sprig" transform="translate(214 255) rotate(-108) scale(.63)"/>
+          <use href="#day11-sprig" transform="translate(204 250) rotate(-157) scale(.51)"/>
+          <path d="M474 245q12-13 17-26"/>
+          <use href="#day11-sprig" transform="translate(479 237) rotate(-74) scale(.69)"/>
+          <use href="#day11-sprig" transform="translate(483 231) rotate(-46) scale(.65)"/>
+          <use href="#day11-sprig" transform="translate(488 226) rotate(-15) scale(.55)"/>
+        </g>
       </g>
 
       <!-- Gingerbread house and footed stand -->
-      <g class="advent-table-upright advent-table-house">
-        <g transform="translate(350 320) scale(.87) translate(-350 -428)">
-          <g transform="translate(350 340) scale(.86 .75) translate(-350 -340)">
-            <path fill="var(--advent-table-ink)" d="M309 365q10 31-17 43-15 6-16 13 34 23 99 7 14-5 14-12-4-7-19-10-30-8-23-43z"/>
-            <path d="M286 416q38 13 94-2m-99 10q40 15 103-3m-77-19q18 8 49 2" stroke="var(--advent-table-cream)"/>
-            <path d="M335 385q2 13 13 21" stroke-width=".95" stroke="var(--advent-table-cream)"/>
-            <path fill="var(--advent-table-ink)" stroke-width="1.8" d="M182 335q43-40 158-42 133-5 182 28l-2 24q-19 34-159 41-120 6-176-25z"/>
-            <path d="M183 337q54 35 171 32 130-7 167-40m-321 31q5 8 16 6 6 10 19 6 9 9 24 5 11 8 25 3m105-1q11 4 22-4 14 3 24-4 12 3 21-6 10 2 19-5 14 0 24-8" stroke="var(--advent-table-cream)"/>
-            <path d="M213 329q47-20 128-20 99-2 151 15m-273 13q50 25 136 22 85-4 133-26" stroke-width=".95" stroke="var(--advent-table-cream)"/>
-          </g>
-          <g transform="translate(0 -48) scale(1 1.14)">
-            <path class="advent-table-gingerbread-side" stroke-width="1.95" d="m378 210 102-28-2 136q-44 18-101 28z"/>
-            <path class="advent-table-gingerbread" stroke-width="1.95" d="M234 193Q282 132 325 73l60 143-7 130q-75 8-139-12z"/>
-            <!-- Stretch the roof plane about its eave line, leaving the walls in place. -->
-            <g transform="matrix(1 .085 0 1.33 0 -104)">
-              <path class="advent-table-gingerbread-side" stroke-width="1.9" d="m325 112 102-20 67 96-109 28z"/>
-              <g clip-path="url(#day11-roof)" stroke-width="1.55">
-                <g transform="matrix(1 -.196 .62 1 325 112)">
-                  <use href="#day11-icing-row" x="-11" y="2"/>
-                  <use href="#day11-icing-row" y="19"/>
-                  <use href="#day11-icing-row" x="-11" y="36"/>
-                  <use href="#day11-icing-row" y="53"/>
-                  <use href="#day11-icing-row" x="-11" y="70"/>
-                  <use href="#day11-icing-row" y="87"/>
+      <g class="advent-table-mobile-prop advent-table-mobile-prop-house">
+        <g class="advent-table-upright advent-table-house">
+          <g transform="translate(350 320) scale(.87) translate(-350 -428)">
+            <g transform="translate(350 340) scale(.86 .75) translate(-350 -340)">
+              <path fill="var(--advent-table-ink)" d="M309 365q10 31-17 43-15 6-16 13 34 23 99 7 14-5 14-12-4-7-19-10-30-8-23-43z"/>
+              <path d="M286 416q38 13 94-2m-99 10q40 15 103-3m-77-19q18 8 49 2" stroke="var(--advent-table-cream)"/>
+              <path d="M335 385q2 13 13 21" stroke-width=".95" stroke="var(--advent-table-cream)"/>
+              <path fill="var(--advent-table-ink)" stroke-width="1.8" d="M182 335q43-40 158-42 133-5 182 28l-2 24q-19 34-159 41-120 6-176-25z"/>
+              <path d="M183 337q54 35 171 32 130-7 167-40m-321 31q5 8 16 6 6 10 19 6 9 9 24 5 11 8 25 3m105-1q11 4 22-4 14 3 24-4 12 3 21-6 10 2 19-5 14 0 24-8" stroke="var(--advent-table-cream)"/>
+              <path d="M213 329q47-20 128-20 99-2 151 15m-273 13q50 25 136 22 85-4 133-26" stroke-width=".95" stroke="var(--advent-table-cream)"/>
+            </g>
+            <g transform="translate(0 -48) scale(1 1.14)">
+              <path class="advent-table-gingerbread-side" stroke-width="1.95" d="m378 210 102-28-2 136q-44 18-101 28z"/>
+              <path class="advent-table-gingerbread" stroke-width="1.95" d="M234 193Q282 132 325 73l60 143-7 130q-75 8-139-12z"/>
+              <!-- Stretch the roof plane about its eave line, leaving the walls in place. -->
+              <g transform="matrix(1 .085 0 1.33 0 -104)">
+                <path class="advent-table-gingerbread-side" stroke-width="1.9" d="m325 112 102-20 67 96-109 28z"/>
+                <g clip-path="url(#day11-roof)" stroke-width="1.55">
+                  <g transform="matrix(1 -.196 .62 1 325 112)">
+                    <use href="#day11-icing-row" x="-11" y="2"/>
+                    <use href="#day11-icing-row" y="19"/>
+                    <use href="#day11-icing-row" x="-11" y="36"/>
+                    <use href="#day11-icing-row" y="53"/>
+                    <use href="#day11-icing-row" x="-11" y="70"/>
+                    <use href="#day11-icing-row" y="87"/>
+                  </g>
                 </g>
+                <path class="advent-table-icing-fill" d="M231 207q4-9 14-14 3-10 15-15 3-10 15-15 3-10 13-15 5-11 15-15 5-11 14-16 4-11 9-12 7 3 9 15 10 4 11 17 10 4 11 16 11 5 12 17 11 5 12 17 9 5 11 15 6 3 7 11-8 10-17 4-8-5-10-14-9-3-12-15-10-4-12-16-10-5-13-17-9-5-11-16-8-4-10-14-6 10-15 13-3 11-15 16-3 10-15 14-3 10-14 15-3 11-15 15-4 10-13 11-6 2-6-4z"/>
               </g>
-              <path class="advent-table-icing-fill" d="M231 207q4-9 14-14 3-10 15-15 3-10 15-15 3-10 13-15 5-11 15-15 5-11 14-16 4-11 9-12 7 3 9 15 10 4 11 17 10 4 11 16 11 5 12 17 11 5 12 17 9 5 11 15 6 3 7 11-8 10-17 4-8-5-10-14-9-3-12-15-10-4-12-16-10-5-13-17-9-5-11-16-8-4-10-14-6 10-15 13-3 11-15 16-3 10-15 14-3 10-14 15-3 11-15 15-4 10-13 11-6 2-6-4z"/>
+              <path class="advent-table-icing-fill" d="M325 72q4-6 13-5 8-6 16-4 7-5 17-3 8-6 18-4 8-6 17-4 8-6 18-4 8-2 11 4 5 6 0 10-4 3-9 1-4 7-11 4-6 7-14 3-5 6-12 2-6 7-14 3-8 5-15 1-8 7-16 3-8 5-15 0-5-3-4-7z"/>
+              <path d="M339 73q5 0 9-4m21-2q5-1 9-4m17-1q5-1 9-4m15-1 7-4" stroke-width=".85"/>
+              <g class="advent-table-chimney-smoke" fill="url(#day11-chimney-smoke)" stroke="none">
+                <path d="M416 47c-5-7 1-13 7-17 8-6 12-10 6-16-4-4-4-8-1-12 4-5 14-6 20-13 5-6 4-13-3-21 11 5 17 14 11 22-5 8-17 9-19 15-2 5 7 8 7 15 0 6-5 10-13 14-7 4-9 8-8 12z"/>
+                <path opacity=".5" d="M408 35q-3-8 5-14 7-5 7-11 5 6-1 12-8 7-11 13z"/>
+              </g>
+              <path class="advent-table-gingerbread" d="M401 69V53l16-9 19 6 1 43-17 5-19-11z"/>
+              <path class="advent-table-icing-fill" d="m400 53 16-10 20 6 2 6q-3 5-7 3-1 8-5 7-4-1-4-7-5 2-8-1-3 5-6 2-2-2-2-4-5 2-6-2z"/>
+              <path d="m420 61 1 36m-14-32 1 13m25-12 1 17" stroke-width="1.1"/>
+              <path class="advent-table-icing-fill" d="M387 211q8-8 18-5 6-8 17-4 6-9 17-4 7-9 18-5 7-9 18-5 8-9 17-5 7 3 0 9-11 7-18 6-7 8-17 5-8 8-18 5-7 9-17 5-8 7-17 4-10 8-18 5-8-6 0-11z"/>
+              <path class="advent-table-icing-line" stroke-width="1.35" d="M403 219q7 18 17-4 10 19 20-5 12 19 22-5 10 16 17-4M247 330q9 7 17 4 9 7 20 4 8 7 19 3m46 3q10 4 23-2 11 5 25-3 12 4 23-6 11 5 23-5 12 2 23-6"/>
+              <use href="#day11-window" transform="translate(268 257) scale(.75 .69)"/>
+              <use href="#day11-window" transform="translate(311 260) scale(.75 .69)"/>
+              <use href="#day11-window" transform="translate(354 262) scale(.75 .69)"/>
+              <use href="#day11-window" transform="translate(266 310) scale(.73 .78)"/>
+              <use href="#day11-window" transform="translate(355 314) scale(.73 .78)"/>
+              <use href="#day11-window" transform="translate(411 255) skewY(-12) scale(.66 .7)"/>
+              <use href="#day11-window" transform="translate(451 244) skewY(-12) scale(.66 .7)"/>
+              <use href="#day11-window" transform="translate(411 302) skewY(-12) scale(.66 .83)"/>
+              <use href="#day11-window" transform="translate(451 291) skewY(-12) scale(.66 .83)"/>
+              <path class="advent-table-icing-line" stroke-width="2.35" d="M244 280q7 7 14 1 8 7 15 1 9 7 16 1 9 7 17 1 9 6 17 0 9 6 17 0 9 5 16-1 9 5 17-1m13-1q8 5 15-3 8 5 16-4 8 5 16-4 8 4 15-4 8 5 16-5 8 4 16-5"/>
+              <path class="advent-table-icing-line" stroke-width="1.2" d="M257 295q8-7 17-2m70 3q9-6 18-1m39-9q9-8 18-4m22-6q7-7 17-4m-173-55q-9 14-18 8-5-4 2-7 5-1 4 4m58-9q12 13 19 6 4-4-2-6-4 0-3 4"/>
+              <path class="advent-table-icing-line" stroke-width="2.3" d="M294 342v-34q0-23 19-25 20 1 20 25v36m-34-2v-35q0-18 14-19 14 1 14 19v36m-23-11h1m-21-75q-6-7-11-3-5-5-12 0m109 7q-7-6-13-4-7-4-12 1"/>
+              <g transform="translate(0 -28)">
+                <path class="advent-table-icing-line" d="M317 177q-14-8-14-15 0-8 7-8 5 0 7 6 4-7 9-5 7 2 4 8-3 6-13 14z" stroke-width="1.9"/>
+                <path class="advent-table-icing-line" d="M312 176q-10 6-21 0-6-4-4-8 2-4 7-2 3 2 1 5m27 5q10 5 21-1 6-4 4-8-2-4-7-2-3 2-1 5" stroke-width="1.65"/>
+                <path class="advent-table-icing-line" d="M316 150q-5-5 1-11 5 5-1 11zm-18 31h0m-9-1h0m48-1h0m9-2h0" stroke-width="1.55"/>
+              </g>
+              <path class="advent-table-icing-line" d="M286 178q6-5 12-1 6 4 12 0m11 0q6-4 11 0 5 4 10 0" stroke-width="1.1"/>
+              <use href="#day11-house-peppermint" transform="translate(315 163) rotate(19) scale(.85)"/>
+              <use href="#day11-house-peppermint" transform="translate(274 177) rotate(-12) scale(.7)"/>
+              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(350 174) rotate(17) scale(.72)"/>
+              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(284 200) rotate(-18) scale(.62)"/>
+              <use href="#day11-house-peppermint" transform="translate(347 199) rotate(12) scale(.65)"/>
+              <circle class="advent-table-window-halo" cx="315" cy="207" r="38" fill="url(#day11-window-light)" stroke="none"/>
+              <circle id="day11-round-window" class="advent-table-window-pane advent-table-icing-line" cx="315" cy="207" r="17" stroke-width="2"/>
+              <path class="advent-table-icing-line" d="M315 186a21 21 0 0 1 0 42 21 21 0 0 1 0-42z" stroke-width="1.7" stroke-dasharray=".1 5.1"/>
+              <path class="advent-table-icing-line" d="M315 193q-1 12 0 28m-13-14q13 1 26-1" stroke-width="2"/>
+              <!-- Piped royal icing where the gingerbread panels join. -->
+              <g class="advent-table-icing-line" stroke-width="4.2">
+                <path d="M239 330q0 4 5 5 22 8 48 10m42 2q23 1 44-2 26-4 51-12 28-8 48-16"/>
+                <path d="M401 87q9 7 19 11 9-1 17-5" stroke-width="3.3"/>
+              </g>
+              <path stroke="var(--advent-table-rose)" stroke-width=".9" d="M247 336q7 4 15 4m12 3q7 3 14 2m56 2q9 2 18 0m33-5q7 0 14-4m18-4q7-1 14-5m16-5q6-2 11-5M404 89q5 4 10 5m8 1 6-2"/>
+              <g class="advent-table-icing-line" stroke-width="2.1">
+                <path d="M236 229q8 5 0 13 8 6 1 13 8 6 0 13 8 6 0 13 8 5 1 13 8 6 0 13 8 6 1 13l0 10"/>
+                <path d="M384 230q-8 5-1 13-8 5 0 13-8 6-1 13-8 6-1 13-8 6 0 13-8 5-1 13-8 6-1 13-7 6 0 13l-1 11"/>
+                <path d="M480 205q-7 6 0 13-7 6-1 13-7 6 0 13-7 6-1 13-7 6 0 13-7 6 0 13-8 6-1 13-7 6 0 13l0 8"/>
+              </g>
+              <path class="advent-table-icing-line" stroke-width="1.75" d="M313 307q-6-7-9-2-2 5 9 12 11-7 9-12-3-5-9 2z"/>
+              <use href="#day11-house-peppermint" transform="translate(242 219) scale(.85)"/>
+              <use href="#day11-house-peppermint" transform="translate(261 232) scale(.67)"/>
+              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(283 225) scale(.67)"/>
+              <use href="#day11-house-peppermint" transform="translate(347 227) scale(.67)"/>
+              <use href="#day11-house-peppermint" transform="translate(370 233) scale(.67)"/>
+              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(380 222) scale(.85)"/>
+              <use href="#day11-house-peppermint" transform="translate(480 197) scale(.85)"/>
+              <use href="#day11-house-peppermint" transform="translate(395 316) scale(.67)"/>
+              <use href="#day11-house-peppermint" transform="translate(430 318) scale(.67)"/>
+              <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(461 306) scale(.67)"/>
+              <path class="advent-table-icing-line" d="M246 322q4-9 5-22m-2 13q-4-2-5-6m6 0q5-3 6-8m-8 19q5-2 7-6m114 12q-3-7-5-15m2 9q-5-3-6-8m8 13q5-3 6-7" stroke-width="1.1"/>
             </g>
-            <path class="advent-table-icing-fill" d="M325 72q4-6 13-5 8-6 16-4 7-5 17-3 8-6 18-4 8-6 17-4 8-6 18-4 8-2 11 4 5 6 0 10-4 3-9 1-4 7-11 4-6 7-14 3-5 6-12 2-6 7-14 3-8 5-15 1-8 7-16 3-8 5-15 0-5-3-4-7z"/>
-            <path d="M339 73q5 0 9-4m21-2q5-1 9-4m17-1q5-1 9-4m15-1 7-4" stroke-width=".85"/>
-            <g class="advent-table-chimney-smoke" fill="url(#day11-chimney-smoke)" stroke="none">
-              <path d="M416 47c-5-7 1-13 7-17 8-6 12-10 6-16-4-4-4-8-1-12 4-5 14-6 20-13 5-6 4-13-3-21 11 5 17 14 11 22-5 8-17 9-19 15-2 5 7 8 7 15 0 6-5 10-13 14-7 4-9 8-8 12z"/>
-              <path opacity=".5" d="M408 35q-3-8 5-14 7-5 7-11 5 6-1 12-8 7-11 13z"/>
-            </g>
-            <path class="advent-table-gingerbread" d="M401 69V53l16-9 19 6 1 43-17 5-19-11z"/>
-            <path class="advent-table-icing-fill" d="m400 53 16-10 20 6 2 6q-3 5-7 3-1 8-5 7-4-1-4-7-5 2-8-1-3 5-6 2-2-2-2-4-5 2-6-2z"/>
-            <path d="m420 61 1 36m-14-32 1 13m25-12 1 17" stroke-width="1.1"/>
-            <path class="advent-table-icing-fill" d="M387 211q8-8 18-5 6-8 17-4 6-9 17-4 7-9 18-5 7-9 18-5 8-9 17-5 7 3 0 9-11 7-18 6-7 8-17 5-8 8-18 5-7 9-17 5-8 7-17 4-10 8-18 5-8-6 0-11z"/>
-            <path class="advent-table-icing-line" stroke-width="1.35" d="M403 219q7 18 17-4 10 19 20-5 12 19 22-5 10 16 17-4M247 330q9 7 17 4 9 7 20 4 8 7 19 3m46 3q10 4 23-2 11 5 25-3 12 4 23-6 11 5 23-5 12 2 23-6"/>
-            <use href="#day11-window" transform="translate(268 257) scale(.75 .69)"/>
-            <use href="#day11-window" transform="translate(311 260) scale(.75 .69)"/>
-            <use href="#day11-window" transform="translate(354 262) scale(.75 .69)"/>
-            <use href="#day11-window" transform="translate(266 310) scale(.73 .78)"/>
-            <use href="#day11-window" transform="translate(355 314) scale(.73 .78)"/>
-            <use href="#day11-window" transform="translate(411 255) skewY(-12) scale(.66 .7)"/>
-            <use href="#day11-window" transform="translate(451 244) skewY(-12) scale(.66 .7)"/>
-            <use href="#day11-window" transform="translate(411 302) skewY(-12) scale(.66 .83)"/>
-            <use href="#day11-window" transform="translate(451 291) skewY(-12) scale(.66 .83)"/>
-            <path class="advent-table-icing-line" stroke-width="2.35" d="M244 280q7 7 14 1 8 7 15 1 9 7 16 1 9 7 17 1 9 6 17 0 9 6 17 0 9 5 16-1 9 5 17-1m13-1q8 5 15-3 8 5 16-4 8 5 16-4 8 4 15-4 8 5 16-5 8 4 16-5"/>
-            <path class="advent-table-icing-line" stroke-width="1.2" d="M257 295q8-7 17-2m70 3q9-6 18-1m39-9q9-8 18-4m22-6q7-7 17-4m-173-55q-9 14-18 8-5-4 2-7 5-1 4 4m58-9q12 13 19 6 4-4-2-6-4 0-3 4"/>
-            <path class="advent-table-icing-line" stroke-width="2.3" d="M294 342v-34q0-23 19-25 20 1 20 25v36m-34-2v-35q0-18 14-19 14 1 14 19v36m-23-11h1m-21-75q-6-7-11-3-5-5-12 0m109 7q-7-6-13-4-7-4-12 1"/>
-            <g transform="translate(0 -28)">
-              <path class="advent-table-icing-line" d="M317 177q-14-8-14-15 0-8 7-8 5 0 7 6 4-7 9-5 7 2 4 8-3 6-13 14z" stroke-width="1.9"/>
-              <path class="advent-table-icing-line" d="M312 176q-10 6-21 0-6-4-4-8 2-4 7-2 3 2 1 5m27 5q10 5 21-1 6-4 4-8-2-4-7-2-3 2-1 5" stroke-width="1.65"/>
-              <path class="advent-table-icing-line" d="M316 150q-5-5 1-11 5 5-1 11zm-18 31h0m-9-1h0m48-1h0m9-2h0" stroke-width="1.55"/>
-            </g>
-            <path class="advent-table-icing-line" d="M286 178q6-5 12-1 6 4 12 0m11 0q6-4 11 0 5 4 10 0" stroke-width="1.1"/>
-            <use href="#day11-house-peppermint" transform="translate(315 163) rotate(19) scale(.85)"/>
-            <use href="#day11-house-peppermint" transform="translate(274 177) rotate(-12) scale(.7)"/>
-            <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(350 174) rotate(17) scale(.72)"/>
-            <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(284 200) rotate(-18) scale(.62)"/>
-            <use href="#day11-house-peppermint" transform="translate(347 199) rotate(12) scale(.65)"/>
-            <circle class="advent-table-window-halo" cx="315" cy="207" r="38" fill="url(#day11-window-light)" stroke="none"/>
-            <circle id="day11-round-window" class="advent-table-window-pane advent-table-icing-line" cx="315" cy="207" r="17" stroke-width="2"/>
-            <path class="advent-table-icing-line" d="M315 186a21 21 0 0 1 0 42 21 21 0 0 1 0-42z" stroke-width="1.7" stroke-dasharray=".1 5.1"/>
-            <path class="advent-table-icing-line" d="M315 193q-1 12 0 28m-13-14q13 1 26-1" stroke-width="2"/>
-            <!-- Piped royal icing where the gingerbread panels join. -->
-            <g class="advent-table-icing-line" stroke-width="4.2">
-              <path d="M239 330q0 4 5 5 22 8 48 10m42 2q23 1 44-2 26-4 51-12 28-8 48-16"/>
-              <path d="M401 87q9 7 19 11 9-1 17-5" stroke-width="3.3"/>
-            </g>
-            <path stroke="var(--advent-table-rose)" stroke-width=".9" d="M247 336q7 4 15 4m12 3q7 3 14 2m56 2q9 2 18 0m33-5q7 0 14-4m18-4q7-1 14-5m16-5q6-2 11-5M404 89q5 4 10 5m8 1 6-2"/>
-            <g class="advent-table-icing-line" stroke-width="2.1">
-              <path d="M236 229q8 5 0 13 8 6 1 13 8 6 0 13 8 6 0 13 8 5 1 13 8 6 0 13 8 6 1 13l0 10"/>
-              <path d="M384 230q-8 5-1 13-8 5 0 13-8 6-1 13-8 6-1 13-8 6 0 13-8 5-1 13-8 6-1 13-7 6 0 13l-1 11"/>
-              <path d="M480 205q-7 6 0 13-7 6-1 13-7 6 0 13-7 6-1 13-7 6 0 13-7 6 0 13-8 6-1 13-7 6 0 13l0 8"/>
-            </g>
-            <path class="advent-table-icing-line" stroke-width="1.75" d="M313 307q-6-7-9-2-2 5 9 12 11-7 9-12-3-5-9 2z"/>
-            <use href="#day11-house-peppermint" transform="translate(242 219) scale(.85)"/>
-            <use href="#day11-house-peppermint" transform="translate(261 232) scale(.67)"/>
-            <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(283 225) scale(.67)"/>
-            <use href="#day11-house-peppermint" transform="translate(347 227) scale(.67)"/>
-            <use href="#day11-house-peppermint" transform="translate(370 233) scale(.67)"/>
-            <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(380 222) scale(.85)"/>
-            <use href="#day11-house-peppermint" transform="translate(480 197) scale(.85)"/>
-            <use href="#day11-house-peppermint" transform="translate(395 316) scale(.67)"/>
-            <use href="#day11-house-peppermint" transform="translate(430 318) scale(.67)"/>
-            <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(461 306) scale(.67)"/>
-            <path class="advent-table-icing-line" d="M246 322q4-9 5-22m-2 13q-4-2-5-6m6 0q5-3 6-8m-8 19q5-2 7-6m114 12q-3-7-5-15m2 9q-5-3-6-8m8 13q5-3 6-7" stroke-width="1.1"/>
           </g>
         </g>
       </g>
 
       <!-- Footed candy bowl beside the gingerbread stand. -->
-      <g class="advent-table-upright">
-        <g transform="translate(508 274)">
-          <path class="advent-table-paper" d="M-5-14h10q-1 7 5 9 6 1 7 4-4 5-17 5t-17-5q1-3 7-4 6-2 5-9z"/>
-          <path fill="var(--advent-table-red)" d="M-28-28h56C26-13 16-9 0-9s-26-4-28-19Z"/>
-          <ellipse class="advent-table-paper" cy="-28" rx="28" ry="9"/>
-          <g stroke-width=".8">
-            <circle class="advent-table-paper" cx="-12" cy="-33" r="5"/>
-            <circle class="advent-table-red-candy" cx="-5" cy="-38" r="4.7"/>
-            <circle class="advent-table-paper" cx="4" cy="-37" r="5.4"/>
-            <circle class="advent-table-red-candy" cx="15" cy="-32" r="5"/>
-            <circle class="advent-table-paper" cx="-20" cy="-29" r="4.5"/>
-            <circle class="advent-table-red-candy" cx="-8" cy="-29" r="4.3"/>
-            <circle class="advent-table-paper" cx="3" cy="-29" r="4.7"/>
-            <circle class="advent-table-paper" cx="21" cy="-28" r="4.2"/>
-            <path d="M-15-34l2-1m16-4 2 1m13 10 2-1m-19 0 2-1"/>
+      <g class="advent-table-mobile-prop advent-table-mobile-prop-upright">
+        <g class="advent-table-upright">
+          <g transform="translate(508 274)">
+            <path class="advent-table-paper" d="M-5-14h10q-1 7 5 9 6 1 7 4-4 5-17 5t-17-5q1-3 7-4 6-2 5-9z"/>
+            <path fill="var(--advent-table-red)" d="M-28-28h56C26-13 16-9 0-9s-26-4-28-19Z"/>
+            <ellipse class="advent-table-paper" cy="-28" rx="28" ry="9"/>
+            <g stroke-width=".8">
+              <circle class="advent-table-paper" cx="-12" cy="-33" r="5"/>
+              <circle class="advent-table-red-candy" cx="-5" cy="-38" r="4.7"/>
+              <circle class="advent-table-paper" cx="4" cy="-37" r="5.4"/>
+              <circle class="advent-table-red-candy" cx="15" cy="-32" r="5"/>
+              <circle class="advent-table-paper" cx="-20" cy="-29" r="4.5"/>
+              <circle class="advent-table-red-candy" cx="-8" cy="-29" r="4.3"/>
+              <circle class="advent-table-paper" cx="3" cy="-29" r="4.7"/>
+              <circle class="advent-table-paper" cx="21" cy="-28" r="4.2"/>
+              <path d="M-15-34l2-1m16-4 2 1m13 10 2-1m-19 0 2-1"/>
+            </g>
+            <path class="advent-table-paper" d="M-28-28q8 6 28 6t28-6l-2 5q-9 6-26 6t-26-6z"/>
+            <path class="advent-table-garland" d="M-24-22q6 6 12 3 6 6 12 2 6 4 12-2 6 3 12-3M-12-1q12 3 24 0" stroke-width="1"/>
           </g>
-          <path class="advent-table-paper" d="M-28-28q8 6 28 6t28-6l-2 5q-9 6-26 6t-26-6z"/>
-          <path class="advent-table-garland" d="M-24-22q6 6 12 3 6 6 12 2 6 4 12-2 6 3 12-3M-12-1q12 3 24 0" stroke-width="1"/>
         </g>
       </g>
 
@@ -329,89 +339,101 @@
           <use href="#day11-candle-cup" transform="translate(0 -28)"/>
         </g>
       </defs>
-      <g class="advent-table-upright">
-        <use href="#day11-single-candlestick" transform="translate(76 299)"/>
+      <g class="advent-table-mobile-prop advent-table-mobile-prop-upright">
+        <g class="advent-table-upright">
+          <use href="#day11-single-candlestick" transform="translate(76 299)"/>
+        </g>
       </g>
-      <g class="advent-table-upright">
-        <use href="#day11-single-candlestick" transform="translate(151 257) scale(.85)" style="--advent-table-flicker-delay: -.6s"/>
+      <g class="advent-table-mobile-prop advent-table-mobile-prop-upright">
+        <g class="advent-table-upright">
+          <use href="#day11-single-candlestick" transform="translate(151 257) scale(.85)" style="--advent-table-flicker-delay: -.6s"/>
+        </g>
       </g>
-      <g class="advent-table-upright">
-        <g transform="translate(574 274)">
-          <path class="advent-table-paper" d="M-23-3q8-6 25-6 16 0 22 5 4 5-7 8-18 6-36 1-7-2-4-8z"/>
-          <path class="advent-table-paper" d="M-5-55h10q-2 8 1 15 2 5-2 9 6 4 2 9-3 5 1 13 2 3 8 6-15 5-30 0 7-2 9-7 2-6-1-12-4-5 2-9-5-4-2-9 3-7 2-15z"/>
-          <path class="advent-table-paper" d="M-3-34q-9-15-17-7-5 7-11 3-7-4-6-15l5-1q0 11 5 11 3 1 5-3 8-10 19 0zm6 0q9-15 17-7 5 7 11 3 7-4 6-15l-5-1q0 11-5 11-3 1-5-3-8-10-19 0z"/>
-          <path d="M-17 1q17 4 32-1m-20-20q5 3 10 0m-10-10q5 2 10 0m-10-10q5 2 10 0" stroke-width=".8"/>
-          <path d="M-26-40v13m52-13v11" stroke-width=".8"/>
-          <circle fill="var(--advent-table-red)" cx="-26" cy="-23" r="4.1" stroke-width=".85"/>
-          <circle fill="var(--advent-table-rose)" cx="26" cy="-25" r="4.1" stroke-width=".85"/>
-          <use href="#day11-taper" transform="translate(-34 -53) scale(.79)" style="--advent-table-flicker-delay: -.9s"/>
-          <use href="#day11-taper" transform="translate(0 -55) scale(.93)" style="--advent-table-flicker-delay: -.35s"/>
-          <use href="#day11-taper" transform="translate(34 -53) scale(.73)" style="--advent-table-flicker-delay: -1.3s"/>
-          <use href="#day11-candle-cup" transform="translate(-34 -53) scale(.82)"/>
-          <use href="#day11-candle-cup" transform="translate(0 -55)"/>
-          <use href="#day11-candle-cup" transform="translate(34 -53) scale(.82)"/>
+      <g class="advent-table-mobile-prop advent-table-mobile-prop-upright">
+        <g class="advent-table-upright">
+          <g transform="translate(574 274)">
+            <path class="advent-table-paper" d="M-23-3q8-6 25-6 16 0 22 5 4 5-7 8-18 6-36 1-7-2-4-8z"/>
+            <path class="advent-table-paper" d="M-5-55h10q-2 8 1 15 2 5-2 9 6 4 2 9-3 5 1 13 2 3 8 6-15 5-30 0 7-2 9-7 2-6-1-12-4-5 2-9-5-4-2-9 3-7 2-15z"/>
+            <path class="advent-table-paper" d="M-3-34q-9-15-17-7-5 7-11 3-7-4-6-15l5-1q0 11 5 11 3 1 5-3 8-10 19 0zm6 0q9-15 17-7 5 7 11 3 7-4 6-15l-5-1q0 11-5 11-3 1-5-3-8-10-19 0z"/>
+            <path d="M-17 1q17 4 32-1m-20-20q5 3 10 0m-10-10q5 2 10 0m-10-10q5 2 10 0" stroke-width=".8"/>
+            <path d="M-26-40v13m52-13v11" stroke-width=".8"/>
+            <circle fill="var(--advent-table-red)" cx="-26" cy="-23" r="4.1" stroke-width=".85"/>
+            <circle fill="var(--advent-table-rose)" cx="26" cy="-25" r="4.1" stroke-width=".85"/>
+            <use href="#day11-taper" transform="translate(-34 -53) scale(.79)" style="--advent-table-flicker-delay: -.9s"/>
+            <use href="#day11-taper" transform="translate(0 -55) scale(.93)" style="--advent-table-flicker-delay: -.35s"/>
+            <use href="#day11-taper" transform="translate(34 -53) scale(.73)" style="--advent-table-flicker-delay: -1.3s"/>
+            <use href="#day11-candle-cup" transform="translate(-34 -53) scale(.82)"/>
+            <use href="#day11-candle-cup" transform="translate(0 -55)"/>
+            <use href="#day11-candle-cup" transform="translate(34 -53) scale(.82)"/>
+          </g>
         </g>
       </g>
 
       <!-- The front of the garland circles the foot and trails off the left rim. -->
-      <g class="advent-table-garland" stroke-width="1.4">
-        <path d="M451 281q-25 22-72 35-53 19-111-2-33-12-45-33m0 0q-39-14-79-12-50 1-84-2-23-2-34 13-11 13-12 36"/>
-        <use href="#day11-sprig" transform="translate(446 282) rotate(122) scale(.71)"/>
-        <use href="#day11-sprig" transform="translate(432 294) rotate(-16) scale(.58)"/>
-        <use href="#day11-sprig" transform="translate(402 304) rotate(163) scale(.86)"/>
-        <use href="#day11-sprig" transform="translate(386 313) rotate(57) scale(.52)"/>
-        <use href="#day11-sprig" transform="translate(370 318) rotate(178) scale(.92)"/>
-        <use href="#day11-sprig" transform="translate(346 322) rotate(35) scale(.58)"/>
-        <use href="#day11-sprig" transform="translate(326 322) rotate(192) scale(.87)"/>
-        <use href="#day11-sprig" transform="translate(304 320) rotate(139) scale(.58)"/>
-        <use href="#day11-sprig" transform="translate(279 316) rotate(210) scale(.82)"/>
-        <use href="#day11-sprig" transform="translate(250 303) rotate(204) scale(.69)"/>
-        <use href="#day11-sprig" transform="translate(225 280) rotate(209) scale(.68)"/>
-        <use href="#day11-sprig" transform="translate(198 274) rotate(188) scale(.82)"/>
-        <use href="#day11-sprig" transform="translate(168 269) rotate(155) scale(.63)"/>
-        <use href="#day11-sprig" transform="translate(136 270) rotate(201) scale(.71)"/>
-        <use href="#day11-sprig" transform="translate(104 270) rotate(155) scale(.67)"/>
-        <use href="#day11-sprig" transform="translate(70 268) rotate(191) scale(.69)"/>
-        <use href="#day11-sprig" transform="translate(52 268) rotate(239) scale(.66)"/>
-        <use href="#day11-sprig" transform="translate(28 278) rotate(122) scale(.6)"/>
-        <use href="#day11-sprig" transform="translate(20 291) rotate(77) scale(.65)"/>
-        <use href="#day11-sprig" transform="translate(398 305) rotate(105) scale(.58)"/>
-        <use href="#day11-sprig" transform="translate(365 318) rotate(208) scale(.58)"/>
-        <use href="#day11-sprig" transform="translate(311 322) rotate(154) scale(.65)"/>
-        <use href="#day11-sprig" transform="translate(246 301) rotate(228) scale(.57)"/>
-        <use href="#day11-sprig" transform="translate(166 269) rotate(168) scale(.58)"/>
-        <path d="M225 280q-10-9-13-19-4-15-16-25"/>
-        <use href="#day11-sprig" transform="translate(212 265) rotate(-125) scale(.59)"/>
-        <use href="#day11-sprig" transform="translate(213 263) rotate(-92) scale(.67)"/>
-        <use href="#day11-sprig" transform="translate(215 264) rotate(-64) scale(.55)"/>
-        <use href="#day11-sprig" transform="translate(210 265) rotate(-157) scale(.47)"/>
+      <g class="advent-table-phone-greenery">
+        <g class="advent-table-garland" stroke-width="1.4">
+          <path d="M451 281q-25 22-72 35-53 19-111-2-33-12-45-33m0 0q-39-14-79-12-50 1-84-2-23-2-34 13-11 13-12 36"/>
+          <use href="#day11-sprig" transform="translate(446 282) rotate(122) scale(.71)"/>
+          <use href="#day11-sprig" transform="translate(432 294) rotate(-16) scale(.58)"/>
+          <use href="#day11-sprig" transform="translate(402 304) rotate(163) scale(.86)"/>
+          <use href="#day11-sprig" transform="translate(386 313) rotate(57) scale(.52)"/>
+          <use href="#day11-sprig" transform="translate(370 318) rotate(178) scale(.92)"/>
+          <use href="#day11-sprig" transform="translate(346 322) rotate(35) scale(.58)"/>
+          <use href="#day11-sprig" transform="translate(326 322) rotate(192) scale(.87)"/>
+          <use href="#day11-sprig" transform="translate(304 320) rotate(139) scale(.58)"/>
+          <use href="#day11-sprig" transform="translate(279 316) rotate(210) scale(.82)"/>
+          <use href="#day11-sprig" transform="translate(250 303) rotate(204) scale(.69)"/>
+          <use href="#day11-sprig" transform="translate(225 280) rotate(209) scale(.68)"/>
+          <use href="#day11-sprig" transform="translate(198 274) rotate(188) scale(.82)"/>
+          <use href="#day11-sprig" transform="translate(168 269) rotate(155) scale(.63)"/>
+          <use href="#day11-sprig" transform="translate(136 270) rotate(201) scale(.71)"/>
+          <use href="#day11-sprig" transform="translate(104 270) rotate(155) scale(.67)"/>
+          <use href="#day11-sprig" transform="translate(70 268) rotate(191) scale(.69)"/>
+          <use href="#day11-sprig" transform="translate(52 268) rotate(239) scale(.66)"/>
+          <use href="#day11-sprig" transform="translate(28 278) rotate(122) scale(.6)"/>
+          <use href="#day11-sprig" transform="translate(20 291) rotate(77) scale(.65)"/>
+          <use href="#day11-sprig" transform="translate(398 305) rotate(105) scale(.58)"/>
+          <use href="#day11-sprig" transform="translate(365 318) rotate(208) scale(.58)"/>
+          <use href="#day11-sprig" transform="translate(311 322) rotate(154) scale(.65)"/>
+          <use href="#day11-sprig" transform="translate(246 301) rotate(228) scale(.57)"/>
+          <use href="#day11-sprig" transform="translate(166 269) rotate(168) scale(.58)"/>
+          <path d="M225 280q-10-9-13-19-4-15-16-25"/>
+          <use href="#day11-sprig" transform="translate(212 265) rotate(-125) scale(.59)"/>
+          <use href="#day11-sprig" transform="translate(213 263) rotate(-92) scale(.67)"/>
+          <use href="#day11-sprig" transform="translate(215 264) rotate(-64) scale(.55)"/>
+          <use href="#day11-sprig" transform="translate(210 265) rotate(-157) scale(.47)"/>
+        </g>
+        <use href="#day11-garland-bow" transform="translate(212 265) rotate(-12) scale(.48)"/>
+        <use href="#day11-garland-bow" transform="translate(107 270) rotate(12) scale(.58)"/>
+        <use href="#day11-garland-bow" transform="translate(296 322) rotate(11) scale(.68)"/>
+        <use href="#day11-garland-bow" transform="translate(400 304) rotate(-26) scale(.61)"/>
       </g>
-      <use href="#day11-garland-bow" transform="translate(212 265) rotate(-12) scale(.48)"/>
-      <use href="#day11-garland-bow" transform="translate(107 270) rotate(12) scale(.58)"/>
-      <use href="#day11-garland-bow" transform="translate(296 322) rotate(11) scale(.68)"/>
-      <use href="#day11-garland-bow" transform="translate(400 304) rotate(-26) scale(.61)"/>
       <!-- Continuous paper chain, with the front edge of every other strip over its neighbor. -->
-      <g transform="translate(29 23)" stroke-width="1.25">
-        <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-red)" transform="translate(587 241) rotate(11) scale(.87)"/>
-        <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-rose)" transform="translate(632 253) rotate(13) scale(.88)"/>
-        <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-ink)" transform="translate(668 277) rotate(24) scale(.87)"/>
-        <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-ink)" transform="translate(609 245) rotate(32) scale(.93 .71)"/>
-        <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-red)" transform="translate(651 264) rotate(43) scale(.91 .7)"/>
-        <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-rose)" transform="translate(682 293) rotate(65) scale(.9 .72)"/>
-        <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-red)" transform="translate(684 325) rotate(-30) scale(.89)"/>
-        <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-ink)" transform="translate(698 310) rotate(74) scale(.92 .7)"/>
-        <path class="advent-table-paper" d="M596 239q5 0 8 4-1 4-5 6l-3-4q3-2 0-6zM642 253q5 1 7 6-2 4-6 5l-2-5q4-2 1-6zM678 278q4 1 5 6-3 4-7 4l-1-5q4-1 3-5z"/>
-        <path class="advent-table-red-line" d="m586 234 2-4m41 16 2-4m37 29 3-3m20 29 3-2" stroke-width=".9"/>
-        <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-rose)" transform="translate(664 332) rotate(-17) scale(.78 .66)"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(29 23)" stroke-width="1.25">
+          <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-red)" transform="translate(587 241) rotate(11) scale(.87)"/>
+          <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-rose)" transform="translate(632 253) rotate(13) scale(.88)"/>
+          <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-ink)" transform="translate(668 277) rotate(24) scale(.87)"/>
+          <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-ink)" transform="translate(609 245) rotate(32) scale(.93 .71)"/>
+          <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-red)" transform="translate(651 264) rotate(43) scale(.91 .7)"/>
+          <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-rose)" transform="translate(682 293) rotate(65) scale(.9 .72)"/>
+          <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-red)" transform="translate(684 325) rotate(-30) scale(.89)"/>
+          <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-ink)" transform="translate(698 310) rotate(74) scale(.92 .7)"/>
+          <path class="advent-table-paper" d="M596 239q5 0 8 4-1 4-5 6l-3-4q3-2 0-6zM642 253q5 1 7 6-2 4-6 5l-2-5q4-2 1-6zM678 278q4 1 5 6-3 4-7 4l-1-5q4-1 3-5z"/>
+          <path class="advent-table-red-line" d="m586 234 2-4m41 16 2-4m37 29 3-3m20 29 3-2" stroke-width=".9"/>
+          <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-rose)" transform="translate(664 332) rotate(-17) scale(.78 .66)"/>
+        </g>
       </g>
       <path transform="translate(196 -23)" d="M52 329v31m-14-24 28 17m-28 0 28-18m-23-4 9 7 7-8m-22 9 9 4-2 9m15-11 8-2m-13 13 6 6"/>
 
       <!-- A small bundle of evergreen. -->
-      <g transform="translate(185 302) rotate(-13)">
-        <path class="advent-table-garland" stroke-width="1.05" d="M-27-4q15-3 27 5 13-5 27-4m-27 4q14 1 25 8"/>
-        <use href="#day11-sprig" transform="translate(-1 1) rotate(-161) scale(.6)"/>
-        <use href="#day11-sprig" transform="translate(0 1) rotate(-10) scale(.6)"/>
-        <use href="#day11-sprig" transform="translate(2 2) rotate(22) scale(.46)"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(185 302) rotate(-13)">
+          <path class="advent-table-garland" stroke-width="1.05" d="M-27-4q15-3 27 5 13-5 27-4m-27 4q14 1 25 8"/>
+          <use href="#day11-sprig" transform="translate(-1 1) rotate(-161) scale(.6)"/>
+          <use href="#day11-sprig" transform="translate(0 1) rotate(-10) scale(.6)"/>
+          <use href="#day11-sprig" transform="translate(2 2) rotate(22) scale(.46)"/>
+        </g>
       </g>
 
       <!-- Three molded Christmas trees stand next to the paper chain. -->
@@ -426,113 +448,129 @@
         </g>
       </defs>
       <g class="advent-table-toy-tree">
-        <use href="#day11-toy-tree" class="advent-table-tall-toy-tree" transform="translate(766 306) scale(1.02)"/>
-        <use href="#day11-toy-tree" transform="translate(808 328) scale(.74)"/>
-        <use href="#day11-toy-tree" transform="translate(778 355) scale(.49)"/>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-toy-tree" class="advent-table-tall-toy-tree" transform="translate(766 306) scale(1.02)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-toy-tree" transform="translate(808 328) scale(.74)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-toy-tree" transform="translate(778 355) scale(.49)"/>
+        </g>
       </g>
 
       <!-- Cookies and popcorn -->
-      <g class="advent-table-cookie-plate" transform="translate(-64 374) rotate(9) scale(.8 .68) translate(-121 -421)">
-        <path fill="var(--advent-table-red)" d="M32 414c-2 26 14 47 43 55 42 12 100-1 126-33 9-11 14-22 12-33-6-26-29-45-64-47-47-4-105 21-117 58z"/>
-        <path fill="var(--advent-table-red)" stroke-width="1.87" d="M33 408q-6-10 9-19 0-10 17-16 5-10 21-11 7-8 23-8 13-8 28-3 13-5 26 2 15-2 24 7 13 1 19 13 13 6 11 19 9 11 1 24 0 11-13 20-3 11-19 17-6 9-23 12-10 8-25 7-12 6-26 3-16 4-27-2-14 0-21-8-14-3-18-15-11-6-10-20-6-10 2-22z"/>
-        <path fill="var(--advent-table-cream)" d="M44 413c8-26 46-45 83-49 37-4 68 8 73 30 7 28-25 56-65 65-38 9-73 2-86-18-6-8-8-18-5-28z"/>
-        <path fill="currentColor" stroke="none" d="M41 452q16 12 39 17-24-2-39-17zm91 17q42-7 67-32-22 29-67 32z"/>
-        <path d="M53 388h0m10-8h0m11-6h0m97-7h0m10 5h0m10 8h0m-4 64h0m-12 7h0m-13 5h0m-101 0h0m10 5h0m12 4h0" stroke-width="2.1"/>
-        <g transform="translate(66 429) rotate(-14)">
-          <circle class="advent-table-paper" cy="2.5" r="15"/>
-          <circle fill="var(--advent-table-rose)" r="15"/>
-          <circle r="11.5" stroke-width=".8"/>
-          <path d="M0-8V8M-7-4l14 8M-7 4 7-4M-2-5l2 2 2-2m-4 10 2-2 2 2" stroke-width=".9"/>
-        </g>
-        <g transform="translate(124 380) rotate(21) scale(.7)">
-          <path fill="var(--advent-table-brown)" d="M-7-8q-4-3-4-8 0-9 9-10 10-1 12 8 1 6-4 10l11 2q5 1 4 5-1 4-6 3L7 0l2 13q0 5-4 6-5 0-6-5l-2-6-4 7q-3 4-7 2-4-3-1-7l6-11-9 3q-5 1-6-3-1-4 5-6z"/>
-          <path d="M-5-18h0m8-1h0m-6 5q3 3 5-1M-3-4l-4-2 1 5 3-3 5-2-1 5zM-3 2h0m-2 5h0m-10 3q2 0 5 2m13 1 5-2" stroke-width="1.35"/>
-        </g>
-        <g transform="translate(164 440) rotate(19) scale(.8)">
-          <path fill="var(--advent-table-red)" d="M-12 12q-4-1-4-5l1-16q1-6 8-7 9-2 12 5l2 6 4-4q6-3 9 2 2 4-2 8L8 12l-1 5h-18z"/>
-          <path stroke="var(--advent-table-cream)" d="M-10 11H7m-17 3H6M-7-6l8-4m-9 8 10-5m-5 4 4 6m-9-3 3 5" stroke-width="1"/>
-        </g>
-        <g transform="translate(95 404) rotate(-13)">
-          <use href="#day11-star" class="advent-table-paper" transform="translate(0 5) scale(1.22)"/>
-          <use href="#day11-star" fill="var(--advent-table-brown)" transform="scale(1.22)"/>
-          <use href="#day11-star" fill="var(--advent-table-cream)" transform="scale(.87)" stroke-width="1.2"/>
-          <path d="M0-12v24m-11-15 22 7m-19 5L8-7m-11 3 3 4 4-3m-4 3-2 5m2-5 5 3" stroke-width="1"/>
-        </g>
-        <g transform="translate(159 402) rotate(10)">
-          <path fill="var(--advent-table-brown)" d="M0-24 13-10l-5 1 11 11-6 1 10 12-16 2-1 10-12 1-1-11-16-1 10-12-5-1L-7-8l-5-1z" transform="translate(0 4)"/>
-          <path fill="var(--advent-table-brown)" d="M0-24 13-10l-5 1 11 11-6 1 10 12-16 2-1 10-12 1-1-11-16-1 10-12-5-1L-7-8l-5-1z"/>
-          <path stroke="var(--advent-table-cream)" d="M-8-8q8-2 12 1 5 3 8 2m-23 9q7-3 13 2 6 5 12 1m-31 6q9-2 14 1 9 4 17 0M0-17h0m-4 17h0m10-1h0m-13 10h0m9 2h0" stroke-width="1.35"/>
-        </g>
-        <g transform="translate(121 442) rotate(-11)">
-          <path fill="var(--advent-table-brown)" d="M0-5q-14-14-23-2-8 12 23 24Q30 2 23-8 15-18 0-5Z" transform="translate(0 4)"/>
-          <path fill="var(--advent-table-brown)" d="M0-5q-14-14-23-2-8 12 23 24Q30 2 23-8 15-18 0-5Z"/>
-          <path fill="var(--advent-table-red)" stroke="var(--advent-table-cream)" d="M0 12Q-24 1-19-6q7-9 19 6Q12-14 19-7 26 0 0 12zM-9 1q2-4 5 0m8 0q2-4 5-1m-12 6q4 2 7-1" stroke-width="1"/>
+      <g class="advent-table-mobile-prop advent-table-phone-cookie-position">
+        <g class="advent-table-cookie-plate" transform="translate(-64 374) rotate(9) scale(.8 .68) translate(-121 -421)">
+          <path fill="var(--advent-table-red)" d="M32 414c-2 26 14 47 43 55 42 12 100-1 126-33 9-11 14-22 12-33-6-26-29-45-64-47-47-4-105 21-117 58z"/>
+          <path fill="var(--advent-table-red)" stroke-width="1.87" d="M33 408q-6-10 9-19 0-10 17-16 5-10 21-11 7-8 23-8 13-8 28-3 13-5 26 2 15-2 24 7 13 1 19 13 13 6 11 19 9 11 1 24 0 11-13 20-3 11-19 17-6 9-23 12-10 8-25 7-12 6-26 3-16 4-27-2-14 0-21-8-14-3-18-15-11-6-10-20-6-10 2-22z"/>
+          <path fill="var(--advent-table-cream)" d="M44 413c8-26 46-45 83-49 37-4 68 8 73 30 7 28-25 56-65 65-38 9-73 2-86-18-6-8-8-18-5-28z"/>
+          <path fill="currentColor" stroke="none" d="M41 452q16 12 39 17-24-2-39-17zm91 17q42-7 67-32-22 29-67 32z"/>
+          <path d="M53 388h0m10-8h0m11-6h0m97-7h0m10 5h0m10 8h0m-4 64h0m-12 7h0m-13 5h0m-101 0h0m10 5h0m12 4h0" stroke-width="2.1"/>
+          <g transform="translate(66 429) rotate(-14)">
+            <circle class="advent-table-paper" cy="2.5" r="15"/>
+            <circle fill="var(--advent-table-rose)" r="15"/>
+            <circle r="11.5" stroke-width=".8"/>
+            <path d="M0-8V8M-7-4l14 8M-7 4 7-4M-2-5l2 2 2-2m-4 10 2-2 2 2" stroke-width=".9"/>
+          </g>
+          <g transform="translate(124 380) rotate(21) scale(.7)">
+            <path fill="var(--advent-table-brown)" d="M-7-8q-4-3-4-8 0-9 9-10 10-1 12 8 1 6-4 10l11 2q5 1 4 5-1 4-6 3L7 0l2 13q0 5-4 6-5 0-6-5l-2-6-4 7q-3 4-7 2-4-3-1-7l6-11-9 3q-5 1-6-3-1-4 5-6z"/>
+            <path d="M-5-18h0m8-1h0m-6 5q3 3 5-1M-3-4l-4-2 1 5 3-3 5-2-1 5zM-3 2h0m-2 5h0m-10 3q2 0 5 2m13 1 5-2" stroke-width="1.35"/>
+          </g>
+          <g transform="translate(164 440) rotate(19) scale(.8)">
+            <path fill="var(--advent-table-red)" d="M-12 12q-4-1-4-5l1-16q1-6 8-7 9-2 12 5l2 6 4-4q6-3 9 2 2 4-2 8L8 12l-1 5h-18z"/>
+            <path stroke="var(--advent-table-cream)" d="M-10 11H7m-17 3H6M-7-6l8-4m-9 8 10-5m-5 4 4 6m-9-3 3 5" stroke-width="1"/>
+          </g>
+          <g transform="translate(95 404) rotate(-13)">
+            <use href="#day11-star" class="advent-table-paper" transform="translate(0 5) scale(1.22)"/>
+            <use href="#day11-star" fill="var(--advent-table-brown)" transform="scale(1.22)"/>
+            <use href="#day11-star" fill="var(--advent-table-cream)" transform="scale(.87)" stroke-width="1.2"/>
+            <path d="M0-12v24m-11-15 22 7m-19 5L8-7m-11 3 3 4 4-3m-4 3-2 5m2-5 5 3" stroke-width="1"/>
+          </g>
+          <g transform="translate(159 402) rotate(10)">
+            <path fill="var(--advent-table-brown)" d="M0-24 13-10l-5 1 11 11-6 1 10 12-16 2-1 10-12 1-1-11-16-1 10-12-5-1L-7-8l-5-1z" transform="translate(0 4)"/>
+            <path fill="var(--advent-table-brown)" d="M0-24 13-10l-5 1 11 11-6 1 10 12-16 2-1 10-12 1-1-11-16-1 10-12-5-1L-7-8l-5-1z"/>
+            <path stroke="var(--advent-table-cream)" d="M-8-8q8-2 12 1 5 3 8 2m-23 9q7-3 13 2 6 5 12 1m-31 6q9-2 14 1 9 4 17 0M0-17h0m-4 17h0m10-1h0m-13 10h0m9 2h0" stroke-width="1.35"/>
+          </g>
+          <g transform="translate(121 442) rotate(-11)">
+            <path fill="var(--advent-table-brown)" d="M0-5q-14-14-23-2-8 12 23 24Q30 2 23-8 15-18 0-5Z" transform="translate(0 4)"/>
+            <path fill="var(--advent-table-brown)" d="M0-5q-14-14-23-2-8 12 23 24Q30 2 23-8 15-18 0-5Z"/>
+            <path fill="var(--advent-table-red)" stroke="var(--advent-table-cream)" d="M0 12Q-24 1-19-6q7-9 19 6Q12-14 19-7 26 0 0 12zM-9 1q2-4 5 0m8 0q2-4 5-1m-12 6q4 2 7-1" stroke-width="1"/>
+          </g>
         </g>
       </g>
 
       <!-- Popcorn bowl: the near lip rests in front of an uneven mound of kernels. -->
-      <g class="advent-table-popcorn" transform="translate(11 0)">
-        <path fill="var(--advent-table-red)" d="M94 346q13 3 28-1l-2 8q-11 7-24 1z"/>
-        <path fill="var(--advent-table-red)" stroke-width="1.7" d="M69 319q37 12 76 0c-3 22-17 35-38 35-20 0-35-13-38-35z"/>
-        <path fill="var(--advent-table-cream)" d="M71 326q32 14 72 0l-3 8q-34 12-65-1z" stroke-width=".8"/>
-        <path fill="var(--advent-table-brown)" d="M69 319c0-9 18-15 37-15 21 0 39 6 39 14-1 9-18 15-38 15-21 0-37-6-38-14z"/>
-        <path fill="var(--advent-table-cream)" d="M74 320q-3-5 3-8-1-6 6-6 0-5 6-6 1-6 8-5 2-6 7-4 4-6 10-2 4-2 7 4 7-2 9 5 7-1 8 6 6 1 5 7 4 3-1 9-14 11-38 10-21 0-30-10z"/>
-        <g stroke="var(--advent-table-brown)" stroke-width=".95">
-          <path d="M82 318q-5-2-3-6 1-3 5-2 1-5 5-4 5 1 3 6m-3 10q1-5 5-5 1-4 5-4 5 1 5 5 4 0 4 4"/>
-          <path d="M94 305q-1-5 4-6 3 0 4 3 2-4 6-3 4 2 2 6m-6 6q2-3 5-2 3-4 7-2 4 2 2 6"/>
-          <path d="M110 295q2-4 6-2 3 1 3 5 4-3 7 0 3 2 1 5m-4 8q-2-4 2-6 3-2 5 1 4-2 7 1 2 3 0 6"/>
-          <path d="M115 324q-3-3 0-6 2-2 5 0 2-4 6-3 4 1 4 5 4-2 7 0"/>
+      <g class="advent-table-mobile-prop">
+        <g class="advent-table-popcorn" transform="translate(11 0)">
+          <path fill="var(--advent-table-red)" d="M94 346q13 3 28-1l-2 8q-11 7-24 1z"/>
+          <path fill="var(--advent-table-red)" stroke-width="1.7" d="M69 319q37 12 76 0c-3 22-17 35-38 35-20 0-35-13-38-35z"/>
+          <path fill="var(--advent-table-cream)" d="M71 326q32 14 72 0l-3 8q-34 12-65-1z" stroke-width=".8"/>
+          <path fill="var(--advent-table-brown)" d="M69 319c0-9 18-15 37-15 21 0 39 6 39 14-1 9-18 15-38 15-21 0-37-6-38-14z"/>
+          <path fill="var(--advent-table-cream)" d="M74 320q-3-5 3-8-1-6 6-6 0-5 6-6 1-6 8-5 2-6 7-4 4-6 10-2 4-2 7 4 7-2 9 5 7-1 8 6 6 1 5 7 4 3-1 9-14 11-38 10-21 0-30-10z"/>
+          <g stroke="var(--advent-table-brown)" stroke-width=".95">
+            <path d="M82 318q-5-2-3-6 1-3 5-2 1-5 5-4 5 1 3 6m-3 10q1-5 5-5 1-4 5-4 5 1 5 5 4 0 4 4"/>
+            <path d="M94 305q-1-5 4-6 3 0 4 3 2-4 6-3 4 2 2 6m-6 6q2-3 5-2 3-4 7-2 4 2 2 6"/>
+            <path d="M110 295q2-4 6-2 3 1 3 5 4-3 7 0 3 2 1 5m-4 8q-2-4 2-6 3-2 5 1 4-2 7 1 2 3 0 6"/>
+            <path d="M115 324q-3-3 0-6 2-2 5 0 2-4 6-3 4 1 4 5 4-2 7 0"/>
+          </g>
+          <path d="M81 337q8 9 22 11m16-2q9-3 14-10" stroke-width=".85"/>
         </g>
-        <path d="M81 337q8 9 22 11m16-2q9-3 14-10" stroke-width=".85"/>
       </g>
 
       <!-- Mulled wine and sliced powdered stollen -->
-      <g class="advent-table-upright">
-        <g id="day11-mulled-wine" transform="translate(647 372) scale(.86) translate(-590 -365)">
-          <path class="advent-table-paper" d="M610 280q22-11 25 7 4 19-19 28l-1-7q15-7 14-19-2-10-16-3z"/>
-          <path class="advent-table-paper" stroke-width="1.72" d="M561 268c9 11 10 24 10 40 0 14 6 23 16 27l-1 6q-5 7 0 15-14 3-17 9 8 9 29 6 12-1 16-6-4-7-17-9 4-8-1-15l-1-6c14-5 19-15 19-28 0-17 2-29 8-39z"/>
-          <path class="advent-table-wine" d="M569 287q23-8 47 0c-3 10-3 16-4 23-1 15-10 23-21 22-13 0-18-12-18-24-1-7-1-14-4-21z"/>
-          <path d="M569 287q21 8 47 0" stroke-width=".9"/>
-          <path class="advent-table-paper" d="M561 268c1-6 14-10 30-10 17 0 30 4 31 10-1 5-15 9-31 9-17 0-29-4-30-9z"/>
-          <path d="M566 268q13-9 47-3m-37 32q-1 15 3 23m-3 45q13 4 28 0" stroke-width=".85"/>
-          <path fill="var(--advent-table-cream)" d="M578 297q12-7 26 6c-2 9-12 14-19 8q-6-4-7-14z"/>
-          <path d="M582 297q2 9 7 12 7 3 12-6m-17-5 10 6-6 4m6-4 2 4m-2-4 4-3" stroke-width=".75"/>
-          <path fill="var(--advent-table-brown)" d="m599 301 7-23q2-3 5-1l-7 26q-2 2-5-2z"/>
-          <path d="m603 297 6-18m-3-1q2 2 5-1" stroke-width=".7"/>
-          <path fill="var(--advent-table-brown)" stroke-width=".85" d="M599 319q-7-2-6-4 1-2 5 1-1-5 1-5 3 0 2 5 4-3 6-1 1 2-4 4 4 2 2 4-2 2-5-2-2 5-4 3-1-2 3-5z"/>
+      <g class="advent-table-mobile-prop advent-table-mobile-prop-upright">
+        <g class="advent-table-upright">
+          <g id="day11-mulled-wine" transform="translate(647 372) scale(.86) translate(-590 -365)">
+            <path class="advent-table-paper" d="M610 280q22-11 25 7 4 19-19 28l-1-7q15-7 14-19-2-10-16-3z"/>
+            <path class="advent-table-paper" stroke-width="1.72" d="M561 268c9 11 10 24 10 40 0 14 6 23 16 27l-1 6q-5 7 0 15-14 3-17 9 8 9 29 6 12-1 16-6-4-7-17-9 4-8-1-15l-1-6c14-5 19-15 19-28 0-17 2-29 8-39z"/>
+            <path class="advent-table-wine" d="M569 287q23-8 47 0c-3 10-3 16-4 23-1 15-10 23-21 22-13 0-18-12-18-24-1-7-1-14-4-21z"/>
+            <path d="M569 287q21 8 47 0" stroke-width=".9"/>
+            <path class="advent-table-paper" d="M561 268c1-6 14-10 30-10 17 0 30 4 31 10-1 5-15 9-31 9-17 0-29-4-30-9z"/>
+            <path d="M566 268q13-9 47-3m-37 32q-1 15 3 23m-3 45q13 4 28 0" stroke-width=".85"/>
+            <path fill="var(--advent-table-cream)" d="M578 297q12-7 26 6c-2 9-12 14-19 8q-6-4-7-14z"/>
+            <path d="M582 297q2 9 7 12 7 3 12-6m-17-5 10 6-6 4m6-4 2 4m-2-4 4-3" stroke-width=".75"/>
+            <path fill="var(--advent-table-brown)" d="m599 301 7-23q2-3 5-1l-7 26q-2 2-5-2z"/>
+            <path d="m603 297 6-18m-3-1q2 2 5-1" stroke-width=".7"/>
+            <path fill="var(--advent-table-brown)" stroke-width=".85" d="M599 319q-7-2-6-4 1-2 5 1-1-5 1-5 3 0 2 5 4-3 6-1 1 2-4 4 4 2 2 4-2 2-5-2-2 5-4 3-1-2 3-5z"/>
+          </g>
         </g>
       </g>
 
-      <g class="advent-table-upright">
-        <use href="#day11-mulled-wine" transform="translate(10 315) scale(.91) translate(-647 -372)"/>
+      <g class="advent-table-mobile-prop advent-table-mobile-prop-upright">
+        <g class="advent-table-upright">
+          <use href="#day11-mulled-wine" transform="translate(10 315) scale(.91) translate(-647 -372)"/>
+        </g>
       </g>
 
-      <g transform="translate(565 435) scale(1.04 1.13) translate(-512 -442)">
-        <g>
-          <path class="advent-table-paper" d="M434 445q4-20 35-31 39-15 77-12 36 2 45 19 8 22-26 38-45 21-103 12-29-5-28-26z"/>
-          <path stroke-width=".95" d="M444 444q1-13 28-23 41-14 74-12 30 0 35 13 4 17-22 29-42 18-95 12-21-4-20-19zm-4 8q3 7 11 10m92-1q19-4 31-12"/>
-          <!-- Rounded stollen with a sugar crust, thick slices, and holly. -->
-          <defs>
-            <g id="day11-stollen-slice">
-              <path fill="var(--advent-table-cream)" d="M-24 0q2-9 13-12 10-5 22-1Q24-10 27 0l-2 6q-1 6-13 8-20 5-34-2-5-3-2-12z"/>
-              <path fill="var(--advent-table-brown)" d="M-23 2q2-8 12-10 5-4 11-2 9-1 14 3 8 3 9 8 2 6-5 9-18 7-36 1-7-2-5-9z"/>
-              <path fill="var(--advent-table-cream)" stroke="none" d="M-18 2q2-3 5-1 3 2 0 4-4 2-5-1zm10-6q2-2 5-1 3 2 0 4-3 1-5-1zm11 9q3-3 7-2 4 2 0 5-5 2-7-1zm10-8q3-2 6 1 1 3-3 3-3 0-3-4zm-20 11q2-2 4 0 0 2-3 2-2 0-1-2z"/>
-              <path fill="var(--advent-table-rose)" stroke="none" d="M-11 4q2-3 5-1 2 2-1 4-4 1-4-3zM2-5q4-2 6 1 1 3-3 3-3 0-3-4zm13 10q2-2 4-1 1 2-2 3-3 1-2-2z"/>
-            </g>
-            <path id="day11-stollen-holly" fill="var(--advent-table-ink)" stroke="none" d="M0 0q-6-4-7-9 3 1 3-5 2 2 4-6 1 7 4 7-2 3 3 4-1 6-7 9z"/>
-          </defs>
-          <path fill="var(--advent-table-brown)" stroke-width="1.68" d="M478 429c1-16 26-32 59-38 22-4 34 1 39 15 6 19-8 30-29 37-18 6-43 10-56 7-9-3-14-11-13-21z"/>
-          <path class="advent-table-paper" d="M478 427c2-14 26-30 59-36 22-4 34 1 39 15 1 4-2 8-6 7-1 5-6 7-10 5-3 5-8 6-12 4-3 5-9 7-14 5-3 5-8 5-13 4-6 6-12 5-17 3-10 4-20 3-26-7z"/>
-          <path fill="none" stroke="var(--advent-table-brown)" stroke-width=".8" d="M492 419q4-5 10-5m2-5q7-6 16-7m3 10 7-4m7-10q7-2 13-1m2 10 8-2m-19 10 5-3m16-12 4 2m-62 23 6-3m-19 2 3-2"/>
-          <use href="#day11-stollen-slice" transform="translate(503 435) rotate(-12) scale(.96)"/>
-          <use href="#day11-stollen-slice" transform="translate(490 451) rotate(-9) scale(1.03)"/>
-          <use href="#day11-stollen-holly" transform="translate(548 399) rotate(-62) scale(.8)"/>
-          <use href="#day11-stollen-holly" transform="translate(548 399) rotate(-10) scale(.91)"/>
-          <use href="#day11-stollen-holly" transform="translate(548 399) rotate(54) scale(.77)"/>
-          <path fill="none" stroke="var(--advent-table-cream)" stroke-width=".67" d="M548 397q-4-5-11-7m11 7-2-13m3 13q5-7 10-7"/>
-          <circle class="advent-table-red-candy" cx="545" cy="399" r="2.7"/>
-          <circle class="advent-table-red-candy" cx="550" cy="397" r="2.7"/>
-          <circle class="advent-table-red-candy" cx="551" cy="402" r="2.7"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(565 435) scale(1.04 1.13) translate(-512 -442)">
+          <g>
+            <path class="advent-table-paper" d="M434 445q4-20 35-31 39-15 77-12 36 2 45 19 8 22-26 38-45 21-103 12-29-5-28-26z"/>
+            <path stroke-width=".95" d="M444 444q1-13 28-23 41-14 74-12 30 0 35 13 4 17-22 29-42 18-95 12-21-4-20-19zm-4 8q3 7 11 10m92-1q19-4 31-12"/>
+            <!-- Rounded stollen with a sugar crust, thick slices, and holly. -->
+            <defs>
+              <g id="day11-stollen-slice">
+                <path fill="var(--advent-table-cream)" d="M-24 0q2-9 13-12 10-5 22-1Q24-10 27 0l-2 6q-1 6-13 8-20 5-34-2-5-3-2-12z"/>
+                <path fill="var(--advent-table-brown)" d="M-23 2q2-8 12-10 5-4 11-2 9-1 14 3 8 3 9 8 2 6-5 9-18 7-36 1-7-2-5-9z"/>
+                <path fill="var(--advent-table-cream)" stroke="none" d="M-18 2q2-3 5-1 3 2 0 4-4 2-5-1zm10-6q2-2 5-1 3 2 0 4-3 1-5-1zm11 9q3-3 7-2 4 2 0 5-5 2-7-1zm10-8q3-2 6 1 1 3-3 3-3 0-3-4zm-20 11q2-2 4 0 0 2-3 2-2 0-1-2z"/>
+                <path fill="var(--advent-table-rose)" stroke="none" d="M-11 4q2-3 5-1 2 2-1 4-4 1-4-3zM2-5q4-2 6 1 1 3-3 3-3 0-3-4zm13 10q2-2 4-1 1 2-2 3-3 1-2-2z"/>
+              </g>
+              <path id="day11-stollen-holly" fill="var(--advent-table-ink)" stroke="none" d="M0 0q-6-4-7-9 3 1 3-5 2 2 4-6 1 7 4 7-2 3 3 4-1 6-7 9z"/>
+            </defs>
+            <path fill="var(--advent-table-brown)" stroke-width="1.68" d="M478 429c1-16 26-32 59-38 22-4 34 1 39 15 6 19-8 30-29 37-18 6-43 10-56 7-9-3-14-11-13-21z"/>
+            <path class="advent-table-paper" d="M478 427c2-14 26-30 59-36 22-4 34 1 39 15 1 4-2 8-6 7-1 5-6 7-10 5-3 5-8 6-12 4-3 5-9 7-14 5-3 5-8 5-13 4-6 6-12 5-17 3-10 4-20 3-26-7z"/>
+            <path fill="none" stroke="var(--advent-table-brown)" stroke-width=".8" d="M492 419q4-5 10-5m2-5q7-6 16-7m3 10 7-4m7-10q7-2 13-1m2 10 8-2m-19 10 5-3m16-12 4 2m-62 23 6-3m-19 2 3-2"/>
+            <use href="#day11-stollen-slice" transform="translate(503 435) rotate(-12) scale(.96)"/>
+            <use href="#day11-stollen-slice" transform="translate(490 451) rotate(-9) scale(1.03)"/>
+            <use href="#day11-stollen-holly" transform="translate(548 399) rotate(-62) scale(.8)"/>
+            <use href="#day11-stollen-holly" transform="translate(548 399) rotate(-10) scale(.91)"/>
+            <use href="#day11-stollen-holly" transform="translate(548 399) rotate(54) scale(.77)"/>
+            <path fill="none" stroke="var(--advent-table-cream)" stroke-width=".67" d="M548 397q-4-5-11-7m11 7-2-13m3 13q5-7 10-7"/>
+            <circle class="advent-table-red-candy" cx="545" cy="399" r="2.7"/>
+            <circle class="advent-table-red-candy" cx="550" cy="397" r="2.7"/>
+            <circle class="advent-table-red-candy" cx="551" cy="402" r="2.7"/>
+          </g>
         </g>
       </g>
 
@@ -545,39 +583,47 @@
           <text class="advent-table-smarties-label" x="0" y="2.1" text-anchor="middle">SMARTIES</text>
         </g>
       </defs>
-      <use href="#day11-smarties-roll" transform="translate(520 372) rotate(-9) scale(.68)"/>
-      <use href="#day11-smarties-roll" transform="translate(591 324) rotate(14) scale(.63)"/>
+      <g class="advent-table-mobile-prop">
+        <use href="#day11-smarties-roll" transform="translate(520 372) rotate(-9) scale(.68)"/>
+      </g>
+      <g class="advent-table-mobile-prop">
+        <use href="#day11-smarties-roll" transform="translate(591 324) rotate(14) scale(.63)"/>
+      </g>
       <!-- Hot cocoa in a rounded snowflake mug with a peppermint stirrer. -->
-      <g class="advent-table-upright">
-        <path class="advent-table-paper" d="M364 505c5-9 23-14 45-14 20 0 34 6 35 14 1 10-18 17-39 18-24 2-47-5-41-18z"/>
-        <path d="M370 512q12 7 26 6l13-1m11-2q9-2 15-7" stroke-width=".8"/>
-        <path fill="var(--advent-table-ink)" d="M424 470c13-7 23-4 23 5 1 11-9 20-25 24l1-7q16-6 16-15c0-4-6-4-13-1z"/>
-        <path fill="var(--advent-table-ink)" stroke-width="1.62" d="M367 463c1 17 7 35 15 43 8 8 31 8 40-1 7-10 10-29 11-43z"/>
-        <path fill="none" stroke="var(--advent-table-rose)" stroke-width="1.1" d="M372 482q26 14 57-1m-49 22q19 10 42-1m10-30q6-2 9 0"/>
-        <path fill="none" stroke="var(--advent-table-cream)" stroke-width=".95" d="M384 486l2 13m-6-9 10 5m-9 1 8-7m11-3v15m-6-12 12 8m-12 0 12-8m10-4-2 14m-4-9 10 5m-10 1 10-9"/>
-        <path fill="var(--advent-table-cream)" d="M367 463c0-9 14-15 33-15 18 0 33 6 33 14 1 9-15 16-33 16-19 0-33-6-33-15z"/>
-        <path fill="var(--advent-table-brown)" stroke="none" d="M371 463c0-7 13-12 29-12 16 0 29 5 29 12s-13 12-29 12c-16 0-29-5-29-12z"/>
-        <use href="#day11-candy-cane" transform="translate(420 442) rotate(25) scale(.84)"/>
-        <use href="#day11-mini-marshmallow" transform="translate(394 454) rotate(9) scale(.77)"/>
-        <use href="#day11-mini-marshmallow" transform="translate(382 461) rotate(-23) scale(.80)"/>
-        <use href="#day11-mini-marshmallow" transform="translate(402 465) rotate(-12) scale(.85)"/>
-        <path fill="var(--advent-table-brown)" stroke="none" d="M416 470q5-3 9-2 4 1 2 5-4 3-5 7l-3 12q-1 3-3 2-3 0-2-4l2-12q0-4-4-4z"/>
+      <g class="advent-table-mobile-prop advent-table-mobile-prop-upright">
+        <g class="advent-table-upright">
+          <path class="advent-table-paper" d="M364 505c5-9 23-14 45-14 20 0 34 6 35 14 1 10-18 17-39 18-24 2-47-5-41-18z"/>
+          <path d="M370 512q12 7 26 6l13-1m11-2q9-2 15-7" stroke-width=".8"/>
+          <path fill="var(--advent-table-ink)" d="M424 470c13-7 23-4 23 5 1 11-9 20-25 24l1-7q16-6 16-15c0-4-6-4-13-1z"/>
+          <path fill="var(--advent-table-ink)" stroke-width="1.62" d="M367 463c1 17 7 35 15 43 8 8 31 8 40-1 7-10 10-29 11-43z"/>
+          <path fill="none" stroke="var(--advent-table-rose)" stroke-width="1.1" d="M372 482q26 14 57-1m-49 22q19 10 42-1m10-30q6-2 9 0"/>
+          <path fill="none" stroke="var(--advent-table-cream)" stroke-width=".95" d="M384 486l2 13m-6-9 10 5m-9 1 8-7m11-3v15m-6-12 12 8m-12 0 12-8m10-4-2 14m-4-9 10 5m-10 1 10-9"/>
+          <path fill="var(--advent-table-cream)" d="M367 463c0-9 14-15 33-15 18 0 33 6 33 14 1 9-15 16-33 16-19 0-33-6-33-15z"/>
+          <path fill="var(--advent-table-brown)" stroke="none" d="M371 463c0-7 13-12 29-12 16 0 29 5 29 12s-13 12-29 12c-16 0-29-5-29-12z"/>
+          <use href="#day11-candy-cane" transform="translate(420 442) rotate(25) scale(.84)"/>
+          <use href="#day11-mini-marshmallow" transform="translate(394 454) rotate(9) scale(.77)"/>
+          <use href="#day11-mini-marshmallow" transform="translate(382 461) rotate(-23) scale(.80)"/>
+          <use href="#day11-mini-marshmallow" transform="translate(402 465) rotate(-12) scale(.85)"/>
+          <path fill="var(--advent-table-brown)" stroke="none" d="M416 470q5-3 9-2 4 1 2 5-4 3-5 7l-3 12q-1 3-3 2-3 0-2-4l2-12q0-4-4-4z"/>
+        </g>
       </g>
 
       <!-- The full piping bag rests on its side, with icing curling out of the nozzle. -->
-      <g transform="translate(308 367) rotate(-12) scale(.9)">
-        <path class="advent-table-paper" d="M-63 3q-7 2-13-2-9-7-20-1-9 4-9 10 1 6 13 7 11 0 16-7 4-5 10-4l6 1z"/>
-        <path d="M-101 11q9 5 20-3m-14-4q7-4 13 0" stroke-width=".95"/>
-        <path class="advent-table-paper" d="m-48-5-16 5-6 4 1 4 9 1 16-2z"/>
-        <path d="m-60-1 3 9m-8-7 2 7" stroke-width=".95"/>
-        <path fill="var(--advent-table-red)" stroke-width="1.55" d="M-51-6q20-12 56-18 39-7 65 1 18 5 18 20 0 13-21 19-30 8-65 1-35-6-52-10z"/>
-        <path class="advent-table-paper" d="M78-19q9-5 19-13l4 8 10-3-3 9 9 2-7 5 5 8-12-1-4 7Q89-3 83-7z"/>
-        <path d="M-43-3Q-11-18 26-19m-62 23q31 9 60 12m-37-23q15-3 26-3m44-7q15 2 21 9m-22 21q16-3 23-12m6-14 13-11m-11 13 19-8m-18 11 17-2m-15 4 11 6" stroke-width="1.05"/>
-        <path class="advent-table-red-line" d="M79-19q8-3 10 4l2 6q-3 4-8 3" stroke-width="2.1"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(308 367) rotate(-12) scale(.9)">
+          <path class="advent-table-paper" d="M-63 3q-7 2-13-2-9-7-20-1-9 4-9 10 1 6 13 7 11 0 16-7 4-5 10-4l6 1z"/>
+          <path d="M-101 11q9 5 20-3m-14-4q7-4 13 0" stroke-width=".95"/>
+          <path class="advent-table-paper" d="m-48-5-16 5-6 4 1 4 9 1 16-2z"/>
+          <path d="m-60-1 3 9m-8-7 2 7" stroke-width=".95"/>
+          <path fill="var(--advent-table-red)" stroke-width="1.55" d="M-51-6q20-12 56-18 39-7 65 1 18 5 18 20 0 13-21 19-30 8-65 1-35-6-52-10z"/>
+          <path class="advent-table-paper" d="M78-19q9-5 19-13l4 8 10-3-3 9 9 2-7 5 5 8-12-1-4 7Q89-3 83-7z"/>
+          <path d="M-43-3Q-11-18 26-19m-62 23q31 9 60 12m-37-23q15-3 26-3m44-7q15 2 21 9m-22 21q16-3 23-12m6-14 13-11m-11 13 19-8m-18 11 17-2m-15 4 11 6" stroke-width="1.05"/>
+          <path class="advent-table-red-line" d="M79-19q8-3 10 4l2 6q-3 4-8 3" stroke-width="2.1"/>
+        </g>
       </g>
 
       <!-- Candy shells and mini marshmallows scattered across the cloth. -->
-      <g stroke-width=".85">
+      <g class="advent-table-scattered-candy" stroke-width=".85">
         <defs>
           <g id="day11-mm">
             <path fill="currentColor" d="M-6 0c0-5 12-5 12 0v1c0 5-12 5-12 0z"/>
@@ -594,92 +640,180 @@
             <path d="M1-1q-3-1-2 1 3 1-1 2" stroke="var(--advent-table-cream)" stroke-width=".65"/>
           </g>
         </defs>
-        <use href="#day11-mm" color="var(--advent-table-red)" transform="translate(89 494) rotate(-25)"/>
-        <use href="#day11-skittle" color="var(--advent-table-rose)" transform="translate(220 504) rotate(-20)"/>
-        <use href="#day11-skittle" color="var(--advent-table-ink)" transform="translate(230 492) rotate(14)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(407 413) rotate(13)"/>
-        <use href="#day11-skittle" color="var(--advent-table-ink)" transform="translate(441 390)"/>
-        <use href="#day11-mini-marshmallow" transform="translate(547 358) rotate(-17) scale(.78)"/>
-        <use href="#day11-skittle" color="var(--advent-table-red)" transform="translate(550 380) rotate(25)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-rose)" transform="translate(697 387) rotate(12)"/>
-        <use href="#day11-twist-wrapped-candy" transform="translate(716 393) rotate(-20) scale(.62)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-ink)" transform="translate(-29 452) rotate(18)"/>
-        <use href="#day11-mm" color="var(--advent-table-rose)" transform="translate(170 464) rotate(-14)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(199 382) rotate(-12)"/>
-        <use href="#day11-mm" color="var(--advent-table-ink)" transform="translate(354 409) rotate(18)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(553 346) rotate(-22)"/>
-        <use href="#day11-mm" color="var(--advent-table-ink)" transform="translate(580 334) rotate(23)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(750 369) rotate(-12)"/>
-        <use href="#day11-mm" color="var(--advent-table-ink)" transform="translate(-46 428) rotate(-18) scale(0.8)"/>
-        <use href="#day11-mm" color="var(--advent-table-red)" transform="translate(15 464) rotate(12) scale(0.94)"/>
-        <use href="#day11-mm" color="var(--advent-table-rose)" transform="translate(52 490) rotate(-9) scale(0.86)"/>
-        <use href="#day11-mm" color="var(--advent-table-brown)" transform="translate(43 325) rotate(18) scale(0.8)"/>
-        <use href="#day11-mm" color="var(--advent-table-red)" transform="translate(157 315) rotate(-21) scale(0.94)"/>
-        <use href="#day11-mm" color="var(--advent-table-ink)" transform="translate(228 334) rotate(14) scale(0.86)"/>
-        <use href="#day11-mm" color="var(--advent-table-red)" transform="translate(272 390) rotate(-8) scale(0.8)"/>
-        <use href="#day11-mm" color="var(--advent-table-rose)" transform="translate(357 428) rotate(23) scale(0.94)"/>
-        <use href="#day11-mm" color="var(--advent-table-brown)" transform="translate(463 353) rotate(-16) scale(0.86)"/>
-        <use href="#day11-mm" color="var(--advent-table-red)" transform="translate(614 385) rotate(10) scale(0.8)"/>
-        <use href="#day11-mm" color="var(--advent-table-ink)" transform="translate(732 380) rotate(-24) scale(0.94)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-ink)" transform="translate(-62 446) rotate(15) scale(0.8)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(112 484) rotate(-8) scale(0.94)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-rose)" transform="translate(195 467) rotate(21) scale(0.86)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-brown)" transform="translate(53 345) rotate(-13) scale(0.8)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(209 319) rotate(17) scale(0.94)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-ink)" transform="translate(387 392) rotate(-14) scale(0.86)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(510 405) rotate(11) scale(0.8)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-rose)" transform="translate(677 393) rotate(-23) scale(0.94)"/>
-        <use href="#day11-mm-e" color="var(--advent-table-brown)" transform="translate(615 468) rotate(16) scale(0.86)"/>
-        <use href="#day11-mini-marshmallow" transform="translate(-12 468) rotate(-26) scale(.80)"/>
-        <use href="#day11-twist-wrapped-candy" transform="translate(190 435) rotate(29) scale(.62)"/>
-        <use href="#day11-mini-marshmallow" transform="translate(363 466) rotate(58) scale(.76)"/>
-        <use href="#day11-mini-marshmallow" transform="translate(635 448) rotate(-36) scale(.81)"/>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-red)" transform="translate(89 494) rotate(-25)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-skittle" color="var(--advent-table-rose)" transform="translate(220 504) rotate(-20)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-skittle" color="var(--advent-table-ink)" transform="translate(230 492) rotate(14)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(407 413) rotate(13)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-skittle" color="var(--advent-table-ink)" transform="translate(441 390)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mini-marshmallow" transform="translate(547 358) rotate(-17) scale(.78)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-skittle" color="var(--advent-table-red)" transform="translate(550 380) rotate(25)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-rose)" transform="translate(697 387) rotate(12)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-twist-wrapped-candy" transform="translate(716 393) rotate(-20) scale(.62)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-ink)" transform="translate(-29 452) rotate(18)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-rose)" transform="translate(170 464) rotate(-14)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(199 382) rotate(-12)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-ink)" transform="translate(354 409) rotate(18)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(553 346) rotate(-22)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-ink)" transform="translate(580 334) rotate(23)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(750 369) rotate(-12)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-ink)" transform="translate(-46 428) rotate(-18) scale(0.8)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-red)" transform="translate(15 464) rotate(12) scale(0.94)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-rose)" transform="translate(52 490) rotate(-9) scale(0.86)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-brown)" transform="translate(43 325) rotate(18) scale(0.8)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-red)" transform="translate(157 315) rotate(-21) scale(0.94)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-ink)" transform="translate(228 334) rotate(14) scale(0.86)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-red)" transform="translate(272 390) rotate(-8) scale(0.8)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-rose)" transform="translate(357 428) rotate(23) scale(0.94)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-brown)" transform="translate(463 353) rotate(-16) scale(0.86)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-red)" transform="translate(614 385) rotate(10) scale(0.8)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm" color="var(--advent-table-ink)" transform="translate(732 380) rotate(-24) scale(0.94)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-ink)" transform="translate(-62 446) rotate(15) scale(0.8)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(112 484) rotate(-8) scale(0.94)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-rose)" transform="translate(195 467) rotate(21) scale(0.86)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-brown)" transform="translate(53 345) rotate(-13) scale(0.8)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(209 319) rotate(17) scale(0.94)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-ink)" transform="translate(387 392) rotate(-14) scale(0.86)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-red)" transform="translate(510 405) rotate(11) scale(0.8)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-rose)" transform="translate(677 393) rotate(-23) scale(0.94)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mm-e" color="var(--advent-table-brown)" transform="translate(615 468) rotate(16) scale(0.86)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mini-marshmallow" transform="translate(-12 468) rotate(-26) scale(.80)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-twist-wrapped-candy" transform="translate(190 435) rotate(29) scale(.62)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mini-marshmallow" transform="translate(363 466) rotate(58) scale(.76)"/>
+        </g>
+        <g class="advent-table-mobile-prop">
+          <use href="#day11-mini-marshmallow" transform="translate(635 448) rotate(-36) scale(.81)"/>
+        </g>
       </g>
 
       <!-- Whole Black Forest cake with piped cream, cherries, and chocolate curls. -->
-      <g transform="translate(81 430) scale(1.68)" stroke-width=".92">
-        <defs>
-          <g id="day11-cake-cherry">
-            <path fill="var(--advent-table-cream)" d="M-7 2q-1-2 3-4 0-2 3-2 0-3 3-2 2 1 2 4 5 2 3 4-3 4-14 0z"/>
-            <path d="M-5 1q4 1 7 0m-6-2q3 1 6 0" stroke-width=".65"/>
-            <path class="advent-table-red-candy" d="M-3-5q-1-4 3-5 4-1 4 3 0 4-4 4-2 0-3-2z"/>
-            <path d="M1-9q1-8 5-11" stroke-width=".85"/>
-          </g>
-        </defs>
-        <path class="advent-table-paper" d="M-50 10c0-12 22-23 49-22 28 0 50 9 51 21 1 13-22 23-49 23-28 0-51-9-51-22z"/>
-        <path fill="currentColor" stroke="none" d="M-43 12c4 6 15 10 31 11 20 3 43-2 55-11-11 11-35 16-55 13-16-2-28-6-31-13z"/>
-        <path class="advent-table-cake-chocolate" stroke-width=".96" d="M-39-19h78v24c-1 10-19 15-39 15S-38 15-39 5z"/>
-        <path fill="var(--advent-table-cream)" d="M-39-10q38 25 78 0v5q-40 25-78 0zm0 11q38 25 78 0v5q-40 25-78 0z"/>
-        <path class="advent-table-red-line" stroke-width="1.5" d="m-29 1 2 1m10 4 3 1m12 2h3m11-1 3-1m10-3 3-1m-58 10 2 1m14 4 2 1m14 1h2m13-2 2-1m8-3 3-1"/>
-        <path class="advent-table-cake-chocolate" d="M-39-19c0-9 16-16 38-16 23 0 40 7 40 16 0 9-17 16-39 16-21 0-40-7-39-16z"/>
-        <path fill="var(--advent-table-cream)" d="M-38-17q6 5 12 8 12 5 26 5 24 0 38-13l-1 4q-4 6-9 5-5 7-13 5-6 6-15 2-8 5-16-1-8 2-14-5-5 0-8-6z" stroke-width=".85"/>
-        <path fill="var(--advent-table-red)" stroke-width=".8" d="M-38 4q4 3 7 3 3 4 7 3 3 4 8 3 3 4 8 2 4 4 8 2 4 2 8-2 5 2 8-2 5 1 8-3 5 1 8-3 4 0 7-3v4q-4 5-8 5-3 4-8 3-3 4-8 3-4 3-8 1-4 3-8 1-5 2-9-1-4 1-8-2-5 1-8-3-5 0-8-4-3-1-5-5z"/>
-        <path d="m-24 10 2-1m4 5 2-1m6 4 3-1m16 1 2-1m8-1 3-2m8-1 3-2" stroke="var(--advent-table-cream)" stroke-width=".85"/>
-        <path stroke="var(--advent-table-cream)" stroke-width=".9" d="m-14-22 4-3 2 2m6-6 4 2 2-1m3 10 6-3 1 2m-33-1 3 1 2-2m8 7 4-3 2 2m12-10 3-2 3 1m-5 11 3 1"/>
-        <use href="#day11-cake-cherry" transform="translate(-21 -29) scale(.8)"/>
-        <use href="#day11-cake-cherry" transform="translate(0 -32) scale(.8)"/>
-        <use href="#day11-cake-cherry" transform="translate(22 -29) scale(.8)"/>
-        <use href="#day11-cake-cherry" transform="translate(-31 -20) scale(.85)"/>
-        <use href="#day11-cake-cherry" transform="translate(32 -20) scale(.85)"/>
-        <use href="#day11-cake-cherry" transform="translate(-19 -11) scale(.9)"/>
-        <use href="#day11-cake-cherry" transform="translate(18 -11) scale(.9)"/>
-        <use href="#day11-cake-cherry" transform="translate(0 -8) scale(.9)"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(81 430) scale(1.68)" stroke-width=".92">
+          <defs>
+            <g id="day11-cake-cherry">
+              <path fill="var(--advent-table-cream)" d="M-7 2q-1-2 3-4 0-2 3-2 0-3 3-2 2 1 2 4 5 2 3 4-3 4-14 0z"/>
+              <path d="M-5 1q4 1 7 0m-6-2q3 1 6 0" stroke-width=".65"/>
+              <path class="advent-table-red-candy" d="M-3-5q-1-4 3-5 4-1 4 3 0 4-4 4-2 0-3-2z"/>
+              <path d="M1-9q1-8 5-11" stroke-width=".85"/>
+            </g>
+          </defs>
+          <path class="advent-table-paper" d="M-50 10c0-12 22-23 49-22 28 0 50 9 51 21 1 13-22 23-49 23-28 0-51-9-51-22z"/>
+          <path fill="currentColor" stroke="none" d="M-43 12c4 6 15 10 31 11 20 3 43-2 55-11-11 11-35 16-55 13-16-2-28-6-31-13z"/>
+          <path class="advent-table-cake-chocolate" stroke-width=".96" d="M-39-19h78v24c-1 10-19 15-39 15S-38 15-39 5z"/>
+          <path fill="var(--advent-table-cream)" d="M-39-10q38 25 78 0v5q-40 25-78 0zm0 11q38 25 78 0v5q-40 25-78 0z"/>
+          <path class="advent-table-red-line" stroke-width="1.5" d="m-29 1 2 1m10 4 3 1m12 2h3m11-1 3-1m10-3 3-1m-58 10 2 1m14 4 2 1m14 1h2m13-2 2-1m8-3 3-1"/>
+          <path class="advent-table-cake-chocolate" d="M-39-19c0-9 16-16 38-16 23 0 40 7 40 16 0 9-17 16-39 16-21 0-40-7-39-16z"/>
+          <path fill="var(--advent-table-cream)" d="M-38-17q6 5 12 8 12 5 26 5 24 0 38-13l-1 4q-4 6-9 5-5 7-13 5-6 6-15 2-8 5-16-1-8 2-14-5-5 0-8-6z" stroke-width=".85"/>
+          <path fill="var(--advent-table-red)" stroke-width=".8" d="M-38 4q4 3 7 3 3 4 7 3 3 4 8 3 3 4 8 2 4 4 8 2 4 2 8-2 5 2 8-2 5 1 8-3 5 1 8-3 4 0 7-3v4q-4 5-8 5-3 4-8 3-3 4-8 3-4 3-8 1-4 3-8 1-5 2-9-1-4 1-8-2-5 1-8-3-5 0-8-4-3-1-5-5z"/>
+          <path d="m-24 10 2-1m4 5 2-1m6 4 3-1m16 1 2-1m8-1 3-2m8-1 3-2" stroke="var(--advent-table-cream)" stroke-width=".85"/>
+          <path stroke="var(--advent-table-cream)" stroke-width=".9" d="m-14-22 4-3 2 2m6-6 4 2 2-1m3 10 6-3 1 2m-33-1 3 1 2-2m8 7 4-3 2 2m12-10 3-2 3 1m-5 11 3 1"/>
+          <use href="#day11-cake-cherry" transform="translate(-21 -29) scale(.8)"/>
+          <use href="#day11-cake-cherry" transform="translate(0 -32) scale(.8)"/>
+          <use href="#day11-cake-cherry" transform="translate(22 -29) scale(.8)"/>
+          <use href="#day11-cake-cherry" transform="translate(-31 -20) scale(.85)"/>
+          <use href="#day11-cake-cherry" transform="translate(32 -20) scale(.85)"/>
+          <use href="#day11-cake-cherry" transform="translate(-19 -11) scale(.9)"/>
+          <use href="#day11-cake-cherry" transform="translate(18 -11) scale(.9)"/>
+          <use href="#day11-cake-cherry" transform="translate(0 -8) scale(.9)"/>
+        </g>
       </g>
 
       <!-- One loose length of ribbon, still wound at one end -->
-      <g transform="translate(117 15)">
-        <path fill="var(--advent-table-red)" d="M673 391c19-3 28 5 22 13-5 7-24 9-28 17-4 9 11 12 26 7l3 9c-24 7-45 0-39-15 4-11 22-14 30-20 5-4 0-6-13-4z"/>
-        <path stroke-width=".9" d="M693 404c-6 6-24 8-29 17-5 11 10 17 29 11"/>
-        <path fill="var(--advent-table-red)" d="M620 387c0-7 13-13 29-14 16-1 30 4 30 10l1 12c0 7-13 13-29 14-16 1-29-3-30-10z"/>
-        <ellipse fill="var(--advent-table-red)" cx="649.5" cy="385" rx="29.5" ry="11" transform="rotate(-4 649.5 385)"/>
-        <ellipse cx="649.5" cy="385" rx="21" ry="7.4" transform="rotate(-4 649.5 385)" stroke-width=".95"/>
-        <ellipse cx="649.5" cy="385" rx="11.4" ry="3.8" transform="rotate(-4 649.5 385)" stroke-width=".95"/>
-        <path d="M622 396c8 7 31 9 47 1" stroke-width=".9"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(117 15)">
+          <path fill="var(--advent-table-red)" d="M673 391c19-3 28 5 22 13-5 7-24 9-28 17-4 9 11 12 26 7l3 9c-24 7-45 0-39-15 4-11 22-14 30-20 5-4 0-6-13-4z"/>
+          <path stroke-width=".9" d="M693 404c-6 6-24 8-29 17-5 11 10 17 29 11"/>
+          <path fill="var(--advent-table-red)" d="M620 387c0-7 13-13 29-14 16-1 30 4 30 10l1 12c0 7-13 13-29 14-16 1-29-3-30-10z"/>
+          <ellipse fill="var(--advent-table-red)" cx="649.5" cy="385" rx="29.5" ry="11" transform="rotate(-4 649.5 385)"/>
+          <ellipse cx="649.5" cy="385" rx="21" ry="7.4" transform="rotate(-4 649.5 385)" stroke-width=".95"/>
+          <ellipse cx="649.5" cy="385" rx="11.4" ry="3.8" transform="rotate(-4 649.5 385)" stroke-width=".95"/>
+          <path d="M622 396c8 7 31 9 47 1" stroke-width=".9"/>
+        </g>
       </g>
 
       <!-- Individual candy canes scattered from left to right. -->
-      <use href="#day11-candy-cane" class="advent-table-left-cane" transform="translate(-57 308) rotate(-85) scale(.79)"/>
-      <use href="#day11-candy-cane" class="advent-table-right-cane" transform="translate(817 386) rotate(62) scale(.85)"/>
+      <g class="advent-table-mobile-prop">
+        <use href="#day11-candy-cane" class="advent-table-left-cane" transform="translate(-57 308) rotate(-85) scale(.79)"/>
+      </g>
+      <g class="advent-table-mobile-prop">
+        <use href="#day11-candy-cane" class="advent-table-right-cane" transform="translate(817 386) rotate(62) scale(.85)"/>
+      </g>
       <g stroke-width="1">
         <ellipse class="advent-table-paper" cx="587" cy="390" rx="6.8" ry="4.7" transform="rotate(17 587 390)"/>
         <path d="M584 391l1-3q2-1 2 1 2-1 3 1"/>
@@ -689,133 +823,161 @@
       <defs>
         <path id="day11-stamp-edge" class="advent-table-paper" stroke-width=".7" d="M-10-7q2 2 4 0 2 2 4 0 2 2 4 0 2 2 4 0 2 2 4 0v1q-2 2 0 4-2 2 0 4-2 2 0 4v1q-2-2-4 0-2-2-4 0-2-2-4 0-2-2-4 0-2-2-4 0V6q2-2 0-4 2-2 0-4 2-2 0-4z"/>
       </defs>
-      <g transform="translate(181 401) rotate(14) scale(1.22)">
-        <use href="#day11-stamp-edge"/>
-        <rect x="-7.5" y="-4.8" width="15" height="9.6" fill="var(--advent-table-rose)" stroke="none"/>
-        <path fill="none" stroke="var(--advent-table-ink)" stroke-width="1.3" d="M-3-2q-3 2 0 5 3 2 6 0 3-3 0-5"/>
-        <path class="advent-table-red-line" stroke-width=".8" d="M0-2q-4-3-3-1 1 2 3 1 3-3 4-1-1 2-4 1l-1 2m1-2 1 2"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(181 401) rotate(14) scale(1.22)">
+          <use href="#day11-stamp-edge"/>
+          <rect x="-7.5" y="-4.8" width="15" height="9.6" fill="var(--advent-table-rose)" stroke="none"/>
+          <path fill="none" stroke="var(--advent-table-ink)" stroke-width="1.3" d="M-3-2q-3 2 0 5 3 2 6 0 3-3 0-5"/>
+          <path class="advent-table-red-line" stroke-width=".8" d="M0-2q-4-3-3-1 1 2 3 1 3-3 4-1-1 2-4 1l-1 2m1-2 1 2"/>
+        </g>
       </g>
-      <g transform="translate(204 414) rotate(-12) scale(1.02)">
-        <use href="#day11-stamp-edge"/>
-        <rect x="-7.5" y="-4.8" width="15" height="9.6" fill="var(--advent-table-red)" stroke="none"/>
-        <use href="#day11-star" fill="var(--advent-table-cream)" stroke="none" transform="scale(.2)"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(204 414) rotate(-12) scale(1.02)">
+          <use href="#day11-stamp-edge"/>
+          <rect x="-7.5" y="-4.8" width="15" height="9.6" fill="var(--advent-table-red)" stroke="none"/>
+          <use href="#day11-star" fill="var(--advent-table-cream)" stroke="none" transform="scale(.2)"/>
+        </g>
       </g>
-      <g transform="translate(276 400) rotate(18) scale(1.14)">
-        <use href="#day11-stamp-edge"/>
-        <rect x="-7.5" y="-4.8" width="15" height="9.6" fill="var(--advent-table-ink)" stroke="none"/>
-        <path fill="none" stroke="var(--advent-table-cream)" stroke-width=".75" d="M-4-1h8v4h-8zM0-1v4m-4-2h8M0-1q-4-4-4-2 1 2 4 2 3-4 4-2-1 2-4 2"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(276 400) rotate(18) scale(1.14)">
+          <use href="#day11-stamp-edge"/>
+          <rect x="-7.5" y="-4.8" width="15" height="9.6" fill="var(--advent-table-ink)" stroke="none"/>
+          <path fill="none" stroke="var(--advent-table-cream)" stroke-width=".75" d="M-4-1h8v4h-8zM0-1v4m-4-2h8M0-1q-4-4-4-2 1 2 4 2 3-4 4-2-1 2-4 2"/>
+        </g>
       </g>
 
       <!-- A cream cable-knit stocking laid flat near the front of the table. -->
-      <g transform="translate(229 448) rotate(-76) scale(1.38 1.57)" stroke-width=".94">
-        <path class="advent-table-paper" stroke-width="1.05" d="M-17 4q22-4 43 0l-2 34q0 21-10 32-7 7-19 6l-25-1q-19-1-21-14-1-11 12-15l16-5q4-1 4-7z"/>
-        <path class="advent-table-stocking" d="M-19-5q-8-10-13-6-2 4 11 10z"/>
-        <path class="advent-table-stocking" d="M-21-4q0-4 5-5 19 2 37 0 7-1 8 4l1 13q0 4-5 5-22-1-42 0-5 0-5-4z"/>
-        <path fill="none" stroke="var(--advent-table-rose)" stroke-width="1.45" d="M-17-5q-2 7-1 14m5-14q-2 7-1 14m5-15q-1 7-1 15m6-15q-1 7-1 15m6-15v15m6-15v15m6-15 1 15m5-15 1 14m5-15 1 14"/>
-        <path class="advent-table-red-line" stroke-width="2" d="M-13 16q-3 7-1 13-3 10-3 14-2 7-10 10l-10 4m55-41q-2 7-1 13-2 9-2 16-1 9-8 16-6 7-15 7l-22 1"/>
-        <path class="advent-table-red-line" stroke-width="2.6" d="M-5 14c-2 8 12 12 9 22-2 7-13 10-14 16-1 8-12 12-23 11m40-49c3 8-12 13-14 21-2 8 11 11 8 18-2 7-9 9-20 10"/>
-        <path class="advent-table-stocking-seam" stroke-width=".85" d="M-5 22l4 4m2 11-3 4m-5 13-4 4"/>
-        <text class="advent-table-stocking-label" x="4" y="5" text-anchor="middle" transform="rotate(24 4 5)">A</text>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(229 448) rotate(-76) scale(1.38 1.57)" stroke-width=".94">
+          <path class="advent-table-paper" stroke-width="1.05" d="M-17 4q22-4 43 0l-2 34q0 21-10 32-7 7-19 6l-25-1q-19-1-21-14-1-11 12-15l16-5q4-1 4-7z"/>
+          <path class="advent-table-stocking" d="M-19-5q-8-10-13-6-2 4 11 10z"/>
+          <path class="advent-table-stocking" d="M-21-4q0-4 5-5 19 2 37 0 7-1 8 4l1 13q0 4-5 5-22-1-42 0-5 0-5-4z"/>
+          <path fill="none" stroke="var(--advent-table-rose)" stroke-width="1.45" d="M-17-5q-2 7-1 14m5-14q-2 7-1 14m5-15q-1 7-1 15m6-15q-1 7-1 15m6-15v15m6-15v15m6-15 1 15m5-15 1 14m5-15 1 14"/>
+          <path class="advent-table-red-line" stroke-width="2" d="M-13 16q-3 7-1 13-3 10-3 14-2 7-10 10l-10 4m55-41q-2 7-1 13-2 9-2 16-1 9-8 16-6 7-15 7l-22 1"/>
+          <path class="advent-table-red-line" stroke-width="2.6" d="M-5 14c-2 8 12 12 9 22-2 7-13 10-14 16-1 8-12 12-23 11m40-49c3 8-12 13-14 21-2 8 11 11 8 18-2 7-9 9-20 10"/>
+          <path class="advent-table-stocking-seam" stroke-width=".85" d="M-5 22l4 4m2 11-3 4m-5 13-4 4"/>
+          <text class="advent-table-stocking-label" x="4" y="5" text-anchor="middle" transform="rotate(24 4 5)">A</text>
+        </g>
       </g>
 
       <!-- Chocolate-coated marzipan, with a couple of red-wrapped pieces beside it. -->
-      <g transform="translate(324 405) rotate(-11) scale(.87)">
-        <g transform="translate(5 -12) rotate(-14)">
-          <path class="advent-table-red-candy" d="M-20-6h34l5 5-4 9h-34l-4-5z"/>
-          <path class="advent-table-paper" d="M-9-6H4v14H-9z"/>
-          <text class="advent-table-airmail-label" x="-2.5" y="1.8" text-anchor="middle" font-size="2.1" textLength="11.4" lengthAdjust="spacingAndGlyphs" transform="rotate(-90 -2.5 1)">NIEDEREGGER</text>
-          <path d="m-20-4 4 4-4 4m33-8-3 4 4 3" stroke-width=".8"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(324 405) rotate(-11) scale(.87)">
+          <g transform="translate(5 -12) rotate(-14)">
+            <path class="advent-table-red-candy" d="M-20-6h34l5 5-4 9h-34l-4-5z"/>
+            <path class="advent-table-paper" d="M-9-6H4v14H-9z"/>
+            <text class="advent-table-airmail-label" x="-2.5" y="1.8" text-anchor="middle" font-size="2.1" textLength="11.4" lengthAdjust="spacingAndGlyphs" transform="rotate(-90 -2.5 1)">NIEDEREGGER</text>
+            <path d="m-20-4 4 4-4 4m33-8-3 4 4 3" stroke-width=".8"/>
+          </g>
+          <g transform="translate(41 4) rotate(14)">
+            <path class="advent-table-red-candy" d="M-20-6h34l5 5-4 9h-34l-4-5z"/>
+            <path class="advent-table-paper" d="M-9-6H4v14H-9z"/>
+            <text class="advent-table-airmail-label" x="-2.5" y="1.8" text-anchor="middle" font-size="2.1" textLength="11.4" lengthAdjust="spacingAndGlyphs" transform="rotate(-90 -2.5 1)">NIEDEREGGER</text>
+            <path d="m-20-4 4 4-4 4m33-8-3 4 4 3" stroke-width=".8"/>
+          </g>
+          <path fill="currentColor" d="M-18 7q-2-5 5-8l26-3q8 0 9 6l-2 8q0 5-7 6l-23 3q-7 1-8-5z"/>
+          <path class="advent-table-paper" d="M-16 8q-1-5 4-6l9 1q5 1 5 6l-1 5q0 3-4 4l-8-1q-4 0-4-4z"/>
+          <path stroke-width="1.2" d="M-11 6h0m5 2h0m2 5h0m-7 0h0m3-2h0"/>
         </g>
-        <g transform="translate(41 4) rotate(14)">
-          <path class="advent-table-red-candy" d="M-20-6h34l5 5-4 9h-34l-4-5z"/>
-          <path class="advent-table-paper" d="M-9-6H4v14H-9z"/>
-          <text class="advent-table-airmail-label" x="-2.5" y="1.8" text-anchor="middle" font-size="2.1" textLength="11.4" lengthAdjust="spacingAndGlyphs" transform="rotate(-90 -2.5 1)">NIEDEREGGER</text>
-          <path d="m-20-4 4 4-4 4m33-8-3 4 4 3" stroke-width=".8"/>
-        </g>
-        <path fill="currentColor" d="M-18 7q-2-5 5-8l26-3q8 0 9 6l-2 8q0 5-7 6l-23 3q-7 1-8-5z"/>
-        <path class="advent-table-paper" d="M-16 8q-1-5 4-6l9 1q5 1 5 6l-1 5q0 3-4 4l-8-1q-4 0-4-4z"/>
-        <path stroke-width="1.2" d="M-11 6h0m5 2h0m2 5h0m-7 0h0m3-2h0"/>
       </g>
 
       <!-- Open scissors in the gap between the piping bag and the stollen. -->
-      <g transform="translate(437 389) rotate(9) scale(1.55)" stroke-width="1.06">
-        <path fill="var(--advent-table-rose)" d="M-19-10q7-3 12 6l8 7 29-9q2-1 4 0l-2 3L5 9q-3 2-6-1l-11-8q-8 3-11-2-3-6 4-8zm1 3q-4 1-2 4 2 3 6 0 0-4-4-4z" fill-rule="evenodd"/>
-        <path fill="var(--advent-table-rose)" d="M-17 12q6 3 11-2L3 4l23-21q2-2 5-2l-2 4L8 9l-12 7q-5 8-13 5-6-2-4-6 1-2 4-3zm0 4q-2 2 1 3 4 1 7-3-4-3-8 0z" fill-rule="evenodd"/>
-        <circle class="advent-table-paper" cx="3" cy="7" r="2.3"/>
-        <path class="advent-table-red-line" d="M-21-5q0-3 4-3m-3 24q2-3 6-3" stroke-width=".9"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(437 389) rotate(9) scale(1.55)" stroke-width="1.06">
+          <path fill="var(--advent-table-rose)" d="M-19-10q7-3 12 6l8 7 29-9q2-1 4 0l-2 3L5 9q-3 2-6-1l-11-8q-8 3-11-2-3-6 4-8zm1 3q-4 1-2 4 2 3 6 0 0-4-4-4z" fill-rule="evenodd"/>
+          <path fill="var(--advent-table-rose)" d="M-17 12q6 3 11-2L3 4l23-21q2-2 5-2l-2 4L8 9l-12 7q-5 8-13 5-6-2-4-6 1-2 4-3zm0 4q-2 2 1 3 4 1 7-3-4-3-8 0z" fill-rule="evenodd"/>
+          <circle class="advent-table-paper" cx="3" cy="7" r="2.3"/>
+          <path class="advent-table-red-line" d="M-21-5q0-3 4-3m-3 24q2-3 6-3" stroke-width=".9"/>
+        </g>
       </g>
 
       <!-- A little wrapping station, with paper curling off the roll and loose tags. -->
-      <g transform="translate(548 504) rotate(-5) scale(1.14 1.12)">
-        <path fill="var(--advent-table-rose)" d="M-70-12H58q12 6 5 16-10 11-5 23-26-6-59-3-39 3-66-6 4-12-3-30z"/>
-        <path fill="url(#day11-gift-wrap-print)" stroke="none" d="M-68-11H58q11 6 4 15-9 11-5 21-25-5-58-2-39 3-65-5 4-13-2-29z"/>
-        <path d="M63 4q-13 9-12 15 3 4 8 6m-114-3q22 3 43 1" stroke-width=".85"/>
-        <path fill="var(--advent-table-rose)" d="M-70-20H61q8 0 8 8t-8 8H-70z"/>
-        <path fill="url(#day11-gift-wrap-print)" stroke="none" d="M-67-19H61q7 0 7 7t-7 7H-66Z"/>
-        <ellipse class="advent-table-paper" cx="-70" cy="-12" rx="6.5" ry="8"/>
-        <path d="M-67-9q-4 3-6-1-1-5 2-6 2-1 3 2 1 2-1 3" stroke-width=".9"/>
-        <path d="M-59-7H59" stroke-width=".8"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(548 504) rotate(-5) scale(1.14 1.12)">
+          <path fill="var(--advent-table-rose)" d="M-70-12H58q12 6 5 16-10 11-5 23-26-6-59-3-39 3-66-6 4-12-3-30z"/>
+          <path fill="url(#day11-gift-wrap-print)" stroke="none" d="M-68-11H58q11 6 4 15-9 11-5 21-25-5-58-2-39 3-65-5 4-13-2-29z"/>
+          <path d="M63 4q-13 9-12 15 3 4 8 6m-114-3q22 3 43 1" stroke-width=".85"/>
+          <path fill="var(--advent-table-rose)" d="M-70-20H61q8 0 8 8t-8 8H-70z"/>
+          <path fill="url(#day11-gift-wrap-print)" stroke="none" d="M-67-19H61q7 0 7 7t-7 7H-66Z"/>
+          <ellipse class="advent-table-paper" cx="-70" cy="-12" rx="6.5" ry="8"/>
+          <path d="M-67-9q-4 3-6-1-1-5 2-6 2-1 3 2 1 2-1 3" stroke-width=".9"/>
+          <path d="M-59-7H59" stroke-width=".8"/>
+        </g>
       </g>
-      <g transform="translate(436 429) rotate(-18) scale(.9)">
-        <path class="advent-table-paper" d="M0-8h29v16H0l-7-8z"/>
-        <circle cx="-2" cy="0" r="1.5"/>
-        <path d="M-2 0q-12 5-14-2-1-5 5-4" stroke-width=".9"/>
-        <path class="advent-table-red-line" d="m9 3 6-8 6 8zm6 0v3" stroke-width=".9"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(436 429) rotate(-18) scale(.9)">
+          <path class="advent-table-paper" d="M0-8h29v16H0l-7-8z"/>
+          <circle cx="-2" cy="0" r="1.5"/>
+          <path d="M-2 0q-12 5-14-2-1-5 5-4" stroke-width=".9"/>
+          <path class="advent-table-red-line" d="m9 3 6-8 6 8zm6 0v3" stroke-width=".9"/>
+        </g>
       </g>
-      <g transform="translate(455 444) rotate(13) scale(.9)">
-        <path class="advent-table-paper" d="M0-7h24v14H0l-6-7z"/>
-        <circle cx="-2" cy="0" r="1.35"/>
-        <path d="M-2 0q-10 3-11-4" stroke-width=".9"/>
-        <path class="advent-table-red-line" d="M9-4v8m-3-6 6 4m-6 0 6-4" stroke-width=".85"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(455 444) rotate(13) scale(.9)">
+          <path class="advent-table-paper" d="M0-7h24v14H0l-6-7z"/>
+          <circle cx="-2" cy="0" r="1.35"/>
+          <path d="M-2 0q-10 3-11-4" stroke-width=".9"/>
+          <path class="advent-table-red-line" d="M9-4v8m-3-6 6 4m-6 0 6-4" stroke-width=".85"/>
+        </g>
       </g>
 
       <!-- Overlapping travel postcards near the front edge. -->
-      <g transform="translate(128 493) rotate(-9) skewX(-8) scale(.9)">
-        <path class="advent-table-paper" d="M0 0h73v37H0z"/>
-        <path d="M4 4h65v29H4zM9 28h54M15 27q9-4 13-16 10 2 14 15m-7 1q10-4 14-13 7 2 9 12m-34 1q7-4 10-11m-21 15q3-2 7 0m24 0q3-2 7 0" stroke-width=".85"/>
-        <text class="advent-table-postcard-label" x="8" y="10">SYDNEY</text>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(128 493) rotate(-9) skewX(-8) scale(.9)">
+          <path class="advent-table-paper" d="M0 0h73v37H0z"/>
+          <path d="M4 4h65v29H4zM9 28h54M15 27q9-4 13-16 10 2 14 15m-7 1q10-4 14-13 7 2 9 12m-34 1q7-4 10-11m-21 15q3-2 7 0m24 0q3-2 7 0" stroke-width=".85"/>
+          <text class="advent-table-postcard-label" x="8" y="10">SYDNEY</text>
+        </g>
       </g>
-      <g transform="translate(155 504) rotate(5) skewX(-7) scale(.84)">
-        <path class="advent-table-paper" d="M0 0h66v32H0z"/>
-        <path d="M4 4h58v24H4zM8 24h49m-38-1v-5h6v5m28 0v-7h4v7" stroke-width=".85"/>
-        <path class="advent-table-red-line" d="M39 8v4m0 0-6 12m6-12 6 12m-10-4h8m-7-4h6m-7 8 7-8m-6 0 7 8" stroke-width=".9"/>
-        <text class="advent-table-postcard-label" x="8" y="11">TOKYO</text>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(155 504) rotate(5) skewX(-7) scale(.84)">
+          <path class="advent-table-paper" d="M0 0h66v32H0z"/>
+          <path d="M4 4h58v24H4zM8 24h49m-38-1v-5h6v5m28 0v-7h4v7" stroke-width=".85"/>
+          <path class="advent-table-red-line" d="M39 8v4m0 0-6 12m6-12 6 12m-10-4h8m-7-4h6m-7 8 7-8m-6 0 7 8" stroke-width=".9"/>
+          <text class="advent-table-postcard-label" x="8" y="11">TOKYO</text>
+        </g>
       </g>
 
       <!-- A small mailed parcel tied with red twine. -->
-      <g transform="translate(452 289) rotate(-6) skewX(-17) scale(1.43 .99)" stroke-width="1.05">
-        <path fill="var(--advent-table-brown)" stroke-width="1.2" d="M0 3 65 0l8 10-1 42-66 3-7-14z"/>
-        <path class="advent-table-paper" d="M0 3 65 0l1 35-67 3z"/>
-        <path d="M66 38l6 14m-8-9-11 2m7-15-1 4-7 1" stroke-width=".7"/>
-        <path class="advent-table-paper" d="M5 7h17l5 4-4 6H5z" stroke-width=".75"/>
-        <circle cx="23.5" cy="11.8" r=".9" fill="var(--advent-table-red)" stroke="none"/>
-        <text class="advent-table-airmail-address" x="13.9" y="13.8" font-size="5" text-anchor="middle" textLength="15.5" lengthAdjust="spacingAndGlyphs">miss you</text>
-        <path class="advent-table-red-line" d="M24 12q7 1 7 8" stroke-width=".8"/>
-        <use href="#day11-sprig" class="advent-table-garland" transform="translate(32 19) rotate(-28) scale(.34)"/>
-        <path class="advent-table-red-line" stroke-width="1.6" d="M0 21q31 0 65-3l7 6M31 2q-2 17 0 37l6 14m-4-24q-13-11-14-5-1 6 14 5 12-12 16-8 3 5-16 8-3 7-10 10m10-10q6 6 9 6"/>
-        <circle class="advent-table-red-candy" cx="31" cy="20" r="1.7"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(452 289) rotate(-6) skewX(-17) scale(1.43 .99)" stroke-width="1.05">
+          <path fill="var(--advent-table-brown)" stroke-width="1.2" d="M0 3 65 0l8 10-1 42-66 3-7-14z"/>
+          <path class="advent-table-paper" d="M0 3 65 0l1 35-67 3z"/>
+          <path d="M66 38l6 14m-8-9-11 2m7-15-1 4-7 1" stroke-width=".7"/>
+          <path class="advent-table-paper" d="M5 7h17l5 4-4 6H5z" stroke-width=".75"/>
+          <circle cx="23.5" cy="11.8" r=".9" fill="var(--advent-table-red)" stroke="none"/>
+          <text class="advent-table-airmail-address" x="13.9" y="13.8" font-size="5" text-anchor="middle" textLength="15.5" lengthAdjust="spacingAndGlyphs">miss you</text>
+          <path class="advent-table-red-line" d="M24 12q7 1 7 8" stroke-width=".8"/>
+          <use href="#day11-sprig" class="advent-table-garland" transform="translate(32 19) rotate(-28) scale(.34)"/>
+          <path class="advent-table-red-line" stroke-width="1.6" d="M0 21q31 0 65-3l7 6M31 2q-2 17 0 37l6 14m-4-24q-13-11-14-5-1 6 14 5 12-12 16-8 3 5-16 8-3 7-10 10m10-10q6 6 9 6"/>
+          <circle class="advent-table-red-candy" cx="31" cy="20" r="1.7"/>
+        </g>
       </g>
 
       <!-- The airmail letter is aligned with the separate HTML control. -->
-      <g transform="translate(660 426) rotate(8)">
-        <path class="advent-table-paper" d="M0 0h83v43H0z"/>
-        <path fill="url(#day11-airmail-stripes)" fill-rule="evenodd" stroke="none" d="M1 1h81v41H1zm4 4v33h73V5z"/>
-        <g stroke-width=".72">
-          <path d="M64 7q1-2 3 0 2-2 4 0 2-2 4 0v12q-2 2-4 0-2 2-4 0-2 2-3 0z"/>
-          <path d="m69.5 9 3 4h-1l2 3h-3v2h-2v-2h-3l2-3h-1z"/>
-          <path class="advent-table-red-line" d="M55 12q3-2 6 0m-7 2q3-2 7 0m-6 2q3-2 7 0M9 9h15v6H9z"/>
-          <text class="advent-table-airmail-label" x="10.5" y="13.4" font-size="3.4">AIR MAIL</text>
-          <text class="advent-table-airmail-address" x="13" y="30" font-size="8.4">To San Jose</text>
+      <g class="advent-table-mobile-prop">
+        <g id="day11-envelope-art" transform="translate(660 426) rotate(8)">
+          <path class="advent-table-paper" d="M0 0h83v43H0z"/>
+          <path fill="url(#day11-airmail-stripes)" fill-rule="evenodd" stroke="none" d="M1 1h81v41H1zm4 4v33h73V5z"/>
+          <g stroke-width=".72">
+            <path d="M64 7q1-2 3 0 2-2 4 0 2-2 4 0v12q-2 2-4 0-2 2-4 0-2 2-3 0z"/>
+            <path d="m69.5 9 3 4h-1l2 3h-3v2h-2v-2h-3l2-3h-1z"/>
+            <path class="advent-table-red-line" d="M55 12q3-2 6 0m-7 2q3-2 7 0m-6 2q3-2 7 0M9 9h15v6H9z"/>
+            <text class="advent-table-airmail-label" x="10.5" y="13.4" font-size="3.4">AIR MAIL</text>
+            <text class="advent-table-airmail-address" x="13" y="30" font-size="8.4">To San Jose</text>
+          </g>
+          <path class="advent-table-red-line" d="M0 20q42 2 83-1M54 0q-2 20 1 43m-1-22q-13-13-18-9-4 4 18 9 11-15 16-11 5 6-16 11-6 9-18 13m18-13q7 8 17 12" stroke-width=".95"/>
+          <circle class="advent-table-red-candy" cx="54" cy="21" r="1.6"/>
         </g>
-        <path class="advent-table-red-line" d="M0 20q42 2 83-1M54 0q-2 20 1 43m-1-22q-13-13-18-9-4 4 18 9 11-15 16-11 5 6-16 11-6 9-18 13m18-13q7 8 17 12" stroke-width=".95"/>
-        <circle class="advent-table-red-candy" cx="54" cy="21" r="1.6"/>
       </g>
-      <g transform="translate(142 375) rotate(-10) scale(.82 .69)">
-        <path fill="var(--advent-table-red)" d="M20-5h62q8 0 11 5-3 5-11 5H20z"/>
-        <path class="advent-table-paper" d="M20-4Q9-8 2 0q7 8 18 4z"/>
-        <path d="M3 0h9m8-5v10m6-10v10m49-10v10m5-10v10m-43-7q17 2 32 0" stroke-width=".95"/>
-        <circle cx="12" cy="0" r="1.25" stroke-width=".85"/>
-        <path d="M79-5q-2-5-7-5H55q-3 0-3 2h17q6 0 7 3" stroke-width="1.1"/>
+      <g class="advent-table-mobile-prop">
+        <g transform="translate(142 375) rotate(-10) scale(.82 .69)">
+          <path fill="var(--advent-table-red)" d="M20-5h62q8 0 11 5-3 5-11 5H20z"/>
+          <path class="advent-table-paper" d="M20-4Q9-8 2 0q7 8 18 4z"/>
+          <path d="M3 0h9m8-5v10m6-10v10m49-10v10m5-10v10m-43-7q17 2 32 0" stroke-width=".95"/>
+          <circle cx="12" cy="0" r="1.25" stroke-width=".85"/>
+          <path d="M79-5q-2-5-7-5H55q-3 0-3 2h17q6 0 7 3" stroke-width="1.1"/>
+        </g>
       </g>
     </g>
   </g>
