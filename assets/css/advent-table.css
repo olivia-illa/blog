@@ -31,6 +31,7 @@ body.page-advent-table {
 .advent-table {
   --advent-table-top-gap: clamp(2.75rem, 12.5cqh, 7rem);
   position: relative;
+  isolation: isolate;
   flex: none;
   width: min(100%, 94rem, calc((100cqh - var(--advent-table-top-gap)) * 1080 / 621));
   margin: auto auto 0;
@@ -279,9 +280,12 @@ body.page-advent-table {
   overflow: visible;
   font: italic 700 84px/1 "Snell Roundhand", "Apple Chancery", "Segoe Script", Georgia, serif;
   transform: translate(-50%, -48%);
-  opacity: 0;
-  transition: opacity 2s ease-in-out;
   pointer-events: none;
+}
+
+.advent-table-greeting,
+.advent-table-greeting-stars {
+  clip-path: polygon(-25% -20%, -4% -20%, -22% 120%, -25% 120%);
 }
 
 .advent-table-greeting-status {
@@ -293,13 +297,32 @@ body.page-advent-table {
   overflow: hidden;
 }
 
-.advent-table-greeting.is-visible {
-  opacity: 1;
+.advent-table-greeting.is-visible,
+.advent-table-greeting.is-visible ~ .advent-table-greeting-stars {
+  clip-path: polygon(-25% -20%, 125% -20%, 107% 120%, -25% 120%);
+  animation: advent-table-greeting-wipe 2s cubic-bezier(.35, 0, .55, 1);
+}
+
+@keyframes advent-table-greeting-wipe {
+  from { clip-path: polygon(-25% -20%, -4% -20%, -22% 120%, -25% 120%); }
+}
+
+.advent-table-greeting-stars {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  width: min(98vw, 76rem);
+  height: auto;
+  filter: url(#day11-marker-ink);
+  transform: translate(-50%, -25%);
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .advent-table-greeting {
-    transition: none;
+  .advent-table-greeting.is-visible,
+  .advent-table-greeting.is-visible ~ .advent-table-greeting-stars {
+    animation: none;
   }
 }
 
@@ -375,6 +398,11 @@ body.page-advent-table {
   .advent-table-greeting {
     top: 12%;
     transform: translate(-50%, -45%);
+  }
+
+  .advent-table-greeting-stars {
+    top: 12%;
+    transform: translate(-50%, -36%);
   }
 
   .advent-table-phone-greenery {

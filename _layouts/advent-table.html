@@ -30,6 +30,41 @@ layout: default
     <use href="#day11-greeting-lettering" fill="url(#day11-greeting-satin)" stroke="var(--advent-table-red)" stroke-width="1.4" paint-order="stroke fill"/>
     <use href="#day11-greeting-lettering" fill="url(#day11-greeting-hatching)" stroke="none"/>
   </svg>
+  <svg class="advent-table-greeting-stars" viewBox="0 0 900 330" aria-hidden="true">
+    <defs>
+      <g id="day11-gold-starburst">
+        <path fill="#db9e3d" d="M0-43 4-7 19-19 8-4 32 0 8 4 19 19 4 8 0 43-4 8-19 19-8 4-32 0-8-4-19-19-4-7z"/>
+      </g>
+      <path id="day11-gold-sparkle" fill="#db9e3d" d="M0-21Q1-2 17 0 1 2 0 21-1 2-17 0-1-2 0-21z"/>
+      <path id="day11-red-starburst" fill="var(--advent-table-red)" d="M0-22 3-6 13-13 7-3 23 0 7 3 13 13 3 7 0 22-3 7-13 13-7 3-23 0-7-3-13-13-3-6z"/>
+    </defs>
+    <use href="#day11-gold-starburst" transform="translate(98 94) rotate(-8) scale(.83)"/>
+    <use href="#day11-gold-starburst" transform="translate(774 84) rotate(9) scale(.97)"/>
+    <use href="#day11-gold-starburst" transform="translate(196 233) rotate(14) scale(.48)"/>
+    <use href="#day11-gold-starburst" transform="translate(827 272) rotate(-7) scale(.56)"/>
+    <use href="#day11-gold-sparkle" transform="translate(46 177) scale(.68)"/>
+    <use href="#day11-gold-sparkle" transform="translate(227 49) scale(.73)"/>
+    <use href="#day11-gold-sparkle" transform="translate(653 33) scale(.64)"/>
+    <use href="#day11-gold-sparkle" transform="translate(682 215) scale(.63)"/>
+    <use href="#day11-gold-sparkle" transform="translate(847 124) scale(.55)"/>
+    <use href="#day11-gold-starburst" transform="translate(49 47) rotate(11) scale(.39)"/>
+    <use href="#day11-gold-starburst" transform="translate(323 19) rotate(-10) scale(.33)"/>
+    <use href="#day11-gold-starburst" transform="translate(568 21) rotate(8) scale(.45)"/>
+    <use href="#day11-gold-starburst" transform="translate(119 261) rotate(-9) scale(.53)"/>
+    <use href="#day11-gold-sparkle" transform="translate(143 230) scale(.50)"/>
+    <use href="#day11-gold-sparkle" transform="translate(290 184) scale(.31)"/>
+    <use href="#day11-gold-sparkle" transform="translate(635 248) scale(.47)"/>
+    <use href="#day11-gold-sparkle" transform="translate(792 199) scale(.39)"/>
+    <use href="#day11-gold-sparkle" transform="translate(859 46) scale(.42)"/>
+    <use href="#day11-red-starburst" transform="translate(35 111) rotate(13) scale(.61)"/>
+    <use href="#day11-red-starburst" transform="translate(179 52) rotate(-16) scale(.72)"/>
+    <use href="#day11-red-starburst" transform="translate(273 27) rotate(9) scale(.38)"/>
+    <use href="#day11-red-starburst" transform="translate(357 180) rotate(-7) scale(.45)"/>
+    <use href="#day11-red-starburst" transform="translate(541 181) rotate(17) scale(.41)"/>
+    <use href="#day11-red-starburst" transform="translate(661 239) rotate(-11) scale(.65)"/>
+    <use href="#day11-red-starburst" transform="translate(789 39) rotate(8) scale(.56)"/>
+    <use href="#day11-red-starburst" transform="translate(873 190) rotate(-15) scale(.53)"/>
+  </svg>
   <p class="advent-table-greeting-status" role="status"></p>
   <button class="advent-table-window-button" type="button" aria-label="Reveal a greeting in the round window" hidden></button>
   <a class="advent-table-envelope" href="{{ page.advent_letter_url | relative_url }}" aria-label="Read the Day 11 letter"></a>
@@ -69,6 +104,9 @@ layout: default
 
   windowButton.addEventListener('click', () => {
     greetingStatus.textContent = 'dearest santa';
+    greeting.classList.remove('is-visible');
+    // Flush the reset so the next class change starts a fresh CSS animation.
+    greeting.getBoundingClientRect();
     greeting.classList.add('is-visible');
   });
 
