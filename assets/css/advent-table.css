@@ -1,0 +1,306 @@
+.page-advent-table {
+  --advent-table-ink: #185639;
+  --advent-table-red: #bd263b;
+  --advent-table-cream: #fff0d6;
+  --advent-table-brown: #854322;
+  --advent-table-rose: #e6a4a5;
+}
+
+html.page-advent-table {
+  overflow: hidden;
+}
+
+body.page-advent-table {
+  height: 100dvh;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.page-advent-table > main {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.advent-table {
+  --advent-table-top-gap: clamp(2.75rem, 12.5cqh, 7rem);
+  position: relative;
+  flex: none;
+  width: min(100%, 94rem, calc((100cqh - var(--advent-table-top-gap)) * 1080 / 621));
+  margin: auto auto 0;
+}
+
+.advent-table-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.advent-table-phone-outline {
+  display: none;
+}
+
+.advent-table-items {
+  color: var(--advent-table-ink);
+  transform: translateY(26.64px) scaleY(.88);
+}
+
+.advent-table-cloth-highlight {
+  stop-color: color-mix(in srgb, var(--text-color) 3%, var(--bg-color));
+}
+
+.advent-table-cloth-midtone {
+  stop-color: color-mix(in srgb, #a5cad9 18%, var(--bg-color));
+}
+
+.advent-table-cloth-shadow {
+  stop-color: color-mix(in srgb, #7da8bc 28%, var(--bg-color));
+}
+
+.advent-table-cloth-skirt {
+  stop-color: color-mix(in srgb, #7da8bc 57%, var(--bg-color));
+}
+
+.advent-table-watercolor {
+  fill: color-mix(in srgb, #79a9be 29%, var(--bg-color));
+}
+
+.advent-table-fold-pigment {
+  fill: color-mix(in srgb, #739eb5 58%, var(--bg-color));
+}
+
+.advent-table-cloth-hem {
+  stroke: color-mix(in srgb, #739eb5 65%, var(--bg-color));
+  stroke-width: 6;
+}
+
+.advent-table-cloth-seam {
+  stroke: color-mix(in srgb, #739eb5 72%, var(--bg-color));
+  stroke-width: 1.25;
+}
+
+.advent-table-house {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  scale: 1 1.12;
+}
+
+.advent-table-paper {
+  fill: var(--advent-table-cream);
+}
+
+.advent-table-gingerbread,
+.advent-table-gingerbread-side {
+  fill: var(--advent-table-brown);
+}
+
+.advent-table-icing-fill {
+  fill: var(--advent-table-cream);
+}
+
+.advent-table-icing-line {
+  stroke: var(--advent-table-cream);
+}
+
+.advent-table-garland {
+  stroke: var(--advent-table-ink);
+}
+
+.advent-table-candle-flame {
+  fill: var(--advent-table-cream);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .advent-table-flame-flicker {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: advent-table-flicker 1.8s ease-in-out var(--advent-table-flicker-delay, 0s) infinite;
+  }
+}
+
+@keyframes advent-table-flicker {
+  0%, 100% { transform: rotate(-2deg) scale(1, .96); }
+  23% { transform: rotate(5deg) scale(.91, 1.08); opacity: .86; }
+  47% { transform: rotate(-6deg) scale(1.08, .85); opacity: .97; }
+  72% { transform: rotate(2deg) scale(.96, 1.02); opacity: .9; }
+}
+
+.advent-table-bow {
+  fill: var(--advent-table-rose);
+  stroke: var(--advent-table-rose);
+}
+
+.advent-table-bow-fold {
+  stroke: var(--advent-table-cream);
+}
+
+.advent-table-postcard-label {
+  fill: currentColor;
+  stroke: none;
+  font: 700 4.2px system-ui, sans-serif;
+  letter-spacing: .5px;
+}
+
+.advent-table-cake-chocolate {
+  fill: var(--advent-table-brown);
+}
+
+.advent-table-plastic-tree {
+  fill: var(--advent-table-ink);
+}
+
+.advent-table-stocking {
+  fill: var(--advent-table-red);
+}
+
+.advent-table-stocking-seam {
+  stroke: var(--advent-table-cream);
+}
+
+.advent-table-stocking-label {
+  fill: var(--advent-table-cream);
+  stroke: none;
+  font: italic 13px cursive;
+}
+
+.advent-table-red-line {
+  stroke: var(--advent-table-red);
+}
+
+.advent-table-wine,
+.advent-table-red-candy {
+  fill: var(--advent-table-red);
+}
+
+.advent-table-red-candy {
+  stroke: none;
+}
+
+.advent-table-smarties-label {
+  fill: var(--advent-table-red);
+  stroke: none;
+  font: italic 700 6px system-ui, sans-serif;
+}
+
+.page-advent-table .nav-links .advent-date-link:is(:hover, :focus-visible) {
+  color: var(--advent-table-red);
+}
+
+.advent-table-airmail-label,
+.advent-table-airmail-address {
+  fill: currentColor;
+  stroke: none;
+}
+
+.advent-table-airmail-label {
+  fill: var(--advent-table-red);
+  font-family: system-ui, sans-serif;
+}
+
+.advent-table-airmail-address {
+  font-family: cursive;
+}
+
+.advent-table-envelope {
+  position: absolute;
+  top: 81.5%;
+  left: 77.05%;
+  width: 8.67%;
+  height: 8%;
+  border-radius: .2rem;
+  cursor: pointer;
+  list-style: none;
+  transform: rotate(8deg);
+}
+
+.advent-table-envelope::-webkit-details-marker {
+  display: none;
+}
+
+.advent-table-envelope:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.advent-table-post {
+  position: absolute;
+  inset: 13% 8% auto;
+  max-width: 36rem;
+  max-height: 62%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(.75rem, 3vw, 2rem);
+  border: 1px solid currentColor;
+  background: var(--bg-color);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 599px) {
+  .page-advent-table > main {
+    margin-inline: -.65rem;
+  }
+
+  .advent-table {
+    width: min(100%, calc((100cqh - var(--advent-table-top-gap)) * 960 / 700));
+  }
+
+  .advent-table-drawing {
+    aspect-ratio: 960 / 700;
+  }
+
+  .advent-table-laptop-outline {
+    display: none;
+  }
+
+  .advent-table-phone-outline {
+    display: inline;
+  }
+
+  .advent-table-items {
+    transform: none;
+  }
+
+  .advent-table-upright {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    scale: 1 .68;
+  }
+
+  .advent-table-house {
+    scale: 1 .57;
+  }
+
+  .advent-table-cookie-plate {
+    transform-box: fill-box;
+    transform-origin: center;
+    translate: 4px 51px;
+    scale: .84;
+  }
+
+  .advent-table-left-cane {
+    translate: 262px -3px;
+  }
+
+  .advent-table-toy-tree {
+    translate: -32px 40px;
+  }
+
+  .advent-table-tall-toy-tree {
+    translate: 2px -12px;
+  }
+
+  .advent-table-right-cane {
+    translate: -17px 11px;
+  }
+
+  .advent-table-envelope {
+    top: 77.05%;
+    left: 80.4%;
+    width: 9.75%;
+    height: 9%;
+    transform: rotate(10deg);
+  }
+}

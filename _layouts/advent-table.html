@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/advent-table.css' | relative_url }}">
+
+<section class="advent-table" aria-label="Advent Day 11">
+  {% include advent-table.svg %}
+  <details class="advent-table-letter">
+    <summary class="advent-table-envelope" aria-label="Open the Day 11 envelope">
+    </summary>
+    <article class="advent-table-post" tabindex="0" aria-labelledby="advent-table-post-title">
+      <h1 id="advent-table-post-title">{{ page.title | escape }}</h1>
+      {{ content }}
+    </article>
+  </details>
+</section>
+
+<script>
+  const tableDrawing = document.querySelector('.advent-table-drawing');
+  const phoneTable = window.matchMedia('(max-width: 599px)');
+
+  function setTableView() {
+    tableDrawing.setAttribute('viewBox', phoneTable.matches ? '-120 40 960 500' : '-180 -104 1080 621');
+    tableDrawing.setAttribute('preserveAspectRatio', phoneTable.matches ? 'none' : 'xMidYMid meet');
+  }
+
+  setTableView();
+  phoneTable.addEventListener('change', setTableView);
+</script>
