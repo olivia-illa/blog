@@ -1,5 +1,14 @@
 # Add entries here. Optional: cover (image URL or /assets/... path), note,
 # shelf (singles or albums), and url (a listening link). Entries appear in this order.
+- title: "The Art of Loving"
+  artist: "Olivia Dean"
+  year: 2025
+  format: Album
+  url: https://open.spotify.com/album/0l8zYqoUeBYg47Gmevq9HZ
+  cover: https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/600x600bb.jpg
+  shelf: albums
+  note: ""
+
 - title: "Hotel California"
   artist: "Eagles"
   format: Song
