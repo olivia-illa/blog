@@ -36,8 +36,9 @@
       <feComposite in="ink" in2="pigment" operator="in"/>
     </filter>
     <radialGradient id="day11-contact-shadow">
-      <stop offset="0" stop-color="currentColor" stop-opacity=".18"/>
-      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+      <stop offset="0" stop-color="#241b24" stop-opacity=".17"/>
+      <stop offset=".55" stop-color="#241b24" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#241b24" stop-opacity="0"/>
     </radialGradient>
     <pattern id="day11-airmail-stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
       <path class="advent-table-red-candy" d="M0 0h3v7H0z"/>
@@ -153,12 +154,22 @@
       <path class="advent-table-cloth-seam" d="M-102 540c8-91 55-173 135-231 78-57 185-91 318-91 134-1 249 32 331 88 84 57 135 138 141 234"/>
     </g>
     <g class="advent-table-items" filter="url(#day11-marker-ink)">
-      <g class="advent-table-laptop-outline" fill="url(#day11-contact-shadow)" stroke="none">
-        <ellipse cx="358" cy="308" rx="102" ry="23"/>
-        <ellipse cx="107" cy="343" rx="47" ry="13"/>
-        <ellipse cx="16" cy="438" rx="86" ry="23"/>
-        <ellipse cx="598" cy="457" rx="100" ry="25"/>
-        <ellipse cx="649" cy="376" rx="41" ry="12"/>
+      <!-- Soft contact shadows centered beneath the objects. -->
+      <g fill="url(#day11-contact-shadow)" stroke="none">
+        <ellipse cx="346" cy="303" rx="64" ry="12"/>
+        <ellipse cx="117" cy="350" rx="37" ry="10"/>
+        <ellipse class="advent-table-laptop-outline" cx="-64" cy="400" rx="65" ry="18"/>
+        <ellipse class="advent-table-phone-outline" cx="-60" cy="447" rx="56" ry="15"/>
+        <ellipse cx="81" cy="473" rx="76" ry="15"/>
+        <ellipse cx="566" cy="460" rx="82" ry="15"/>
+        <ellipse cx="647" cy="375" rx="24" ry="8"/>
+        <ellipse cx="10" cy="319" rx="22" ry="8"/>
+        <ellipse cx="404" cy="515" rx="43" ry="11"/>
+        <ellipse cx="76" cy="303" rx="25" ry="8"/>
+        <ellipse cx="151" cy="260" rx="21" ry="7"/>
+        <ellipse cx="574" cy="278" rx="27" ry="9"/>
+        <ellipse cx="508" cy="275" rx="20" ry="7"/>
+        <ellipse cx="496" cy="334" rx="48" ry="10" transform="rotate(-6 496 334)"/>
       </g>
       <path class="advent-table-phone-outline" stroke-width=".8" d="M-5 349q44-61 123-91m5-1q24-10 50-17m390 5q69 18 113 52m4 3q15 12 24 25M12 375q24-27 55-45m-52 185q48-17 76-20m519 25q49-12 94-45m-106 48-15 4M63 479l30-6m43-191 32-8m444 13q25 8 36 17"/>
 
@@ -169,18 +180,13 @@
         <use href="#day11-sprig" transform="translate(63 267) rotate(-146) scale(.86)"/>
         <use href="#day11-sprig" transform="translate(51 263) rotate(-121) scale(.66)"/>
         <use href="#day11-sprig" transform="translate(110 266) rotate(-98) scale(.61)"/>
-        <use href="#day11-sprig" transform="translate(224 269) rotate(-29) scale(.75)"/>
-        <use href="#day11-sprig" transform="translate(229 247) rotate(-62) scale(.64)"/>
-        <use href="#day11-sprig" transform="translate(256 234) rotate(12) scale(.76)"/>
-        <use href="#day11-sprig" transform="translate(289 228) rotate(-12) scale(.75)"/>
-        <use href="#day11-sprig" transform="translate(386 232) rotate(25) scale(.8)"/>
-        <use href="#day11-sprig" transform="translate(418 247) rotate(61) scale(.71)"/>
-        <use href="#day11-sprig" transform="translate(462 247) rotate(-59) scale(.72)"/>
-        <use href="#day11-sprig" transform="translate(460 249) rotate(-45) scale(.89)"/>
-        <use href="#day11-sprig" transform="translate(463 250) rotate(-31) scale(.79)"/>
-        <use href="#day11-sprig" transform="translate(464 252) rotate(-22) scale(.61)"/>
-        <use href="#day11-sprig" transform="translate(466 249) rotate(-72) scale(.84)"/>
-        <use href="#day11-sprig" transform="translate(469 251) rotate(-39) scale(.78)"/>
+        <use href="#day11-sprig" transform="translate(217 266) rotate(-150) scale(.62)"/>
+        <use href="#day11-sprig" transform="translate(214 255) rotate(-108) scale(.63)"/>
+        <use href="#day11-sprig" transform="translate(204 250) rotate(-157) scale(.51)"/>
+        <path d="M474 245q12-13 17-26"/>
+        <use href="#day11-sprig" transform="translate(479 237) rotate(-74) scale(.69)"/>
+        <use href="#day11-sprig" transform="translate(483 231) rotate(-46) scale(.65)"/>
+        <use href="#day11-sprig" transform="translate(488 226) rotate(-15) scale(.55)"/>
       </g>
 
       <!-- Gingerbread house and footed stand -->
@@ -349,9 +355,9 @@
 
       <!-- The front of the garland circles the foot and trails off the left rim. -->
       <g class="advent-table-garland" stroke-width="1.4">
-        <path d="M433 265q-13 37-54 51-53 19-111-2-33-12-45-33m0 0q-39-14-79-12-50 1-84-2-23-2-34 13-11 13-12 36"/>
-        <use href="#day11-sprig" transform="translate(426 275) rotate(131) scale(.83)"/>
-        <use href="#day11-sprig" transform="translate(422 286) rotate(-23) scale(.66)"/>
+        <path d="M451 281q-25 22-72 35-53 19-111-2-33-12-45-33m0 0q-39-14-79-12-50 1-84-2-23-2-34 13-11 13-12 36"/>
+        <use href="#day11-sprig" transform="translate(446 282) rotate(122) scale(.71)"/>
+        <use href="#day11-sprig" transform="translate(432 294) rotate(-16) scale(.58)"/>
         <use href="#day11-sprig" transform="translate(402 304) rotate(163) scale(.86)"/>
         <use href="#day11-sprig" transform="translate(386 313) rotate(57) scale(.52)"/>
         <use href="#day11-sprig" transform="translate(370 318) rotate(178) scale(.92)"/>
@@ -777,7 +783,6 @@
       </g>
 
       <!-- A small mailed parcel tied with red twine. -->
-      <ellipse cx="497" cy="336" rx="50" ry="10" fill="url(#day11-contact-shadow)" stroke="none" transform="rotate(-6 497 336)"/>
       <g transform="translate(452 289) rotate(-6) skewX(-17) scale(1.43 .99)" stroke-width="1.05">
         <path fill="var(--advent-table-brown)" stroke-width="1.2" d="M0 3 65 0l8 10-1 42-66 3-7-14z"/>
         <path class="advent-table-paper" d="M0 3 65 0l1 35-67 3z"/>
