@@ -686,7 +686,7 @@ body_class: page-advent
       {% assign day_string = day | prepend: "0" | slice: -2, 2 %}
       {% assign calendar_date = december | append: day_string %}
       {% assign calendar_key = calendar_date | remove: "-" | plus: 0 %}
-      {% assign entry = site["2026_advent"] | where: "advent_date", calendar_date | first %}
+      {% assign entry = site["2026_advent"] | where: "advent_date", calendar_date | where_exp: "entry", "entry.advent_companion != true" | first %}
       {% assign delayed_until = site.advent_delayed_windows[calendar_date] %}
       {% assign locked = false %}
       {% if jekyll.environment == "production" %}

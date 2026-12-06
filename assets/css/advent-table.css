@@ -23,6 +23,11 @@ body.page-advent-table {
   overflow: hidden;
 }
 
+.advent-table-heading {
+  flex: none;
+  margin: 0 .375rem .5rem;
+}
+
 .advent-table {
   --advent-table-top-gap: clamp(2.75rem, 12.5cqh, 7rem);
   position: relative;
@@ -46,37 +51,52 @@ body.page-advent-table {
   transform: translateY(26.64px) scaleY(.88);
 }
 
+:root:is([data-theme="lombard"], [data-theme="birthday"]) .page-advent-table {
+  --advent-table-night-mid-weight: 84%;
+  --advent-table-night-wash-weight: 93%;
+}
+
+:root[data-theme="lombard"] .page-advent-table {
+  --advent-table-night-cloth: #986579;
+  --advent-table-night-fold: #63384e;
+}
+
+:root[data-theme="birthday"] .page-advent-table {
+  --advent-table-night-cloth: #6e769b;
+  --advent-table-night-fold: #424969;
+}
+
 .advent-table-cloth-highlight {
-  stop-color: color-mix(in srgb, var(--text-color) 3%, var(--bg-color));
+  stop-color: var(--advent-table-night-cloth, color-mix(in srgb, var(--text-color) 3%, var(--bg-color)));
 }
 
 .advent-table-cloth-midtone {
-  stop-color: color-mix(in srgb, #a5cad9 18%, var(--bg-color));
+  stop-color: color-mix(in srgb, var(--advent-table-night-cloth, #a5cad9) var(--advent-table-night-mid-weight, 18%), var(--bg-color));
 }
 
 .advent-table-cloth-shadow {
-  stop-color: color-mix(in srgb, #7da8bc 28%, var(--bg-color));
+  stop-color: var(--advent-table-night-fold, color-mix(in srgb, #7da8bc 28%, var(--bg-color)));
 }
 
 .advent-table-cloth-skirt {
-  stop-color: color-mix(in srgb, #7da8bc 57%, var(--bg-color));
+  stop-color: var(--advent-table-night-fold, color-mix(in srgb, #7da8bc 57%, var(--bg-color)));
 }
 
 .advent-table-watercolor {
-  fill: color-mix(in srgb, #79a9be 29%, var(--bg-color));
+  fill: color-mix(in srgb, var(--advent-table-night-cloth, #79a9be) var(--advent-table-night-wash-weight, 29%), var(--bg-color));
 }
 
 .advent-table-fold-pigment {
-  fill: color-mix(in srgb, #739eb5 58%, var(--bg-color));
+  fill: color-mix(in srgb, var(--advent-table-night-fold, #739eb5) 58%, var(--bg-color));
 }
 
 .advent-table-cloth-hem {
-  stroke: color-mix(in srgb, #739eb5 65%, var(--bg-color));
+  stroke: var(--advent-table-night-fold, color-mix(in srgb, #739eb5 65%, var(--bg-color)));
   stroke-width: 6;
 }
 
 .advent-table-cloth-seam {
-  stroke: color-mix(in srgb, #739eb5 72%, var(--bg-color));
+  stroke: color-mix(in srgb, var(--advent-table-night-cloth, #739eb5) 72%, var(--bg-color));
   stroke-width: 1.25;
 }
 
@@ -101,6 +121,36 @@ body.page-advent-table {
 
 .advent-table-icing-line {
   stroke: var(--advent-table-cream);
+}
+
+.advent-table-window-halo,
+.advent-table-candle-halo,
+.advent-table-chimney-smoke {
+  display: none;
+}
+
+:root:is([data-theme="lombard"], [data-theme="birthday"]) .advent-table-window-halo,
+:root:is([data-theme="lombard"], [data-theme="birthday"]) .advent-table-candle-halo,
+:root:is([data-theme="lombard"], [data-theme="birthday"]) .advent-table-chimney-smoke {
+  display: inline;
+}
+
+:root:is([data-theme="lombard"], [data-theme="birthday"]) .advent-table-window-pane,
+:root:is([data-theme="lombard"], [data-theme="birthday"]) .advent-table-candle-flame {
+  fill: #edb340;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .advent-table-chimney-smoke {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: advent-table-smoke 7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes advent-table-smoke {
+  from { transform: skewX(-3deg) scaleY(.94); opacity: .76; }
+  to { transform: skewX(4deg) scaleY(1.04); opacity: 1; }
 }
 
 .advent-table-garland {
@@ -202,6 +252,57 @@ body.page-advent-table {
   font-family: cursive;
 }
 
+.advent-table-window-button {
+  position: absolute;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.advent-table-window-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.advent-table-greeting {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: min(72vw, 42rem);
+  height: auto;
+  overflow: visible;
+  font: italic 700 84px/1 "Snell Roundhand", "Apple Chancery", "Segoe Script", Georgia, serif;
+  transform: translate(-50%, -48%);
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+  pointer-events: none;
+}
+
+.advent-table-greeting-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.advent-table-greeting.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advent-table-greeting {
+    transition: none;
+  }
+}
+
 .advent-table-envelope {
   position: absolute;
   top: 81.5%;
@@ -209,13 +310,10 @@ body.page-advent-table {
   width: 8.67%;
   height: 8%;
   border-radius: .2rem;
+  background-image: none;
+  transition: none;
   cursor: pointer;
-  list-style: none;
   transform: rotate(8deg);
-}
-
-.advent-table-envelope::-webkit-details-marker {
-  display: none;
 }
 
 .advent-table-envelope:focus-visible {
@@ -223,24 +321,13 @@ body.page-advent-table {
   outline-offset: 3px;
 }
 
-.advent-table-post {
-  position: absolute;
-  inset: 13% 8% auto;
-  max-width: 36rem;
-  max-height: 62%;
-  margin: 0 auto;
-  box-sizing: border-box;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: clamp(.75rem, 3vw, 2rem);
-  border: 1px solid currentColor;
-  background: var(--bg-color);
-  overflow-wrap: anywhere;
-}
-
 @media (max-width: 599px) {
   .page-advent-table > main {
     margin-inline: -.65rem;
+  }
+
+  .advent-table-heading {
+    margin-inline: 1.025rem;
   }
 
   .advent-table {
@@ -271,6 +358,10 @@ body.page-advent-table {
 
   .advent-table-house {
     scale: 1 .57;
+  }
+
+  .advent-table-greeting {
+    transform: translate(-50%, -69%);
   }
 
   .advent-table-cookie-plate {

@@ -3,27 +3,68 @@ layout: default
 ---
 <link rel="stylesheet" href="{{ '/assets/css/advent-table.css' | relative_url }}">
 
+{% if page.post_kicker %}
+<h1 class="advent-table-heading catalogue-intro-line">{{ page.post_kicker | escape }}</h1>
+{% endif %}
+
 <section class="advent-table" aria-label="Advent Day 11">
   {% include advent-table.svg %}
-  <details class="advent-table-letter">
-    <summary class="advent-table-envelope" aria-label="Open the Day 11 envelope">
-    </summary>
-    <article class="advent-table-post" tabindex="0" aria-labelledby="advent-table-post-title">
-      <h1 id="advent-table-post-title">{{ page.title | escape }}</h1>
-      {{ content }}
-    </article>
-  </details>
+  <svg class="advent-table-greeting" viewBox="0 0 640 184" aria-hidden="true">
+    <defs>
+      <path id="day11-greeting-arch" d="M25 161Q320 1 615 161"/>
+      <text id="day11-greeting-lettering" text-anchor="middle">
+        <textPath href="#day11-greeting-arch" startOffset="50%" textLength="535" lengthAdjust="spacingAndGlyphs">dearest santa</textPath>
+      </text>
+      <linearGradient id="day11-greeting-satin" x2=".18" y2="1">
+        <stop stop-color="var(--advent-table-rose)"/>
+        <stop offset=".27" stop-color="var(--advent-table-cream)"/>
+        <stop offset=".67" stop-color="var(--advent-table-cream)"/>
+        <stop offset="1" stop-color="var(--advent-table-rose)"/>
+      </linearGradient>
+      <pattern id="day11-greeting-hatching" width="38" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+        <path d="M0 4h15M0 7h12M0 10h9M0 13h5" fill="none" stroke="var(--advent-table-red)" stroke-width=".85" opacity=".5"/>
+        <path d="M19 19h16m-13 3h10" fill="none" stroke="var(--advent-table-cream)" stroke-width="1.25"/>
+      </pattern>
+    </defs>
+    <use href="#day11-greeting-lettering" transform="translate(4 5)" fill="var(--advent-table-red)" stroke="var(--advent-table-red)" stroke-width="1.8"/>
+    <use href="#day11-greeting-lettering" fill="url(#day11-greeting-satin)" stroke="var(--advent-table-red)" stroke-width="1.4" paint-order="stroke fill"/>
+    <use href="#day11-greeting-lettering" fill="url(#day11-greeting-hatching)" stroke="none"/>
+  </svg>
+  <p class="advent-table-greeting-status" role="status"></p>
+  <button class="advent-table-window-button" type="button" aria-label="Reveal a greeting in the round window" hidden></button>
+  <a class="advent-table-envelope" href="{{ page.advent_letter_url | relative_url }}" aria-label="Read the Day 11 letter"></a>
 </section>
 
 <script>
   const tableDrawing = document.querySelector('.advent-table-drawing');
   const phoneTable = window.matchMedia('(max-width: 599px)');
+  const roundWindow = tableDrawing.querySelector('#day11-round-window');
+  const windowButton = document.querySelector('.advent-table-window-button');
+  const greeting = document.querySelector('.advent-table-greeting');
+  const greetingStatus = document.querySelector('.advent-table-greeting-status');
+
+  function positionWindowButton() {
+    const scene = tableDrawing.parentElement.getBoundingClientRect();
+    const windowBounds = roundWindow.getBoundingClientRect();
+    windowButton.style.left = `${windowBounds.left - scene.left + windowBounds.width / 2}px`;
+    windowButton.style.top = `${windowBounds.top - scene.top + windowBounds.height / 2}px`;
+    windowButton.style.width = `${windowBounds.width}px`;
+    windowButton.style.height = `${windowBounds.height}px`;
+    windowButton.hidden = false;
+  }
+
+  windowButton.addEventListener('click', () => {
+    greetingStatus.textContent = 'dearest santa';
+    greeting.classList.add('is-visible');
+  });
 
   function setTableView() {
     tableDrawing.setAttribute('viewBox', phoneTable.matches ? '-120 40 960 500' : '-180 -104 1080 621');
     tableDrawing.setAttribute('preserveAspectRatio', phoneTable.matches ? 'none' : 'xMidYMid meet');
+    positionWindowButton();
   }
 
   setTableView();
+  new ResizeObserver(positionWindowButton).observe(tableDrawing);
   phoneTable.addEventListener('change', setTableView);
 </script>

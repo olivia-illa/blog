@@ -85,8 +85,19 @@
       <path class="advent-table-bow" d="M-5-4Q0-7 5-4l1 7Q0 7-5 3z"/>
       <path class="advent-table-bow-fold" d="M-22-8q8-1 16 7m12 0q7-6 16-6M-9 9l-4 8m23-8 6 8" stroke-width=".8"/>
     </g>
+    <radialGradient id="day11-window-light">
+      <stop offset=".23" stop-color="#ffe8a1" stop-opacity=".96"/>
+      <stop offset=".61" stop-color="#ffd05c" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ffd05c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="day11-chimney-smoke" x1="0" y1="1" x2=".55" y2="0">
+      <stop stop-color="var(--advent-table-cream)" stop-opacity=".7"/>
+      <stop offset=".62" stop-color="var(--advent-table-cream)" stop-opacity=".35"/>
+      <stop offset="1" stop-color="var(--advent-table-rose)" stop-opacity=".06"/>
+    </linearGradient>
     <g id="day11-window" class="advent-table-icing-line">
-      <path stroke-width="2.15" d="M-10 21q-2 0-2-3V-3q0-13 12-15 12 1 12 15v21q0 3-3 3-9 1-19 0z"/>
+      <ellipse class="advent-table-window-halo" cy="2" rx="33" ry="36" fill="url(#day11-window-light)" stroke="none"/>
+      <path class="advent-table-window-pane" stroke-width="2.15" d="M-10 21q-2 0-2-3V-3q0-13 12-15 12 1 12 15v21q0 3-3 3-9 1-19 0z"/>
       <path stroke-width="1.75" d="M0-14q-1 14 0 30m-8-15q8 1 16-1"/>
       <path stroke-width="1.35" d="M-10 22q2 7 5 1 2 6 5 0 2 6 5 0 2 6 5-1M-12 15q-7-3 0-7-7-3 0-7m24 0q7 4 0 7 7 4 0 7"/>
       <path stroke-width="2.2" d="M-15 16h0m0-7h0m0-7h0m0-7h0m2-6h0m4-5h0m6-4h0m6 0h0m6 4h0m4 5h0m2 6h0m0 7h0m0 7h0m0 7h0"/>
@@ -154,6 +165,10 @@
       <!-- The back of the evergreen garland disappears behind the stand. -->
       <g class="advent-table-garland" stroke-width="1.35">
         <path d="M223 281q-6-36 45-50 60-18 122 0 35 9 43 35"/>
+        <path d="M67 267q-20-3-40-18m88 19q-9-8-15-24"/>
+        <use href="#day11-sprig" transform="translate(63 267) rotate(-146) scale(.86)"/>
+        <use href="#day11-sprig" transform="translate(51 263) rotate(-121) scale(.66)"/>
+        <use href="#day11-sprig" transform="translate(110 266) rotate(-98) scale(.61)"/>
         <use href="#day11-sprig" transform="translate(224 269) rotate(-29) scale(.75)"/>
         <use href="#day11-sprig" transform="translate(229 247) rotate(-62) scale(.64)"/>
         <use href="#day11-sprig" transform="translate(256 234) rotate(12) scale(.76)"/>
@@ -164,6 +179,8 @@
         <use href="#day11-sprig" transform="translate(460 249) rotate(-45) scale(.89)"/>
         <use href="#day11-sprig" transform="translate(463 250) rotate(-31) scale(.79)"/>
         <use href="#day11-sprig" transform="translate(464 252) rotate(-22) scale(.61)"/>
+        <use href="#day11-sprig" transform="translate(466 249) rotate(-72) scale(.84)"/>
+        <use href="#day11-sprig" transform="translate(469 251) rotate(-39) scale(.78)"/>
       </g>
 
       <!-- Gingerbread house and footed stand -->
@@ -197,6 +214,10 @@
             </g>
             <path class="advent-table-icing-fill" d="M325 72q4-6 13-5 8-6 16-4 7-5 17-3 8-6 18-4 8-6 17-4 8-6 18-4 8-2 11 4 5 6 0 10-4 3-9 1-4 7-11 4-6 7-14 3-5 6-12 2-6 7-14 3-8 5-15 1-8 7-16 3-8 5-15 0-5-3-4-7z"/>
             <path d="M339 73q5 0 9-4m21-2q5-1 9-4m17-1q5-1 9-4m15-1 7-4" stroke-width=".85"/>
+            <g class="advent-table-chimney-smoke" fill="url(#day11-chimney-smoke)" stroke="none">
+              <path d="M416 47c-5-7 1-13 7-17 8-6 12-10 6-16-4-4-4-8-1-12 4-5 14-6 20-13 5-6 4-13-3-21 11 5 17 14 11 22-5 8-17 9-19 15-2 5 7 8 7 15 0 6-5 10-13 14-7 4-9 8-8 12z"/>
+              <path opacity=".5" d="M408 35q-3-8 5-14 7-5 7-11 5 6-1 12-8 7-11 13z"/>
+            </g>
             <path class="advent-table-gingerbread" d="M401 69V53l16-9 19 6 1 43-17 5-19-11z"/>
             <path class="advent-table-icing-fill" d="m400 53 16-10 20 6 2 6q-3 5-7 3-1 8-5 7-4-1-4-7-5 2-8-1-3 5-6 2-2-2-2-4-5 2-6-2z"/>
             <path d="m420 61 1 36m-14-32 1 13m25-12 1 17" stroke-width="1.1"/>
@@ -225,7 +246,8 @@
             <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(350 174) rotate(17) scale(.72)"/>
             <use href="#day11-house-peppermint" style="--advent-table-peppermint-accent: var(--advent-table-ink)" transform="translate(284 200) rotate(-18) scale(.62)"/>
             <use href="#day11-house-peppermint" transform="translate(347 199) rotate(12) scale(.65)"/>
-            <circle class="advent-table-icing-line" cx="315" cy="207" r="17" stroke-width="2"/>
+            <circle class="advent-table-window-halo" cx="315" cy="207" r="38" fill="url(#day11-window-light)" stroke="none"/>
+            <circle id="day11-round-window" class="advent-table-window-pane advent-table-icing-line" cx="315" cy="207" r="17" stroke-width="2"/>
             <path class="advent-table-icing-line" d="M315 186a21 21 0 0 1 0 42 21 21 0 0 1 0-42z" stroke-width="1.7" stroke-dasharray=".1 5.1"/>
             <path class="advent-table-icing-line" d="M315 193q-1 12 0 28m-13-14q13 1 26-1" stroke-width="2"/>
             <!-- Piped royal icing where the gingerbread panels join. -->
@@ -282,6 +304,7 @@
         <g id="day11-taper">
           <path fill="var(--advent-table-rose)" d="M-3.3-94q3-2 6.2-.1L4.3 0q-4.5 2-8.8 0z"/>
           <path d="M-2-92q0 8 1.7 8 1.8 0 2-5m-3.4 11-.4 57M0-95l.4-5" stroke-width=".75"/>
+          <ellipse class="advent-table-candle-halo" cx="0" cy="-109" rx="23" ry="26" fill="url(#day11-window-light)" stroke="none"/>
           <g class="advent-table-flame-flicker">
             <path stroke="var(--advent-table-rose)" stroke-width="1" opacity=".75" d="M-9-108q-2-8 3-12m12 0q5 4 4 10"/>
             <path class="advent-table-candle-flame" d="M0-100q-7-1-5.3-7.4 1.2-4.3 5.9-11.4 1 6 4 10.1Q8-101 0-100z"/>
@@ -362,7 +385,7 @@
       <use href="#day11-garland-bow" transform="translate(296 322) rotate(11) scale(.68)"/>
       <use href="#day11-garland-bow" transform="translate(400 304) rotate(-26) scale(.61)"/>
       <!-- Continuous paper chain, with the front edge of every other strip over its neighbor. -->
-      <g transform="translate(30 33)" stroke-width="1.25">
+      <g transform="translate(29 23)" stroke-width="1.25">
         <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-red)" transform="translate(587 241) rotate(11) scale(.87)"/>
         <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-rose)" transform="translate(632 253) rotate(13) scale(.88)"/>
         <use href="#day11-paper-loop" style="--advent-table-loop: var(--advent-table-ink)" transform="translate(668 277) rotate(24) scale(.87)"/>
@@ -758,12 +781,12 @@
       <g transform="translate(452 289) rotate(-6) skewX(-17) scale(1.43 .99)" stroke-width="1.05">
         <path fill="var(--advent-table-brown)" stroke-width="1.2" d="M0 3 65 0l8 10-1 42-66 3-7-14z"/>
         <path class="advent-table-paper" d="M0 3 65 0l1 35-67 3z"/>
-        <path d="M66 38l6 14m-8-9-11 2M3 7l8-1-7 5m56 17-1 4-7 1" stroke-width=".7"/>
-        <path fill="var(--advent-table-cream)" stroke="var(--advent-table-red)" stroke-width=".65" d="m6 8 12-1v9l-12 1z"/>
-        <path class="advent-table-garland" stroke-width=".7" d="m9 13 3-4 3 4h-2v2h-2v-2z"/>
+        <path d="M66 38l6 14m-8-9-11 2m7-15-1 4-7 1" stroke-width=".7"/>
+        <path class="advent-table-paper" d="M5 7h17l5 4-4 6H5z" stroke-width=".75"/>
+        <circle cx="23.5" cy="11.8" r=".9" fill="var(--advent-table-red)" stroke="none"/>
+        <text class="advent-table-airmail-address" x="13.9" y="13.8" font-size="5" text-anchor="middle" textLength="15.5" lengthAdjust="spacingAndGlyphs">miss you</text>
+        <path class="advent-table-red-line" d="M24 12q7 1 7 8" stroke-width=".8"/>
         <use href="#day11-sprig" class="advent-table-garland" transform="translate(32 19) rotate(-28) scale(.34)"/>
-        <path class="advent-table-paper" d="m42 20 14 1-1 11-14-1-3-6z" stroke-width=".75"/>
-        <text class="advent-table-airmail-address" x="48.3" y="28.8" font-size="3.9" text-anchor="middle" textLength="12.5" lengthAdjust="spacingAndGlyphs">miss you</text>
         <path class="advent-table-red-line" stroke-width="1.6" d="M0 21q31 0 65-3l7 6M31 2q-2 17 0 37l6 14m-4-24q-13-11-14-5-1 6 14 5 12-12 16-8 3 5-16 8-3 7-10 10m10-10q6 6 9 6"/>
         <circle class="advent-table-red-candy" cx="31" cy="20" r="1.7"/>
       </g>
