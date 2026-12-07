@@ -10,9 +10,9 @@ Here's a recipe if you've also been exclusively baking banana breads for the pas
 
 **coffee cake + banana bread = coffee banana cake!**
 
-A typical coffee cake doesn't have coffee in it, but is meant to be had with (black) coffee, which explains the extra touch of sweetness in the ribbon and crumble. I've made Claire Saffitz's [Coffee Coffee Cake](https://www.youtube.com/watch?v=HE1RqKSa1z8) a couple of times now, and found a way to combine it with [banana bread](https://oliviailla.blog/2026/07/06/Banana-Bread-Recipe-with-a-Story.html) while keeping roughly the same amount of sweetness.
+A typical coffee cake doesn't have coffee in it, but is meant to be had with (black) coffee, which explains the extra touch of sweetness in the ribbon and crumble. I've made Claire Saffitz's [Coffee Coffee Cake](https://www.youtube.com/watch?v=HE1RqKSa1z8) a couple of times, and figured to combine it with a [banana bread](https://oliviailla.blog/2026/07/06/Banana-Bread-Recipe-with-a-Story.html) while keeping roughly the same amount of sweetness.
 
-I baked it at 175°C in an 18 cm round cake tin. Feel free to use a square pan.
+I baked it at 175°C in an 18 cm round cake tin, but feel free to use a square pan.
 
 
 
