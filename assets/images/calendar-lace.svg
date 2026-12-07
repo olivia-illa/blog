@@ -1,42 +1,80 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
   <defs>
-    <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse">
-      <path d="M0 6 6 0 12 6 6 12Z" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".65"/>
+    <pattern id="mesh" width="8" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 3 2 0h4l2 3-2 3H2Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".45"/>
     </pattern>
-    <pattern id="threads" width="3" height="3" patternUnits="userSpaceOnUse">
-      <path d="M0 1.5h3M1.5 0v3" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width=".55"/>
-    </pattern>
-    <path id="petal" d="M0-13C-7-23-23-36-16-48c3-5 8-4 11-10 6-9 17-3 17 4 12 1 15 11 9 18C14-27 5-22 0-13Z"/>
-    <path id="leaf" d="M0 0C5-21 19-31 44-29 38-12 24 6 0 0Z"/>
-    <g id="flower">
-      <g fill="url(#threads)" stroke="#fff" stroke-width="1.4" stroke-linejoin="round">
-        <use href="#petal"/>
-        <use href="#petal" transform="rotate(60)"/>
-        <use href="#petal" transform="rotate(120)"/>
-        <use href="#petal" transform="rotate(180)"/>
-        <use href="#petal" transform="rotate(240)"/>
-        <use href="#petal" transform="rotate(300)"/>
+    <pattern id="stitches" width="8" height="6" patternUnits="userSpaceOnUse">
+      <g fill="#fff">
+        <ellipse cx="1" cy="1" rx=".83" ry=".55"/>
+        <ellipse cx="3" cy="1" rx=".67" ry=".58"/>
+        <ellipse cx="5" cy="1" rx=".86" ry=".54"/>
+        <ellipse cx="7" cy="1" rx=".72" ry=".6"/>
+        <ellipse cx="1" cy="3" rx=".7" ry=".6"/>
+        <ellipse cx="3" cy="3" rx=".86" ry=".54"/>
+        <ellipse cx="5" cy="3" rx=".73" ry=".6"/>
+        <ellipse cx="7" cy="3" rx=".87" ry=".55"/>
+        <ellipse cx="1" cy="5" rx=".87" ry=".54"/>
+        <ellipse cx="3" cy="5" rx=".72" ry=".6"/>
+        <ellipse cx="5" cy="5" rx=".8" ry=".55"/>
+        <ellipse cx="7" cy="5" rx=".71" ry=".57"/>
       </g>
-      <circle r="13" fill="url(#threads)" stroke="#fff" stroke-width="2" stroke-dasharray="1 2"/>
-      <circle r="7" fill="none" stroke="#fff" stroke-width=".85"/>
+    </pattern>
+    <linearGradient id="silk" x2=".55" y2="1">
+      <stop stop-color="#fff" stop-opacity=".31"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".86"/>
+      <stop offset=".72" stop-color="#fff" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".72"/>
+    </linearGradient>
+    <mask id="stitched-cloth" x="0" y="0" width="480" height="300" maskUnits="userSpaceOnUse">
+      <rect width="480" height="300" fill="url(#stitches)"/>
+    </mask>
+    <g id="petal">
+      <path d="M0-7C-4-18-23-24-25-40c-2-10 5-19 10-17 3-9 13-12 18-7 7-6 16-1 17 5 10-1 16 9 11 20C26-26 8-20 0-7Z" fill="url(#silk)" stroke="#fff" stroke-opacity=".65" stroke-width="1.6"/>
+      <path d="M0-12c-1-17-10-24-15-36M2-16c3-14 13-21 17-34M-6-24c-7-8-12-10-14-18M6-23c5-7 13-8 17-16" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="1.4"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0Q3-11 10-15l-1-4 7-2 2-5 8 1 4-4 14-1-6 11-5 2-1 6-7 1-4 5Q9 1 0 0Z" fill="url(#silk)" stroke="#fff" stroke-opacity=".66"/>
+      <path d="M1-1 36-24M13-9l1-8m5 4 8 1m-1-6 2-6" fill="none" stroke="#fff" stroke-opacity=".74" stroke-width="1.3"/>
+    </g>
+    <g id="flower">
+      <g>
+        <use href="#petal"/>
+        <use href="#petal" transform="rotate(59) scale(.88 1.04)"/>
+        <use href="#petal" transform="rotate(121) scale(1.04 .83)"/>
+        <use href="#petal" transform="rotate(178) scale(.83 1.09)"/>
+        <use href="#petal" transform="rotate(236) scale(.9 .87)"/>
+        <use href="#petal" transform="rotate(299) scale(.86 .96)"/>
+      </g>
+      <ellipse rx="11" ry="8" transform="rotate(-20)" fill="#fff" fill-opacity=".86"/>
+      <path d="M-6 1q-6-7-10-9m13 6-3-13m7 12 4-11m0 14 12-6m-12 9 11 4" fill="none" stroke="#fff" stroke-width="1.6"/>
     </g>
     <g id="sprig">
-      <path d="M0 106C35 85 49 54 53 19C55 8 59-1 66-9" fill="none" stroke="#fff" stroke-width="1.8"/>
-      <g fill="url(#threads)" stroke="#fff" stroke-width="1.15">
+      <path d="M0 106C35 85 49 54 53 19C55 8 59-1 66-9M38 69C30 58 22 54 13 49" fill="none" stroke="#fff" stroke-width="2.3"/>
+      <path d="M13 49C-2 50-8 38-3 29 8 27 18 36 13 49Z" fill="url(#silk)" stroke="#fff" stroke-opacity=".72"/>
+      <g>
         <use href="#leaf" transform="translate(38 72) rotate(10)"/>
         <use href="#leaf" transform="translate(48 48) rotate(-100)"/>
         <use href="#leaf" transform="translate(53 27) rotate(-12) scale(.8)"/>
       </g>
       <use href="#flower" transform="translate(70 -25) rotate(-12)"/>
     </g>
+    <g id="floral-repeat">
+      <use href="#sprig" transform="translate(100 97) rotate(-18) scale(1.35)"/>
+      <use href="#sprig" transform="translate(417 159) rotate(110) scale(1.1)"/>
+      <use href="#sprig" transform="translate(0 245) rotate(48) scale(.85)"/>
+      <use href="#sprig" transform="translate(267 12) rotate(-49) scale(.8)"/>
+    </g>
   </defs>
   <path d="M0 0h480v300H0z" fill="url(#mesh)"/>
-  <g opacity=".7">
-    <use href="#sprig" transform="translate(100 97) rotate(-18) scale(1.35)"/>
-    <use href="#sprig" transform="translate(417 159) rotate(110) scale(1.1)"/>
-    <use href="#sprig" transform="translate(0 245) rotate(48) scale(.85)"/>
-    <use href="#sprig" transform="translate(480 245) rotate(48) scale(.85)"/>
-    <use href="#sprig" transform="translate(267 312) rotate(-49) scale(.8)"/>
-    <use href="#sprig" transform="translate(267 12) rotate(-49) scale(.8)"/>
+  <g mask="url(#stitched-cloth)" opacity=".83">
+    <use href="#floral-repeat"/>
+    <use href="#floral-repeat" x="-480" y="-300"/>
+    <use href="#floral-repeat" y="-300"/>
+    <use href="#floral-repeat" x="480" y="-300"/>
+    <use href="#floral-repeat" x="-480"/>
+    <use href="#floral-repeat" x="480"/>
+    <use href="#floral-repeat" x="-480" y="300"/>
+    <use href="#floral-repeat" y="300"/>
+    <use href="#floral-repeat" x="480" y="300"/>
   </g>
 </svg>
