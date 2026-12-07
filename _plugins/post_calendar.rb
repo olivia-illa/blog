@@ -6,10 +6,23 @@ module Jekyll
     priority :low
 
     def generate(site)
+      blogmas_posts = Array(site.collections["2026_advent"]&.docs).select do |post|
+        post.data["advent_released"] && !post.data["advent_companion"] &&
+          Array(post.data["tags"]).include?("blogmas'26") && site.publisher.publish?(post)
+      end
+      posts = site.posts.docs + blogmas_posts
+
+      tag_page = site.pages.find { |page| page.path == "tag.html" }
+      if tag_page && !blogmas_posts.empty?
+        tag = "blogmas'26"
+        entries = site.tags.fetch(tag, []) + blogmas_posts
+        tag_page.data["archive_tags"] = site.tags.merge(tag => entries.sort_by { |post| [post.date, post.relative_path] }.reverse)
+      end
+
       template = site.pages.find { |page| page.path == "dates.html" }
       return unless template
 
-      months = site.posts.docs.group_by { |post| post.date.getlocal("+08:00").strftime("%Y-%m") }
+      months = posts.group_by { |post| post.date.getlocal("+08:00").strftime("%Y-%m") }
       keys = months.keys.sort
       return if keys.empty?
 

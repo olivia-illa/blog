@@ -46,7 +46,8 @@ Jekyll::Hooks.register :site, :post_read do |site|
     if entry.data["advent_release_at_post_time"] && entry.date > local_time
       delayed_windows[calendar_date] = entry.date.getlocal("+08:00").strftime("%H:%M")
     end
-    Jekyll.env == "production" &&
-      (Date.iso8601(calendar_date) > released_through || delayed_windows.key?(calendar_date))
+    locked = Date.iso8601(calendar_date) > released_through || delayed_windows.key?(calendar_date)
+    entry.data["advent_released"] = !locked
+    Jekyll.env == "production" && locked
   end
 end

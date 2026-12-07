@@ -9,7 +9,7 @@ body_class: page-compact page-tags
 <section class="tag-cabinet" aria-label="Blog tag folders">
   <div class="drawer-track" id="tag-drawer-folders">
   <div class="folder-stack">
-    {% assign sorted_tags = site.tags | sort %}
+    {% assign sorted_tags = page.archive_tags | default: site.tags | sort %}
     {% for tag in sorted_tags %}
     {% assign tab_column = forloop.index0 | modulo: 3 %}
     <details class="tag-folder" data-tag="{{ tag[0] | escape }}" style="--tab-column: {{ tab_column }}; --folder-order: {{ forloop.index }};">
