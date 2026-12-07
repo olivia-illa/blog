@@ -5,7 +5,7 @@ date: 2026-11-29 22:12:00 +0800
 tags: [weeknotes]
 ---
 
-### COOKING / EATING
+## COOKING & EATING
 
 - Made phat kaphrao with diced carrots and onions.
 - d made [Schinken-Rahm-Spätzle](https://www.gutekueche.at/schinken-rahm-spatzle-rezept-46678). “The brown ones completely changed the flavor.” Note to self: stick to button mushrooms.
@@ -18,7 +18,7 @@ tags: [weeknotes]
 - My cousin treated everyone to 新葡苑[¹](#fn1) Best dim sum and Shanghainese food I’ve had this year.
 - Dad cooked spicy boiled fish, ribeye stir-fried with celery, and gambas al ajillo, all in a single meal. I guess we eat pretty well.
 
-### HAPPENINGS
+## HAPPENINGS
 
 - Jensen was reinstated, and stocks surged briefly before falling again. I only got coins left at this point.
 - The bullet-hole-filled wall was finally patched up, though I haven’t been hosting as much as I once did.
@@ -30,14 +30,14 @@ tags: [weeknotes]
 - Watched the election results with my parents at home (sigh), with Dad enjoying *seeds* on the side, while d did the same 144 miles away, sipping on his free glass of whisky.
 - Vanity Fair posted a hit piece on Taylor, or was it Taylor herself (?) Is this in preparation for *Reputation* TV, a fabricated crises? The delulu-ness of the subreddit is not for every swifties; read [MASTERMIND](https://www.reddit.com/r/MaylorSwift/comments/1y52xrs/mastermind_2006_vs_2026_cardigans_i_knew_you_i/).
 
-### EDITING
+## EDITING
 
 - Designed Blogmas post templates and animations.
 - Prompted a pet fish [mood](https://oliviailla.blog/mood/) indicator.
 - Added a full-close drawer animation to the [tags](https://oliviailla.blog/tag/).
 - Modified the cake wobble effect.
 
-### REPLACING (MYSELF)
+## REPLACING (MYSELF)
 
 - Fed the consultants’ revisions to Q, reviewed the wording edits, and posted them right back to the live sheets, where none of them are live.
 - The girls are OOO this week (with no explanation).
@@ -45,7 +45,7 @@ tags: [weeknotes]
 - Planning to set up agent triggers and create SQL queries so I can reduce myself to Q’s meat proxy of fetching tables it doesn’t have access to (yet) upon a notification. I receive commands now.
 - Q is drafting my performance review by going through timestamps, emails, sheets, messages, and n_ai. I praise myself for making sure to share, type, record practically everything.
 
-### CONSUMING
+## CONSUMING
 
 - [How Ethan Klein Took Power: The Fall of H3H3 Productions](https://www.youtube.com/watch?v=Etu1vxaKXNs&t=2942s): ngl Klein 11 saga scratches my slump itch. This one analyzes the H3 evolution and Ethan being a hypocrite to youtubers using racial slurs. Looking forward to part 2: Frenemies.
 - [7 Months Later I Finally Understand The Drama](https://www.youtube.com/watch?v=kn32x3gLyqs): life is a show. *The Drama (2026)* illustrates that idea in different social settings, including the most performative ones as a couple. Great analysis, opened my eyes.
@@ -57,7 +57,7 @@ tags: [weeknotes]
 
 <div class="botanical-divider">𖡼.𖤣𖥧𖡼.𖤣𖥧</div>
 
-### Footnotes
+## Footnotes
 
 <ol class="footnotes-list">
   <li id="fn1" data-number="¹">“I wouldn’t typically pick this place unless it was for business,” said Dad.</li>
