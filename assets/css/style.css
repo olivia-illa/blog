@@ -30,6 +30,12 @@ body.page-dates { width: 100%; max-width: none; }
 .page-dates .calendar-table th { padding: 0 0 .8rem; }
 .page-dates .calendar-table th .stitch-text { width: 3.2rem; margin: auto; }
 .page-dates .calendar-table td { position: relative; min-height: 110px; min-width: 0; padding: .7rem; }
+.page-dates .calendar-table td:not(.calendar-empty) {
+  background-color: var(--bg-color);
+  background-image: url("../images/calendar-fabric.png");
+  background-size: 375px auto;
+  background-blend-mode: soft-light;
+}
 .page-dates .calendar-table tbody::before,
 .page-dates .calendar-table tbody::after,
 .page-dates .calendar-table td::before,
