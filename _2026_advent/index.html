@@ -21,6 +21,9 @@ body_class: page-advent
   </h1>
   <svg class="advent-house" viewBox="0 20 480 630" role="group" aria-label="Snowy townhouse with 24 numbered windows and doors">
     <defs>
+      <pattern id="advent-window-wallpaper" patternUnits="userSpaceOnUse" viewBox="0 0 600 900">
+        <image href="{{ '/assets/images/advent-wallpaper.png' | relative_url }}" width="600" height="900"/>
+      </pattern>
       <pattern id="advent-hatching" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
         <path d="M1 0V5" stroke="currentColor" opacity=".45"/>
       </pattern>
@@ -737,6 +740,7 @@ body_class: page-advent
           <use class="advent-window-casing" href="#{{ shape }}"/>
           <use class="advent-leaf-frame{% if position >= 20 %} advent-shop-frame{% endif %}" href="#{{ shape }}"/>
           <use class="advent-recess" href="#{{ shape }}-glass"/>
+          <use class="advent-recess-wallpaper" href="#{{ shape }}-glass" aria-hidden="true"/>
           {% capture leaf %}
             <use class="advent-lit-panes" href="#{{ shape }}-glass"/>
             <use class="advent-festive-panes" href="#{{ shape }}-glass" fill="url(#advent-festive-{{ festive_light }})"/>

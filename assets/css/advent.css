@@ -1,6 +1,13 @@
 body.page-advent > main {
+  --advent-wallpaper-opacity: 10%;
+  --advent-wallpaper-wash: color-mix(in srgb, var(--bg-color) calc(100% - var(--advent-wallpaper-opacity)), transparent);
   display: flex;
   flex-direction: column;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  background:
+    linear-gradient(var(--advent-wallpaper-wash), var(--advent-wallpaper-wash)),
+    url("../images/advent-wallpaper.png") center top / clamp(18rem, 38vw, 28rem) auto repeat;
 }
 
 .advent-calendar {
@@ -126,6 +133,7 @@ body.page-advent > main {
 .advent-paper { fill: var(--bg-color); }
 .advent-wash { fill: color-mix(in srgb, var(--text-color) 9%, var(--bg-color)); }
 .advent-recess { fill: var(--bg-color); }
+.advent-recess-wallpaper { opacity: var(--advent-wallpaper-opacity); stroke: none; pointer-events: none; }
 .advent-door:not(.advent-locked) { cursor: pointer; }
 .advent-door:focus { outline: none; }
 .advent-window-casing {
@@ -248,7 +256,7 @@ body.page-advent > main {
   .advent-intro-line {
     position: absolute;
     inset-block-start: 0;
-    inset-inline-start: 0;
+    inset-inline-start: 1rem;
   }
 
   .advent-quote {
@@ -277,6 +285,7 @@ body.page-advent > main {
 
 body.page-advent > header > nav::after,
 body.page-advent > footer::before {
+  z-index: 2;
   height: 13px;
   border: 0;
   pointer-events: none;

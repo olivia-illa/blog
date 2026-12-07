@@ -40,6 +40,42 @@ window.addEventListener("pageshow", () => {
   });
 });
 
+// Each opening samples the page wallpaper at its actual position on the wall.
+const adventWallpaper = document.getElementById("advent-window-wallpaper");
+if (adventWallpaper) {
+  const house = adventWallpaper.ownerSVGElement;
+  const main = house.closest("main");
+  const { width, height } = adventWallpaper.viewBox.baseVal;
+  const openings = Array.from(house.querySelectorAll(".advent-recess-wallpaper"), (opening, index) => {
+    const pattern = adventWallpaper.cloneNode(false);
+    pattern.id = `advent-window-wallpaper-${index}`;
+    pattern.setAttribute("href", "#advent-window-wallpaper");
+    adventWallpaper.after(pattern);
+    opening.setAttribute("fill", `url(#${pattern.id})`);
+    return { opening, pattern };
+  });
+
+  function alignAdventWallpaper() {
+    const tileWidth = parseFloat(getComputedStyle(main).backgroundSize.split(",").at(-1));
+    const bounds = main.getBoundingClientRect();
+    const left = bounds.left + (bounds.width - tileWidth) / 2;
+    for (const { opening, pattern } of openings) {
+      const screen = opening.getScreenCTM();
+      if (!screen || !tileWidth) continue;
+      const alignment = screen.inverse().translate(left, bounds.top);
+      pattern.setAttribute("width", tileWidth);
+      pattern.setAttribute("height", tileWidth * height / width);
+      const { a, b, c, d, e, f } = alignment;
+      pattern.setAttribute("patternTransform", `matrix(${a} ${b} ${c} ${d} ${e} ${f})`);
+    }
+  }
+
+  const wallpaperResize = new ResizeObserver(alignAdventWallpaper);
+  wallpaperResize.observe(main);
+  wallpaperResize.observe(house);
+  alignAdventWallpaper();
+}
+
 const adventSnowflakes = document.querySelectorAll(".advent-snowfall circle");
 const adventReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const adventRibbonDuration = 8900;
