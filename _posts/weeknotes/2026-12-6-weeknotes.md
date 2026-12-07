@@ -41,6 +41,13 @@ tags: [weeknotes]
 - I’m merging two separate sheets that fetches daily address balances, basically eliminating the front end engineer who designed the internal site. I don't even need to be Q's meat proxy anymore. It just triggers it at a recurring time.
 - Emo reports are practically fully automated too. I’m still the meat proxy between the data source and the agents.
 
+## EDITING
+- Keeping up with blogmas. *I am surprised I have enough Christmas subjects to ramble about.*
+- Created another animated page for the advent date.
+- Made the windows stay open once the day has passed.
+- The pie tallies the number of pies when hovered over.
+
+
 
 ## Consuming
 
