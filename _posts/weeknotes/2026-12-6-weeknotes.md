@@ -42,7 +42,7 @@ tags: [weeknotes]
 - Emo reports are practically fully automated too. I’m still the meat proxy between the data source and the agents.
 
 ## EDITING
-- Keeping up with blogmas. *I am surprised I have enough Christmas subjects to ramble about.*
+- Keeping up with blogmas. *Surprised I haven't ran out of Christmas subjects to ramble about.*
 - Created another animated page for the advent date.
 - Made the windows stay open once the day has passed.
 - The pie tallies the number of pies when hovered over.
