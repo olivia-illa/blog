@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0 12 6 6 12Z" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".65"/>
+    </pattern>
+    <pattern id="threads" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 1.5h3M1.5 0v3" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width=".55"/>
+    </pattern>
+    <path id="petal" d="M0-13C-7-23-23-36-16-48c3-5 8-4 11-10 6-9 17-3 17 4 12 1 15 11 9 18C14-27 5-22 0-13Z"/>
+    <path id="leaf" d="M0 0C5-21 19-31 44-29 38-12 24 6 0 0Z"/>
+    <g id="flower">
+      <g fill="url(#threads)" stroke="#fff" stroke-width="1.4" stroke-linejoin="round">
+        <use href="#petal"/>
+        <use href="#petal" transform="rotate(60)"/>
+        <use href="#petal" transform="rotate(120)"/>
+        <use href="#petal" transform="rotate(180)"/>
+        <use href="#petal" transform="rotate(240)"/>
+        <use href="#petal" transform="rotate(300)"/>
+      </g>
+      <circle r="13" fill="url(#threads)" stroke="#fff" stroke-width="2" stroke-dasharray="1 2"/>
+      <circle r="7" fill="none" stroke="#fff" stroke-width=".85"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 106C35 85 49 54 53 19C55 8 59-1 66-9" fill="none" stroke="#fff" stroke-width="1.8"/>
+      <g fill="url(#threads)" stroke="#fff" stroke-width="1.15">
+        <use href="#leaf" transform="translate(38 72) rotate(10)"/>
+        <use href="#leaf" transform="translate(48 48) rotate(-100)"/>
+        <use href="#leaf" transform="translate(53 27) rotate(-12) scale(.8)"/>
+      </g>
+      <use href="#flower" transform="translate(70 -25) rotate(-12)"/>
+    </g>
+  </defs>
+  <path d="M0 0h480v300H0z" fill="url(#mesh)"/>
+  <g opacity=".7">
+    <use href="#sprig" transform="translate(100 97) rotate(-18) scale(1.35)"/>
+    <use href="#sprig" transform="translate(417 159) rotate(110) scale(1.1)"/>
+    <use href="#sprig" transform="translate(0 245) rotate(48) scale(.85)"/>
+    <use href="#sprig" transform="translate(480 245) rotate(48) scale(.85)"/>
+    <use href="#sprig" transform="translate(267 312) rotate(-49) scale(.8)"/>
+    <use href="#sprig" transform="translate(267 12) rotate(-49) scale(.8)"/>
+  </g>
+</svg>
