@@ -80,6 +80,8 @@ body.page-dates { width: 100%; max-width: none; }
 .page-dates .calendar-day time { order: 1; }
 .page-dates .calendar-token { position: absolute; right: .5rem; bottom: .4rem; display: inline-flex; color: var(--text-color); transform: rotate(-14deg); }
 .page-dates .calendar-token svg { display: block; width: 2rem; height: 2.5rem; }
+.page-dates .calendar-token-car { transform: rotate(-5deg); }
+.page-dates .calendar-token-car svg { width: 2.75rem; height: auto; }
 .page-dates .calendar-day { --calendar-day-width: 1.65rem; }
 .page-dates .calendar-day .stitch-text { width: var(--calendar-day-width); }
 .page-dates .calendar-posts { list-style: none; margin: 0; padding: 0; }
@@ -137,6 +139,7 @@ body.page-dates { width: 100%; max-width: none; }
   .page-dates .calendar-table td:has(.calendar-token) { padding-bottom: 1rem; min-height: 7.5rem; }
   .page-dates .calendar-token { top: auto; bottom: .7rem; left: .7rem; right: auto; }
   .page-dates .calendar-token svg { width: 1.2rem; height: 1.5rem; }
+  .page-dates .calendar-token-car svg { width: 1.85rem; height: auto; }
 }
 
 /* January 2027 */
