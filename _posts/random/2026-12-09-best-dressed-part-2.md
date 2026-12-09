@@ -1,15 +1,15 @@
 ---
 layout: post
-title: "I am a Shopaholic (Part 2)"
+title: "Thrifting Keywords"
 date: 2026-12-09 01:32:00 +0800
-tags: [about-me]
+tags: [lists]
 ---
 
 Thrifting has gotten more popular in the last few years, and among my friends too. Here are a few brands I look for:
 
 ### 2000s Fashion
 
-(Even the stitching and fonts on the fabric labels had more character back then.)
+The stitching and fonts on the fabric labels had more character than the fast fashion seen now.
 
 - MNG (old Mango)
 - Old Kookaï (the first brand I thrifted obsessively in high school)
@@ -60,18 +60,17 @@ My daily office outfit.
 
 ### Shoes
 
-Most secondhand pairs need repairs, and I’m usually too lazy to get them fixed. So here are ones I'm willing to splurge on.
+While I do love a vintage 2000s dainty heel, I’m often too lazy to have them repaired. Here's a few I'm willing to splurge on new.
 
 - Clarks (red Mary Janes and black loafers)
 - Dr. Martens (Jadon platforms)
 - Tod’s square-toe black loafers
-- Old Marc Jacobs dainty heels
 - On Cloud X series
 - Onitsuka Tiger Mexico 66
 
 ### Bags
 
-I need to switch up my bags more often.
+At this point, I own bags as room decor.
 
 - Coach Boho shoulder bags
 - Old Céline

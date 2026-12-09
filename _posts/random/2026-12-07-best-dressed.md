@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "I am a Shopaholic (Part 1)"
+title: "I am a Shopaholic"
 date: 2026-12-07 00:35:00 +0800
 tags: [about-me]
 ---
@@ -29,7 +29,7 @@ By that time, I was already rotating my wardrobe between summer and winter becau
 Then **Gap** arrived in Asia, first in Tokyo (I think), where I got my first holiday scarf[²](#fn2) and formal dress from the flagship store. When it finally came to my city, I was once again dragging Mom there every weekend, showing her  how much she was saving for the discounted denim dresses, and jackets. I’d accumulated so many cotton pieces—half of them ill-fitting—I began secretly selling them online and thrifting another up-and-coming brand, **Zara**.
 
 
-I adored the green military coat Dad got me at **Zara** on one of his business trips when I was about 12. Their women’s clothes were a bit too revealing and mature for me as a freshman, but it turned me into that saucy girl at uni who posted an *OOTD* every Friday. It was fast fashion at its peak. We’d try on clothes at *Forever 21* and *H&M* after class and blow dumb money on pieces that never lasted more than a year. TBF, thrifting was hard here. You either shopped online or dug through dumpster piles (at flea markets).
+I adored the green military coat Dad got me at **Zara** on one of his business trips when I was about 12. Their women’s clothes were a bit too revealing and mature for me as a freshman, but it turned me into that saucy girl at uni who posted an *OOTD* every Friday. It was fast fashion at its peak. We’d try on clothes at **Forever 21** and **H&M** after class and blow dumb money on pieces that never lasted more than a year. TBF, thrifting was hard here. You either shopped online or dug through dumpster piles (at flea markets).
 
 ### Footnotes
 
