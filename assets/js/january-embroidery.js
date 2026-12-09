@@ -84,6 +84,10 @@
   ];
 
   function drawThread() {
+    if (matchMedia('(max-width: 600px)').matches) {
+      header.classList.remove('calendar-weekdays-threaded');
+      return;
+    }
     const bounds = calendar.getBoundingClientRect();
     if (!bounds.width || labels.length !== strokes.length) return;
 
@@ -132,7 +136,7 @@
   if (!thread || !columnThread) return;
 
   const body = calendar.querySelector('.calendar-table tbody');
-  const labels = [...body.querySelectorAll('.calendar-january-lettering')];
+  const labels = [...body.querySelectorAll('.calendar-day time > .calendar-january-lettering')];
   const cells = labels.map(label => label.closest('td'));
 
   // Each digit is laid from (0, 29) to (25, 29) without lifting the thread.
@@ -150,6 +154,10 @@
   ];
 
   function drawDates() {
+    if (matchMedia('(max-width: 600px)').matches) {
+      body.classList.remove('calendar-dates-threaded');
+      return;
+    }
     const bounds = calendar.getBoundingClientRect();
     if (!bounds.width || !labels.length) return;
 
@@ -174,7 +182,9 @@
       const separateOpeningDate = cell.parentElement === openingWeek && cells[0].cellIndex > 0;
       const startsStrand = separateOpeningDate || cell.cellIndex === 0;
       if (startsStrand) {
-        const lead = Math.min(index === 0 ? 28 : 18, Math.max(2, x - 1));
+        const hasPaperBefore = cell.previousElementSibling?.classList.contains('calendar-empty');
+        const leftLimit = hasPaperBefore ? cellBounds.left - bounds.left + 2 : 1;
+        const lead = Math.min(index === 0 ? 28 : 18, Math.max(0, x - leftLimit));
         const entryY = y + 29 * scale;
         const rise = index % 2 ? -5 : 6;
         path.push(`M${x - lead} ${entryY + rise}C${x - lead * .8} ${entryY - 8} ${x - lead * .42} ${entryY + 6} ${x} ${entryY}`);
@@ -244,7 +254,7 @@ document.querySelectorAll('.calendar-january a.calendar-locket').forEach(locket 
   locket.addEventListener('click', async event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
         event.shiftKey || event.altKey || !locket.animate ||
-        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        matchMedia('(max-width: 600px), (prefers-reduced-motion: reduce)').matches) return;
 
     event.preventDefault();
     if (flipping) return;

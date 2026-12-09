@@ -140,9 +140,6 @@ body.page-dates { width: 100%; max-width: none; }
 }
 
 /* January 2027 */
-.page-dates > main:has(.calendar-january:not(.calendar-root)) {
-  background: none;
-}
 .page-dates .calendar-january {
   color: var(--text-color);
   background-color: var(--bg-color);
@@ -232,32 +229,27 @@ body.page-dates { width: 100%; max-width: none; }
 .page-dates .calendar-january .calendar-table tbody::after,
 .page-dates .calendar-january .calendar-table td::before,
 .page-dates .calendar-january .calendar-table td::after { display: none; }
-.page-dates .calendar-january .calendar-day .calendar-january-lettering {
+.page-dates .calendar-january .calendar-day time > .calendar-january-lettering {
   width: var(--calendar-day-width);
   max-width: 100%;
   height: calc(var(--calendar-day-width) * 7 / 12);
 }
-.page-dates .calendar-january-agenda { display: none; }
+.page-dates .calendar-phone-duck { display: none; }
 @media (max-width: 600px) {
-  .page-dates .calendar-january.calendar-root { display: block; }
-  .page-dates .calendar-january .calendar-table thead,
-  .page-dates .calendar-january .calendar-table tbody { display: grid; }
-  .page-dates .calendar-january .calendar-table tbody { grid-auto-rows: minmax(2.5rem, auto); }
-  .page-dates .calendar-january .calendar-table th { padding-left: .35rem; }
-  .page-dates .calendar-january .calendar-table td {
-    display: block;
-    min-height: 0;
-    padding: .35rem;
+  .page-dates .calendar-january { background: transparent; }
+  .page-dates .calendar-january-title { font-size: var(--calendar-month-size); }
+  .page-dates .calendar-january .calendar-weekday-thread,
+  .page-dates .calendar-january .calendar-locket-art,
+  .page-dates .calendar-month-nav:has(.calendar-locket)::after { display: none; }
+  .page-dates .calendar-phone-duck { display: block; }
+  .page-dates .calendar-phone-duck svg { width: 1.75rem; height: 1.75rem; }
+  .page-dates .calendar-locket-previous .calendar-phone-duck svg { transform: none; }
+  .page-dates .calendar-locket-next .calendar-phone-duck svg { transform: scaleX(-1); }
+  .page-dates .calendar-january .calendar-locket.is-disabled { opacity: .2; }
+  .page-dates .calendar-january .calendar-mobile-weekday .calendar-january-lettering {
+    width: 1.875rem;
+    height: .9rem;
   }
-  .page-dates .calendar-january .calendar-day { --calendar-day-width: 1.65rem; }
-  .page-dates .calendar-january .calendar-table td:has(.calendar-token) { min-height: 3rem; }
-  .page-dates .calendar-january .calendar-token { left: auto; right: .25rem; bottom: .15rem; }
-  .page-dates .calendar-january .calendar-mobile-weekday,
-  .page-dates .calendar-january .calendar-table .calendar-posts { display: none; }
-  .page-dates .calendar-january .calendar-january-agenda { display: block; margin-top: 1rem; }
-  .page-dates .calendar-january .calendar-january-agenda time { display: inline-flex; vertical-align: middle; }
-  .page-dates .calendar-january .calendar-january-agenda .calendar-january-lettering { width: 1.25rem; }
-  .page-dates .calendar-january .calendar-january-agenda a { text-decoration: underline; }
 }
 
 /* ==========================================================================
