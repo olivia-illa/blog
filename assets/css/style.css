@@ -118,6 +118,94 @@ body.page-dates { width: 100%; max-width: none; }
   .page-dates .calendar-token svg { width: 1.2rem; height: 1.5rem; }
 }
 
+/* January 2027 */
+.page-dates .calendar-january {
+  --january-red: #aa1937;
+  --january-navy: #243f63;
+  box-sizing: border-box;
+  max-width: 69rem;
+  margin-inline: auto;
+  padding: clamp(.75rem, 3vw, 2.3rem);
+  color: var(--january-navy);
+  background: #d4e8f2 url("../images/calendar-fabric.png") left top / 375px auto repeat;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 6px #243f6326;
+}
+.page-dates .calendar-january a,
+.page-dates .calendar-january .calendar-token { color: var(--january-navy); }
+.page-dates .calendar-january .calendar-duck-eye { fill: #d4e8f2; }
+.page-dates .calendar-january .calendar-heading {
+  gap: .3rem;
+  margin-bottom: clamp(.85rem, 2vw, 1.5rem);
+}
+.page-dates .calendar-january-title {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  gap: clamp(.3rem, 1.5vw, .9rem);
+  color: var(--january-red);
+}
+.calendar-january-script {
+  display: block;
+  width: clamp(8rem, 42vw, 25rem);
+  min-width: 0;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.calendar-thread-shadow { stroke: #74132c; stroke-width: 6; opacity: .27; transform: translateY(1px); }
+.calendar-thread-yarn { stroke: currentColor; stroke-width: 4.6; }
+.calendar-thread-stitches { stroke: #f28491; stroke-width: 2.6; stroke-dasharray: .5 3.7; opacity: .64; }
+.page-dates .calendar-january .stitch-text { color: var(--january-red); }
+.page-dates .calendar-january-title .stitch-text {
+  flex: none;
+  width: clamp(1.7rem, 5.5vw, 3.3rem);
+  margin-bottom: 6%;
+  transform: rotate(-5deg);
+}
+.page-dates .calendar-january .calendar-table th {
+  padding-bottom: .55rem;
+  font: 700 clamp(.61rem, 1.5vw, .9rem)/1.2 var(--font-mono);
+  text-transform: uppercase;
+}
+.page-dates .calendar-january abbr { text-decoration: none; }
+.page-dates .calendar-january .calendar-table td { background: transparent; }
+.page-dates .calendar-january .calendar-table tbody::before,
+.page-dates .calendar-january .calendar-table tbody::after,
+.page-dates .calendar-january .calendar-table td::before,
+.page-dates .calendar-january .calendar-table td::after {
+  background: var(--january-navy);
+  opacity: .85;
+}
+.page-dates .calendar-january .calendar-table td.calendar-empty::after { display: block; }
+.page-dates .calendar-january .calendar-table td.calendar-empty { background: #243f630a; }
+.page-dates .calendar-january .calendar-day .stitch-text { width: clamp(.95rem, 2.8vw, 1.65rem); }
+.page-dates .calendar-january-agenda { display: none; }
+@media (max-width: 600px) {
+  .page-dates .calendar-january.calendar-root { display: block; }
+  .page-dates .calendar-january .calendar-duck { width: 1.65rem; }
+  .page-dates .calendar-january .calendar-duck svg { width: 1.4rem; }
+  .page-dates .calendar-january .calendar-table thead,
+  .page-dates .calendar-january .calendar-table tbody { display: grid; }
+  .page-dates .calendar-january .calendar-table tbody { grid-auto-rows: minmax(2.5rem, auto); }
+  .page-dates .calendar-january .calendar-table tbody::before,
+  .page-dates .calendar-january .calendar-table tbody::after,
+  .page-dates .calendar-january .calendar-table td::after { display: block; }
+  .page-dates .calendar-january .calendar-table td {
+    display: block;
+    min-height: 0;
+    padding: .35rem;
+  }
+  .page-dates .calendar-january .calendar-table td:has(.calendar-token) { min-height: 3rem; }
+  .page-dates .calendar-january .calendar-token { left: auto; right: .25rem; bottom: .15rem; }
+  .page-dates .calendar-january .calendar-mobile-weekday,
+  .page-dates .calendar-january .calendar-table .calendar-posts { display: none; }
+  .page-dates .calendar-january .calendar-january-agenda { display: block; margin-top: 1rem; }
+  .page-dates .calendar-january .calendar-january-agenda time { color: var(--january-red); }
+  .page-dates .calendar-january .calendar-january-agenda a { text-decoration: underline; }
+}
+
 /* ==========================================================================
    Making Utter Sense — site stylesheet
 

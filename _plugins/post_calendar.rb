@@ -25,6 +25,7 @@ module Jekyll
       months = posts.group_by { |post| post.date.getlocal("+08:00").strftime("%Y-%m") }
       keys = months.keys.sort
       return if keys.empty?
+      calendar_keys = (keys | ["2027-01"]).sort
 
       source = template.content.dup
       base_data = template.data.dup
@@ -35,7 +36,7 @@ module Jekyll
       end
       template.data["calendar_months"] = base_data["calendar_months"]
       template.data["calendar_index"] = true
-      keys.each_with_index do |key, index|
+      calendar_keys.each_with_index do |key, index|
         first = Date.strptime("#{key}-01", "%Y-%m-%d")
         days = Date.new(first.year, first.month, -1).day
         data = {
@@ -46,9 +47,9 @@ module Jekyll
           "calendar_days" => days,
           "calendar_offset" => first.wday,
           "calendar_weeks" => (first.wday + days + 6) / 7,
-          "calendar_posts" => months[key].sort_by { |post| [post.date, post.relative_path] },
-          "calendar_previous" => index.positive? ? "/dates/#{keys[index - 1]}/" : nil,
-          "calendar_next" => keys[index + 1] ? "/dates/#{keys[index + 1]}/" : nil
+          "calendar_posts" => months.fetch(key, []).sort_by { |post| [post.date, post.relative_path] },
+          "calendar_previous" => index.positive? ? "/dates/#{calendar_keys[index - 1]}/" : nil,
+          "calendar_next" => calendar_keys[index + 1] ? "/dates/#{calendar_keys[index + 1]}/" : nil
         }
         page = PageWithoutAFile.new(site, site.source, "dates/#{key}", "index.html")
         page.content = source
