@@ -23,9 +23,11 @@ module Jekyll
       return unless template
 
       months = posts.group_by { |post| post.date.getlocal("+08:00").strftime("%Y-%m") }
+      january_available = Jekyll.env != "production" || site.time.getlocal("+08:00").to_date >= Date.new(2027, 1, 1)
+      months.delete("2027-01") unless january_available
       keys = months.keys.sort
       return if keys.empty?
-      calendar_keys = (keys | ["2027-01"]).sort
+      calendar_keys = january_available ? (keys | ["2027-01"]).sort : keys
 
       source = template.content.dup
       base_data = template.data.dup
@@ -35,6 +37,7 @@ module Jekyll
           "last_date" => first.next_month.prev_day.strftime("%b %d %Y") }
       end
       template.data["calendar_months"] = base_data["calendar_months"]
+      template.data["calendar_january_available"] = january_available
       template.data["calendar_index"] = true
       calendar_keys.each_with_index do |key, index|
         first = Date.strptime("#{key}-01", "%Y-%m-%d")

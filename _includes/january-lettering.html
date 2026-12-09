@@ -1,0 +1,10 @@
+{%- assign characters = include.text | split: '' -%}
+{%- assign width = characters.size | times: 25 -%}
+<svg class="calendar-january-lettering" viewBox="0 0 {{ width }} 36" preserveAspectRatio="xMinYMid meet" role="img" aria-label="{{ include.label | default: include.text | escape }}">
+  {%- for character in characters -%}
+    {%- assign x = forloop.index0 | times: 25 -%}
+    {%- capture glyph -%}{{ '/assets/fonts/january-lettering.svg' | relative_url }}#glyph-{{ character }}{%- endcapture -%}
+    <use class="calendar-thread-base" href="{{ glyph }}" x="{{ x }}" width="25" height="36"/>
+    <use class="calendar-thread-stitches" href="{{ glyph }}" x="{{ x }}" width="25" height="36"/>
+  {%- endfor -%}
+</svg>

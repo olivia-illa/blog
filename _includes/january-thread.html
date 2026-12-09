@@ -1,9 +1,34 @@
-<svg class="calendar-january-script" viewBox="0 0 362 122" aria-hidden="true">
+<svg class="calendar-january-script" viewBox="0 0 534 144" preserveAspectRatio="none" aria-hidden="true">
   <defs>
-    <path id="january-thread" d="M14 78C2 97 20 109 37 99C56 88 64 59 72 30C79 5 66 4 55 16C45 27 57 32 73 25C86 20 94 13 100 15
-      M53 78C66 76 74 56 87 55C99 54 92 67 86 73C75 84 68 78 73 68C78 57 89 52 94 56C89 68 83 85 96 78C104 74 112 64 117 55C115 66 110 76 108 80C117 65 130 51 136 55C142 60 125 78 136 79C144 80 153 69 160 56C155 69 149 80 159 80C169 80 179 62 184 54C178 67 174 79 183 78C193 77 201 60 212 57C223 55 218 68 211 75C202 85 193 79 199 69C205 59 215 54 221 57C215 68 211 81 221 79C229 77 241 62 244 54C247 48 240 47 239 53C236 61 250 63 257 57C252 68 246 79 254 80C262 81 274 67 281 55C274 69 269 79 278 79C289 79 299 62 303 54C296 72 289 98 275 108C264 116 253 110 258 101C267 88 288 89 304 84C322 78 333 73 343 77C352 81 345 90 356 94"/>
+    <path id="january-thread" d="
+      M22 32C16 37 9 33 12 26C18 13 29 10 41 16C54 23 65 29 77 21C86 15 82 8 76 11M57 23C59 48 51 94 35 105C19 116 4 102 13 92C16 87 24 88 25 94C26 99 22 101 19 98
+      M113 58C108 44 89 48 79 66C68 87 83 100 97 90C107 83 112 68 113 58C109 77 101 96 114 98C120 99 126 94 124 89
+      M128 59C122 63 119 57 124 50C131 41 142 39 146 51C150 64 141 91 139 101C143 77 156 49 171 51C190 54 170 79 175 93C180 109 201 100 196 89C194 85 188 88 191 92
+      M201 60C204 50 216 47 216 57C216 70 203 91 212 99C222 108 233 84 241 55C239 77 230 94 243 100C249 102 255 97 252 92
+      M282 58C277 46 261 53 255 71C248 90 257 101 269 93C281 86 282 70 282 58C284 73 274 97 286 99C292 100 296 96 294 91
+      M296 59C293 46 306 41 311 52C317 66 307 87 303 100C310 75 323 51 337 53C347 54 350 66 343 70
+      M346 54C352 44 365 45 364 58C362 73 348 93 361 99C372 105 383 78 388 55C384 78 387 111 370 128C356 142 337 132 341 119C343 112 350 109 354 114"/>
   </defs>
-  <use href="#january-thread" class="calendar-thread-shadow"/>
-  <use href="#january-thread" class="calendar-thread-yarn"/>
+  <use href="#january-thread" class="calendar-thread-base"/>
   <use href="#january-thread" class="calendar-thread-stitches"/>
+  <path class="calendar-thread-join" d="M381 102C391 105 404 101 405 91C406 83 400 81 396 86C391 96 416 98 431 77"/>
+  <path class="calendar-thread-teardrops" d="
+    M23 32C15 35 14 28 18 23C24 23 27 27 23 32Z
+    M22 96C14 99 13 92 18 88C25 87 26 93 22 96Z
+    M129 61C122 62 122 57 126 51C131 51 134 56 129 61Z
+    M195 91C188 95 186 88 192 84C198 83 201 88 195 91Z
+    M202 61C196 62 197 55 202 52C207 52 207 58 202 61Z
+    M297 60C292 64 289 57 293 52C300 49 302 56 297 60Z
+    M343 71C336 73 335 67 341 63C347 61 349 68 343 71Z
+    M348 56C342 59 341 52 346 48C352 47 355 53 348 56Z
+    M355 118C348 120 346 113 352 110C358 109 361 115 355 118Z"/>
+  <g transform="translate(431 77) scale(.9) translate(-431 -77)">
+    {% assign january_year_digits = '2027' | split: '' %}
+    {% for digit in january_year_digits %}
+      {% assign x = forloop.index0 | times: 30 | plus: 420 %}
+      {% capture glyph %}{{ '/assets/fonts/january-lettering.svg' | relative_url }}#glyph-{{ digit }}{% endcapture %}
+      <use class="calendar-thread-base" href="{{ glyph }}" x="{{ x }}" y="61" width="30" height="43.2"/>
+      <use class="calendar-thread-stitches" href="{{ glyph }}" x="{{ x }}" y="61" width="30" height="43.2"/>
+    {% endfor %}
+  </g>
 </svg>

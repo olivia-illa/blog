@@ -27,7 +27,7 @@ body_class: page-dates
   </div>
   <p class="calendar-card-notice">Please keep this card in the book pocket.</p>
   {% assign january_archive = page.calendar_months | where: 'url', '/dates/2027-01/' %}
-  {% if january_archive == empty %}<a href="{{ '/dates/2027-01/' | relative_url }}">January 2027</a>{% endif %}
+  {% if page.calendar_january_available and january_archive == empty %}<a href="{{ '/dates/2027-01/' | relative_url }}">January 2027</a>{% endif %}
 </section>
 {% endif %}
 <section class="post-calendar{% if page.calendar_index %} calendar-root{% endif %}{% if january %} calendar-january{% endif %}" aria-labelledby="calendar-title">
@@ -36,22 +36,25 @@ body_class: page-dates
     {% if january %}
     <h1 id="calendar-title" class="calendar-january-title" aria-label="January 2027">
       {% include january-thread.html %}
-      {% include stitch-text.html text='2027' %}
     </h1>
     {% else %}
     <h1 id="calendar-title"><span class="calendar-stitched-font">{{ page.calendar_name }}<sub class="calendar-year"><svg viewBox="0 0 94 54" role="img" aria-label="{{ page.calendar_year }}"><defs><pattern id="year-stitches" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M.5.5 4.5 4.5M4.5.5.5 4.5" fill="none" stroke="currentColor" stroke-width="1"/></pattern><mask id="year-lettering"><text x="0" y="52" fill="white" class="calendar-year-shape">{{ page.calendar_year }}</text></mask></defs><path d="M0 0h94v64H0z" fill="url(#year-stitches)" mask="url(#year-lettering)"/></svg></sub></span></h1>
     {% endif %}
+    {% assign nav_style = 'duck' %}
+    {% if january %}{% assign nav_style = 'locket' %}{% endif %}
+    {% capture nav_icon %}{% if january %}{% include calendar-locket.html %}{% else %}{% include calendar-duck.html %}{% endif %}{% endcapture %}
     <div class="calendar-month-nav" role="group" aria-label="Browse months">
-      {% if page.calendar_previous %}<a class="calendar-duck calendar-duck-previous" href="{{ page.calendar_previous | relative_url }}" aria-label="Previous month">{% include calendar-duck.html %}</a>{% else %}<span class="calendar-duck calendar-duck-previous is-disabled" aria-hidden="true">{% include calendar-duck.html %}</span>{% endif %}
-      {% if page.calendar_next %}<a class="calendar-duck calendar-duck-next" href="{{ page.calendar_next | relative_url }}" aria-label="Next month">{% include calendar-duck.html %}</a>{% else %}<span class="calendar-duck calendar-duck-next is-disabled" aria-hidden="true">{% include calendar-duck.html %}</span>{% endif %}
+      {% if page.calendar_previous %}<a class="calendar-{{ nav_style }} calendar-{{ nav_style }}-previous" href="{{ page.calendar_previous | relative_url }}" aria-label="Previous month">{{ nav_icon }}</a>{% else %}<span class="calendar-{{ nav_style }} calendar-{{ nav_style }}-previous is-disabled" aria-hidden="true">{{ nav_icon }}</span>{% endif %}
+      {% if page.calendar_next %}<a class="calendar-{{ nav_style }} calendar-{{ nav_style }}-next" href="{{ page.calendar_next | relative_url }}" aria-label="Next month">{{ nav_icon }}</a>{% else %}<span class="calendar-{{ nav_style }} calendar-{{ nav_style }}-next is-disabled" aria-hidden="true">{{ nav_icon }}</span>{% endif %}
     </div>
   </div>
   <div class="calendar-scroll">
+  {% if january %}<svg class="calendar-weekday-thread" aria-hidden="true"><path class="calendar-column-threads"/><path class="calendar-weekday-path"/><path class="calendar-date-path"/></svg>{% endif %}
   <table class="calendar-table" aria-label="Posts published in {{ page.calendar_name }} {{ page.calendar_month | slice: 0, 4 }}">
     <thead><tr>
       {% assign weekdays = 'Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday' | split: ',' %}
       {% for weekday in weekdays %}
-      <th scope="col">{% if january %}<abbr title="{{ weekday }}">{{ weekday | slice: 0, 3 }}</abbr>{% else %}{% include stitch-text.html text=weekday %}{% endif %}</th>
+      <th scope="col">{% if january %}{% assign weekday_label = weekday | slice: 0, 3 | upcase %}{% include january-lettering.html text=weekday_label label=weekday %}{% else %}{% include stitch-text.html text=weekday %}{% endif %}</th>
       {% endfor %}
     </tr></thead>
     <tbody>
@@ -65,7 +68,7 @@ body_class: page-dates
         {% assign has_posts = false %}
         {% for post in month_posts %}{% assign post_day = post.date | date: '%Y-%m-%d' %}{% if post_day == date_key %}{% assign has_posts = true %}{% break %}{% endif %}{% endfor %}
         <td{% if has_posts %} class="calendar-has-posts"{% endif %}>
-          <div class="calendar-day"><time datetime="{{ date_key }}"><span class="calendar-mobile-weekday calendar-stitched-font">{{ date_key | date: '%a' }}</span>{% capture day_label %}{% if day < 10 %}0{% endif %}{{ day }}{% endcapture %}{% include stitch-text.html text=day_label %}</time></div>
+          <div class="calendar-day"><time datetime="{{ date_key }}"><span class="calendar-mobile-weekday calendar-stitched-font">{{ date_key | date: '%a' }}</span>{% capture day_label %}{% if day < 10 %}0{% endif %}{{ day }}{% endcapture %}{% if january %}{% include january-lettering.html text=day_label %}{% else %}{% include stitch-text.html text=day_label %}{% endif %}</time></div>
           <ul class="calendar-posts">
             {% for post in month_posts %}
             {% assign post_day = post.date | date: '%Y-%m-%d' %}
@@ -87,7 +90,8 @@ body_class: page-dates
   {% if january and month_posts.size > 0 %}
   <ul class="calendar-posts calendar-january-agenda">
     {% for post in month_posts %}
-    <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d' }}</time> <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+    {% assign agenda_day = post.date | date: '%d' %}
+    <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include january-lettering.html text=agenda_day %}</time> <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
     {% endfor %}
   </ul>
   {% endif %}
@@ -109,3 +113,4 @@ body_class: page-dates
 </template>
 <script src="{{ '/assets/js/calendar-today.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/calendar-rows.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% if january %}<script src="{{ '/assets/js/january-embroidery.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
