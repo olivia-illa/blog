@@ -2,8 +2,7 @@
 /* Personal-use demo for typography review; numerals use our original stitches. */
 @font-face { font-family: "CS Crupie Stitched Demo"; src: url("../fonts/cs-crupie-stitched-demo.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: block; }
 .page-dates .calendar-stitched-font { display: block; font-family: "CS Crupie Stitched Demo", Georgia, serif; font-weight: 400; text-transform: uppercase; line-height: 1; }
-.page-dates .calendar-heading { --calendar-month-size: clamp(2rem, 4vw, 3.65rem); }
-.page-dates .calendar-heading .calendar-stitched-font { font-size: var(--calendar-month-size); display: inline-flex; align-items: flex-end; transform: scaleY(1.15); transform-origin: bottom left; }
+.page-dates .calendar-heading .calendar-stitched-font { font-size: clamp(2rem, 4vw, 3.65rem); display: inline-flex; align-items: flex-end; transform: scaleY(1.15); transform-origin: bottom left; }
 .page-dates .calendar-table th { --calendar-weekday-size: clamp(.6rem, 1.6vw, 1.5rem); }
 .page-dates .calendar-table th .calendar-stitched-font { font-size: var(--calendar-weekday-size); }
 .page-dates { box-sizing: border-box; }
@@ -14,30 +13,12 @@ body.page-dates { width: 100%; max-width: none; }
 .page-dates .calendar-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 1.5rem; }
 .page-dates .calendar-heading h1 { margin: 0; line-height: 1; }
 .page-dates .calendar-month-nav { display: flex; align-items: center; gap: 0; }
-.page-dates :is(.calendar-duck, .calendar-locket) { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 3rem; color: var(--text-color); }
+.page-dates .calendar-duck { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 3rem; color: var(--text-color); }
 .page-dates .calendar-duck-eye { fill: var(--bg-color); }
 .page-dates .calendar-duck svg { display: block; width: 1.75rem; height: 1.75rem; }
-.page-dates .calendar-locket svg { display: block; width: 2rem; height: 2rem; overflow: visible; }
-.page-dates :is(.calendar-duck-next, .calendar-locket-previous) svg { transform: scaleX(-1); }
-.page-dates .calendar-locket { position: relative; }
-.page-dates .calendar-month-nav:has(.calendar-locket) { position: relative; }
-.page-dates .calendar-month-nav:has(.calendar-locket)::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 55%;
-  width: .55rem;
-  height: .17rem;
-  border-block: 1px solid currentColor;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.page-dates .calendar-locket-previous { transform-origin: right center; }
-.page-dates .calendar-locket-next { transform-origin: left center; }
-.page-dates .calendar-locket.is-flipping { z-index: 2; }
-.page-dates .calendar-january .calendar-locket.is-disabled { opacity: .55; }
-.page-dates :is(.calendar-duck, .calendar-locket).is-disabled { opacity: .2; }
-.page-dates :is(.calendar-duck, .calendar-locket):hover { background: none; }
+.page-dates .calendar-duck-next svg { transform: scaleX(-1); }
+.page-dates .calendar-duck.is-disabled { opacity: .2; }
+.page-dates .calendar-duck:hover { background: none; }
 .page-dates .stitch-text { display: block; width: 100%; height: auto; color: var(--text-color); }
 .page-dates .calendar-year { display: inline-block; width: .8em; font-size: inherit; margin-left: .12em; margin-bottom: .22em; }
 .page-dates .calendar-year svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -74,14 +55,12 @@ body.page-dates { width: 100%; max-width: none; }
   background-size: 576px 360px;
   background-attachment: fixed;
 }
-.page-dates .post-calendar:where(:not(.calendar-january)) .calendar-table td.calendar-empty:has(+ td.calendar-empty)::after { display: none; }
+.page-dates .calendar-table td.calendar-empty:has(+ td.calendar-empty)::after { display: none; }
 .page-dates .calendar-table td:has(.calendar-token) { padding-bottom: 3rem; }
 .page-dates .calendar-day { display: flex; align-items: flex-start; justify-content: flex-end; gap: .5rem; min-height: 1.2rem; margin: -.4rem -.4rem .4rem 0; }
 .page-dates .calendar-day time { order: 1; }
 .page-dates .calendar-token { position: absolute; right: .5rem; bottom: .4rem; display: inline-flex; color: var(--text-color); transform: rotate(-14deg); }
 .page-dates .calendar-token svg { display: block; width: 2rem; height: 2.5rem; }
-.page-dates .calendar-token-car { transform: rotate(-5deg); }
-.page-dates .calendar-token-car svg { width: 2.75rem; height: auto; }
 .page-dates .calendar-day { --calendar-day-width: 1.65rem; }
 .page-dates .calendar-day .stitch-text { width: var(--calendar-day-width); }
 .page-dates .calendar-posts { list-style: none; margin: 0; padding: 0; }
@@ -122,7 +101,7 @@ body.page-dates { width: 100%; max-width: none; }
   .page-dates .calendar-library-card td.calendar-borrowed-count { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
   .page-dates .calendar-back { display: inline-block; font-size: .8rem; margin: 0 0 .4rem; }
   .page-dates .calendar-heading { gap: 1rem; margin-bottom: 1.1rem; }
-  .page-dates .calendar-heading { --calendar-month-size: clamp(1.65rem, 7.8vw, 2.2rem); }
+  .page-dates .calendar-heading .calendar-stitched-font { font-size: clamp(1.65rem, 7.8vw, 2.2rem); }
   .page-dates .calendar-table thead { display: none; }
   .page-dates .calendar-table tbody { display: block; }
   .page-dates .calendar-table tbody::before,
@@ -139,21 +118,9 @@ body.page-dates { width: 100%; max-width: none; }
   .page-dates .calendar-table td:has(.calendar-token) { padding-bottom: 1rem; min-height: 7.5rem; }
   .page-dates .calendar-token { top: auto; bottom: .7rem; left: .7rem; right: auto; }
   .page-dates .calendar-token svg { width: 1.2rem; height: 1.5rem; }
-  .page-dates .calendar-token-car svg { width: 1.85rem; height: auto; }
 }
 
-/* January 2027 */
-.page-dates .calendar-january {
-  color: var(--text-color);
-  background-color: var(--bg-color);
-}
-.page-dates .calendar-january-title {
-  display: flex;
-  align-items: flex-end;
-  min-width: 0;
-  font-size: calc(var(--calendar-month-size) * 1.4);
-  color: var(--text-color);
-}
+/* January embroidery artwork */
 .calendar-january-script {
   display: block;
   width: 4.48em;
@@ -188,71 +155,41 @@ body.page-dates { width: 100%; max-width: none; }
 }
 .calendar-thread-join { stroke: currentColor; stroke-width: 1.5; }
 .calendar-thread-teardrops { fill: currentColor; }
-.page-dates .calendar-january-lettering {
-  display: block;
+
+/* I made too much */
+.page-made-too-much .post-body .made-too-much-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.page-made-too-much .post-body .made-too-much-tile {
+  margin: 0;
+  padding: .85rem;
+  border: 1px solid color-mix(in srgb, var(--text-color) 35%, var(--bg-color));
+  border-radius: .35rem;
+}
+.made-too-much-january {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  padding: clamp(1.1rem, 3.5vw, 2.25rem);
+  box-sizing: border-box;
   color: var(--text-color);
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  background: color-mix(in srgb, var(--bg-color) 93%, var(--text-color)) url("../images/calendar-fabric.png") center / 320px auto repeat;
+  background-blend-mode: soft-light;
 }
-.page-dates .calendar-january .calendar-table th {
-  padding-left: .7rem;
-}
-.page-dates .calendar-january .calendar-table th .calendar-january-lettering {
-  width: min(100%, calc(var(--calendar-weekday-size) * 75 / 36));
-  height: var(--calendar-weekday-size);
-}
-.page-dates .calendar-january .calendar-table th .calendar-thread-base { stroke-width: 4.4; }
-.page-dates .calendar-january .calendar-table th .calendar-thread-stitches { stroke-width: 5.1; }
-.page-dates .calendar-january .calendar-day {
-  justify-content: flex-start;
-  margin-right: 0;
-}
-.page-dates .calendar-january .calendar-scroll { position: relative; }
-.calendar-weekday-thread {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
+.made-too-much-january .calendar-january-script {
   width: 100%;
-  height: 100%;
-  overflow: visible;
-  fill: none;
-  stroke: var(--text-color);
-  stroke-width: 1.55;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  pointer-events: none;
+  height: auto;
+  aspect-ratio: 4.48;
+  transform-origin: center;
 }
-.calendar-weekdays-threaded .calendar-january-lettering { opacity: 0; }
-.calendar-date-path { stroke-width: 1.2; }
-.calendar-column-threads { stroke-width: .95; stroke-dasharray: 3.5 2.5; }
-.calendar-dates-threaded .calendar-january-lettering { opacity: 0; }
-.page-dates .calendar-january .calendar-table td { background: transparent; }
-.page-dates .calendar-january .calendar-table tbody::before,
-.page-dates .calendar-january .calendar-table tbody::after,
-.page-dates .calendar-january .calendar-table td::before,
-.page-dates .calendar-january .calendar-table td::after { display: none; }
-.page-dates .calendar-january .calendar-day time > .calendar-january-lettering {
-  width: var(--calendar-day-width);
-  max-width: 100%;
-  height: calc(var(--calendar-day-width) * 7 / 12);
-}
-.page-dates .calendar-phone-duck { display: none; }
 @media (max-width: 600px) {
-  .page-dates .calendar-january { background: transparent; }
-  .page-dates .calendar-january-title { font-size: var(--calendar-month-size); }
-  .page-dates .calendar-january .calendar-weekday-thread,
-  .page-dates .calendar-january .calendar-locket-art,
-  .page-dates .calendar-month-nav:has(.calendar-locket)::after { display: none; }
-  .page-dates .calendar-phone-duck { display: block; }
-  .page-dates .calendar-phone-duck svg { width: 1.75rem; height: 1.75rem; }
-  .page-dates .calendar-locket-previous .calendar-phone-duck svg { transform: none; }
-  .page-dates .calendar-locket-next .calendar-phone-duck svg { transform: scaleX(-1); }
-  .page-dates .calendar-january .calendar-locket.is-disabled { opacity: .2; }
-  .page-dates .calendar-january .calendar-mobile-weekday .calendar-january-lettering {
-    width: 1.875rem;
-    height: .9rem;
-  }
+  .page-made-too-much .post-body .made-too-much-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ==========================================================================

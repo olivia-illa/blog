@@ -13,7 +13,7 @@ layout: default
   <h1>{{ page.title }}</h1>
   {% endunless %}
   {% if page.catalogue_path %}
-    {% include catalogue-edited.html path=page.catalogue_path %}
+    {% include catalogue-edited.html path=page.catalogue_path fallback_date=page.catalogue_date_fallback %}
   {% endif %}
 
   {% unless page.hide_post_date %}
@@ -52,5 +52,5 @@ layout: default
       {% endif %}
     </div>
   {% endif %}
-  {% unless page.advent_date %}{% include post-navigation.html %}{% endunless %}
+  {% unless page.advent_date or page.hide_post_navigation %}{% include post-navigation.html %}{% endunless %}
 </article>

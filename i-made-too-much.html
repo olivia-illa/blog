@@ -1,0 +1,19 @@
+---
+layout: post
+title: I made too much
+permalink: /i-made-too-much/
+body_class: page-made-too-much
+catalogue_path: i-made-too-much.html
+catalogue_date_fallback: 2026-12-10 00:00:00 +0800
+hide_post_date: true
+hide_post_reaction: true
+hide_post_navigation: true
+---
+<ul class="made-too-much-grid" aria-label="Gallery">
+  <li class="made-too-much-tile">
+    <div class="made-too-much-january" role="img" aria-label="January 2027 in embroidered lettering">
+      {% include january-thread.html %}
+    </div>
+  </li>
+</ul>
+<script src="{{ '/assets/js/january-embroidery.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
