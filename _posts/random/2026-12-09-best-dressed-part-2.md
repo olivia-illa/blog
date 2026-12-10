@@ -1,15 +1,15 @@
 ---
 layout: post
-title: "Thrifting Keywords"
+title: "CLothing Tags"
 date: 2026-12-09 01:32:00 +0800
 tags: [lists]
 ---
 
-Thrifting has gotten more popular in the last few years, and among my friends too. Here are a few brands I look for:
+Thrifting has gotten more popular in the [last few years](https://www.wsj.com/style/fashion/vintage-fashion-2000s-aughts-band-tees-98fca256), and among my friends too. Here are a few brands I look for:
 
 ### 2000s Fashion
 
-The stitching and fonts on the fabric labels had more character than the fast fashion seen now.
+The stitching and fonts on the [vintage fabric labels](https://flippertools.com/vintage-tags/decade/1990s) had more character than the fast fashion seen now.
 
 - MNG (old Mango)
 - Old Kookaï (the first brand I thrifted obsessively in high school)
@@ -76,3 +76,8 @@ At this point, I own bags as room decor.
 - Old Céline
 - Old Morgan de Toi corduroy shoulder bag
 - Old Guess
+
+
+"The ’90s were kind of the last time I feel like overall stuff was made to last through, like, a season."
+
+--- WSJ, interviewee
