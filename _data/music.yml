@@ -1,5 +1,14 @@
 # Add entries here. Optional: cover (image URL or /assets/... path), note,
 # shelf (singles or albums), and url (a listening link). Entries appear in this order.
+- title: "Stop The Wedding!"
+  artist: Ashe
+  year: 2026
+  format: Song
+  url: https://music.apple.com/us/album/stop-the-wedding-single/6795697684
+  cover: https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b7/55/7a/b7557aef-bb0a-cc57-25bf-979eee194f16/075679571403.jpg/600x600bb.jpg
+  shelf: singles
+  note: ""
+
 - title: "The Art of Loving"
   artist: "Olivia Dean"
   year: 2025
