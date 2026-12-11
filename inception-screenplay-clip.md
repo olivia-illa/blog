@@ -1,1 +1,0 @@
-An idea is like a virus...Resilient, highly contagious, and an idea can grow. The smallest seed of an idea can grow to define or destroy your world. The smallest idea, such as…"Your world is not real."
