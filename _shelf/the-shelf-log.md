@@ -1,6 +1,19 @@
 ---
 entries:
 
+  - title: "Inception"
+    creator: "Christopher Nolan"
+    creator_role: "Director"
+    spine_cast: ["Leonardo DiCaprio"]
+    medium: "dvd"
+    edition: "2010"
+    status: "Finished"
+    status_date: "2026-12-11"
+    logged_on: "2026-12-11"
+    source: "_posts/clippings/2026-12-11-clips.md"
+    note: "The world is still spinning"
+    publication_source: "https://www.legendary.com/film/inception/"
+
   - title: "The Great Gatsby"
     creator: "Baz Luhrmann"
     creator_role: "Director"
@@ -10,6 +23,8 @@ entries:
     status: "Finished"
     status_date: "2026-11-30"
     logged_on: "2026-11-30"
+    note: "You look so cool"
+    source: "_posts/clippings/2026-11-29-more-more-clips.md"
     publication_source: "https://wbpinewmedia.warnerbros.com/thegreatgatsby/"
 
   - title: "The Mentalist"
@@ -113,7 +128,7 @@ entries:
     creator_role: "Executive producer"
     medium: "tv"
     edition: "2018 · Season 1 · through episode 10"
-    status: "Watching"
+    status: "Forgotten"
     status_date: ""
     status_month: "2026-09"
     logged_on: "2026-09-01"
@@ -886,7 +901,7 @@ entries:
     spine_cast: ["Leonardo DiCaprio", "Tom Hardy"]
     medium: "dvd"
     edition: "2015"
-    status: "Watching"
+    status: "Forgotten"
     status_date: ""
     status_month: "2026-11"
     logged_on: "2026-11-23"
