@@ -4,18 +4,31 @@ layout: default
 <link rel="stylesheet" href="{{ '/assets/css/advent-matchbox.css' | relative_url }}">
 
 <section class="advent-matchbox" aria-label="Christmas matchbox">
+<p class="matchbook-quote">
+  “No one imagined what beautiful things she had seen” <span>— <cite><a href="https://www.hcandersen-homepage.dk/?page_id=1944">The Little Match Girl</a></cite></span>
+</p>
 <div class="advent-matchbox-box">
 <div class="tray" id="matches" aria-label="Three layers of red-tipped paper matches, with front-row stockings marked R, S, A, D, and D" aria-hidden="true">
   <svg class="paper-edge" viewBox="0 0 240 275" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M4 0l1 91-1 89v85q0 6 6 6l54 1 73-1 91 1q7 0 7-6l1-87-1-86 1-93"/>
-    <path class="paper-fold" d="M9 22l1 52m220 121-1 68m-200 4 37 1m151-2-56 1"/>
+    <path d="M4 0q1 65 0 138t1 137m231-275q-1 71 0 138t-1 137"/>
 </svg>
-  <svg class="hanging-loops" viewBox="0 0 200 28" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M19 0q-5 13 1 26m39-26q-5 13 1 26m39-26q-5 13 1 26m39-26q-5 13 1 26m39-26q-5 13 1 26"/>
-  </svg>
   <svg class="match-sheets" viewBox="0 0 200 138" preserveAspectRatio="none" aria-hidden="true">
     <defs>
-      <path id="day16-match-tip" d="M11 17C8 12 8 5 14 3q8-4 16 0 5 3 2 12-2 6-11 6-7 0-10-4Z"/>
+      <filter id="day16-wood-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".44 .022" numOctaves="3" seed="34"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .14  0 0 0 0 .19  0 0 0 0 .14  1.5 0 0 0 -.67" result="grainShadow"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".68 .056" numOctaves="2" seed="17"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .92  0 0 0 0 .88  0 0 0 0 .77  1.18 0 0 0 -.57" result="grainLight"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".29 .15" numOctaves="3" seed="41"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .25  0 0 0 0 .21  0 0 0 0 .15  1.08 0 0 0 -.59" result="pores"/>
+        <feMerge>
+          <feMergeNode in="grainShadow"/>
+          <feMergeNode in="grainLight"/>
+          <feMergeNode in="pores"/>
+        </feMerge>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <path id="day16-match-tip" d="M10 17q1-2 0-6-1-5 4-8 6-4 13-1 5 2 5 7l-1 6 2 4q-5 3-12 1-7-1-11 1Z"/>
       <filter id="day16-tip-grain" x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency=".63 .58" numOctaves="3" seed="23"/>
         <feColorMatrix type="matrix" values="0 0 0 0 .38  0 0 0 0 .12  0 0 0 0 .14  1.8 0 0 0 -0.67" result="grain"/>
@@ -33,6 +46,7 @@ layout: default
       </filter>
       <g id="day16-rear-match">
         <path class="match-card" d="M2 138V32q6-5 10-16h17q4 10 8 15v107Z"/>
+        <path class="wood-grain-overlay" filter="url(#day16-wood-grain)" d="M2 138V32q4-4 7-9h23q2 4 5 8v107Z"/>
         <use class="match-head" href="#day16-match-tip"/>
       </g>
       <g id="day16-rear-comb">
@@ -47,10 +61,9 @@ layout: default
     <use href="#day16-rear-comb" transform="translate(1.5 -9)"/>
   </svg>
   <svg class="match" viewBox="0 0 40 138" preserveAspectRatio="none" aria-hidden="true">
-    <path class="match-card" d="M2 138V32q6-5 10-16h17q4 10 8 15v107Z"/>
-    <path class="match-edge" d="m37 31 3 2v105h-3Z"/>
+    <path class="match-card" d="M0 138V33q8-5 12-17h17q4 12 11 17v105Z"/>
     <use class="match-head" transform="translate(0 1)" href="#day16-match-tip"/>
-    <path class="head-seam" d="M13 6q7-4 15-1m1 8q-2 4-8 4"/>
+    <path class="head-seam" transform="translate(0 1)" d="M13 8q2-4 7-4m4 0 3 1m1 10 1 2"/>
     <defs><clipPath id="day16-stocking-1"><path d="M10 40q11-2 23 0l-3 30q-1 9 4 15 7 9 0 14-6 4-14 0L9 92q-8-5-4-14l4-13Z"/></clipPath></defs>
     <g class="stocking-print" filter="url(#day16-cover-ink)">
       <path class="stocking-loop" d="M13 36q-4-10 0-12 4-1 4 10"/>
@@ -67,12 +80,12 @@ layout: default
       <path class="stocking-cuff" d="M9 33q12-3 25 0l-1 9q-13-2-24 0Z"/>
       <path class="cuff-stitch" d="M11 36q3 4 6 0 3 4 6 0 3 4 6 0l3 1"/>
     </g>
+    <path class="wood-grain-overlay" filter="url(#day16-wood-grain)" d="M0 138V33q5-3 9-10h23q4 7 8 10v105Z"/>
   </svg>
   <svg class="match" viewBox="0 0 40 138" preserveAspectRatio="none" aria-hidden="true">
-    <path class="match-card" d="M2 138V32q6-5 10-16h17q4 10 8 15v107Z"/>
-    <path class="match-edge" d="m37 31 3 2v105h-3Z"/>
+    <path class="match-card" d="M0 138V33q8-5 12-17h17q4 12 11 17v105Z"/>
     <use class="match-head" transform="translate(0 0)" href="#day16-match-tip"/>
-    <path class="head-seam" d="M13 6q7-4 15-1m1 8q-2 4-8 4"/>
+    <path class="head-seam" transform="translate(0 0)" d="M13 8q2-4 7-4m4 0 3 1m1 10 1 2"/>
     <defs><clipPath id="day16-stocking-2"><path d="M10 40q11-2 23 0l-3 30q-1 9 4 15 7 9 0 14-6 4-14 0L9 92q-8-5-4-14l4-13Z"/></clipPath></defs>
     <g class="stocking-print" filter="url(#day16-cover-ink)">
       <path class="stocking-loop" d="M13 36q-4-10 0-12 4-1 4 10"/>
@@ -89,12 +102,12 @@ layout: default
       <path class="stocking-cuff" d="M9 33q12-3 25 0l-1 9q-13-2-24 0Z"/>
       <path class="cuff-stitch" d="M11 36q3 4 6 0 3 4 6 0 3 4 6 0l3 1"/>
     </g>
+    <path class="wood-grain-overlay" filter="url(#day16-wood-grain)" d="M0 138V33q5-3 9-10h23q4 7 8 10v105Z"/>
   </svg>
   <svg class="match" viewBox="0 0 40 138" preserveAspectRatio="none" aria-hidden="true">
-    <path class="match-card" d="M2 138V32q6-5 10-16h17q4 10 8 15v107Z"/>
-    <path class="match-edge" d="m37 31 3 2v105h-3Z"/>
+    <path class="match-card" d="M0 138V33q8-5 12-17h17q4 12 11 17v105Z"/>
     <use class="match-head" transform="translate(0 2)" href="#day16-match-tip"/>
-    <path class="head-seam" d="M13 6q7-4 15-1m1 8q-2 4-8 4"/>
+    <path class="head-seam" transform="translate(0 2)" d="M13 8q2-4 7-4m4 0 3 1m1 10 1 2"/>
     <defs><clipPath id="day16-stocking-3"><path d="M10 40q11-2 23 0l-3 30q-1 9 4 15 7 9 0 14-6 4-14 0L9 92q-8-5-4-14l4-13Z"/></clipPath></defs>
     <g class="stocking-print" filter="url(#day16-cover-ink)">
       <path class="stocking-loop" d="M13 36q-4-10 0-12 4-1 4 10"/>
@@ -111,12 +124,12 @@ layout: default
       <path class="stocking-cuff" d="M9 33q12-3 25 0l-1 9q-13-2-24 0Z"/>
       <path class="cuff-stitch" d="M11 36q3 4 6 0 3 4 6 0 3 4 6 0l3 1"/>
     </g>
+    <path class="wood-grain-overlay" filter="url(#day16-wood-grain)" d="M0 138V33q5-3 9-10h23q4 7 8 10v105Z"/>
   </svg>
   <svg class="match" viewBox="0 0 40 138" preserveAspectRatio="none" aria-hidden="true">
-    <path class="match-card" d="M2 138V32q6-5 10-16h17q4 10 8 15v107Z"/>
-    <path class="match-edge" d="m37 31 3 2v105h-3Z"/>
+    <path class="match-card" d="M0 138V33q8-5 12-17h17q4 12 11 17v105Z"/>
     <use class="match-head" transform="translate(0 0)" href="#day16-match-tip"/>
-    <path class="head-seam" d="M13 6q7-4 15-1m1 8q-2 4-8 4"/>
+    <path class="head-seam" transform="translate(0 0)" d="M13 8q2-4 7-4m4 0 3 1m1 10 1 2"/>
     <defs><clipPath id="day16-stocking-4"><path d="M10 40q11-2 23 0l-3 30q-1 9 4 15 7 9 0 14-6 4-14 0L9 92q-8-5-4-14l4-13Z"/></clipPath></defs>
     <g class="stocking-print" filter="url(#day16-cover-ink)">
       <path class="stocking-loop" d="M13 36q-4-10 0-12 4-1 4 10"/>
@@ -133,12 +146,12 @@ layout: default
       <path class="stocking-cuff" d="M9 33q12-3 25 0l-1 9q-13-2-24 0Z"/>
       <path class="cuff-stitch" d="M11 36q3 4 6 0 3 4 6 0 3 4 6 0l3 1"/>
     </g>
+    <path class="wood-grain-overlay" filter="url(#day16-wood-grain)" d="M0 138V33q5-3 9-10h23q4 7 8 10v105Z"/>
   </svg>
   <svg class="match" viewBox="0 0 40 138" preserveAspectRatio="none" aria-hidden="true">
-    <path class="match-card" d="M2 138V32q6-5 10-16h17q4 10 8 15v107Z"/>
-    <path class="match-edge" d="m37 31 3 2v105h-3Z"/>
+    <path class="match-card" d="M0 138V33q8-5 12-17h17q4 12 11 17v105Z"/>
     <use class="match-head" transform="translate(0 1)" href="#day16-match-tip"/>
-    <path class="head-seam" d="M13 6q7-4 15-1m1 8q-2 4-8 4"/>
+    <path class="head-seam" transform="translate(0 1)" d="M13 8q2-4 7-4m4 0 3 1m1 10 1 2"/>
     <defs><clipPath id="day16-stocking-5"><path d="M10 40q11-2 23 0l-3 30q-1 9 4 15 7 9 0 14-6 4-14 0L9 92q-8-5-4-14l4-13Z"/></clipPath></defs>
     <g class="stocking-print" filter="url(#day16-cover-ink)">
       <path class="stocking-loop" d="M13 36q-4-10 0-12 4-1 4 10"/>
@@ -155,6 +168,7 @@ layout: default
       <path class="stocking-cuff" d="M9 33q12-3 25 0l-1 9q-13-2-24 0Z"/>
       <path class="cuff-stitch" d="M11 36q3 4 6 0 3 4 6 0 3 4 6 0l3 1"/>
     </g>
+    <path class="wood-grain-overlay" filter="url(#day16-wood-grain)" d="M0 138V33q5-3 9-10h23q4 7 8 10v105Z"/>
   </svg>
 </div>
 <button class="lid" type="button" aria-expanded="false" aria-controls="matches" aria-label="Open the matchbox">
@@ -189,20 +203,24 @@ layout: default
     <path class="cover-wall" d="M94 115 139 45l45 70-1 148-89-1Z"/>
     <path class="cover-trim" d="M88 117q24-38 51-79 25 37 51 79l-9 3-42-68-43 68Z"/>
     <path class="cover-trim" d="M108 105l31-51 31 52q-8 10-13 0-5 13-12 1-6 13-13 0-7 12-13 0-6 9-11-2Z"/>
-    <path class="cover-lines" d="M135 75q3-6 7 0 2 2 1 4 8-2 8 4 0 5-7 4 2 6-4 7-5 0-5-6-7 2-7-4 0-5 6-5Z"/>
-    <path class="cover-trim" d="M103 133q38-1 73 0l-1 98-72-1Z"/>
-    <path class="cover-glow" d="M108 137h62v89h-62Z"/>
-    <g clip-path="url(#day16-cottage-glass)">
-      <path class="cover-roof" d="M154 153q-2 7-12 14l7-1q-4 7-15 11l6 1q-3 5-13 9l7 1q-6 7-17 10l9 1q-5 8-14 12l12-1q-7 8-17 12l24-3-6 8 55-1-9-8 13 2q-10-6-15-13l9 1q-10-6-14-14l9 2q-9-8-13-16l6 2q-9-8-12-17l5 2q-6-8-5-14Z"/>
-      <path class="cover-glow" d="m154 142 1.6 3.7 4.1.4-3.1 2.5.9 4-3.5-2.2-3.5 2.1 1-3.9-3.1-2.6 4-.3Z"/>
-      <path class="cover-needles" d="m153 160-2 5m4-3 3 5m-10 7-5 4m12-5 6 7m-9 3-4 6m-10 0-6 4m24-7 6 6m-20 4-6 6m20-4 8 5m-15 3-5 6m17-5 6 8"/>
-      <path class="cover-garland" d="M147 170q3 4 8 3 3 3 8 1m-26 10q8 7 16 5 7 4 15 0m-38 11q10 9 22 5 7 4 19 1m-49 9q8 8 21 4 12 5 31-2"/>
-      <path class="cover-ornaments" d="M150 164h.1m-4 19h.1m12 9h.1m-20 9h.1m25 6h.1m-37 9h.1m25 3h.1"/>
-      <path class="cover-blue" d="M157 178h.1m-8 18h.1m16 1h.1m-28 16h.1m30 8h.1"/>
-      <path class="cover-glow" d="M143 193q3-4 4 0-1 4-4 0Zm15 8q-1-4 2-5 4 4-2 5Zm-8 12q-2-3 1-6 4 5-1 6Z"/>
+    <path class="cover-roof" d="M138 70q11-1 14 10 3 11-8 15-12 4-17-7-3-12 11-18Z"/>
+    <path class="cover-glow" d="M138 74q8-1 10 7 2 8-6 10-8 2-11-5-2-8 7-12Z"/>
+    <path class="cover-lines" d="m139 75 1 15m-9-7 17-1"/>
+    <g transform="translate(0 133) scale(1 1.15) translate(0 -133)">
+      <path class="cover-trim" d="M103 133q38-1 73 0l-1 98-72-1Z"/>
+      <path class="cover-glow" d="M108 137h62v89h-62Z"/>
+      <g clip-path="url(#day16-cottage-glass)">
+        <path class="cover-roof" d="M154 153q-2 7-12 14l7-1q-4 7-15 11l6 1q-3 5-13 9l7 1q-6 7-17 10l9 1q-5 8-14 12l12-1q-7 8-17 12l24-3-6 8 55-1-9-8 13 2q-10-6-15-13l9 1q-10-6-14-14l9 2q-9-8-13-16l6 2q-9-8-12-17l5 2q-6-8-5-14Z"/>
+        <path class="cover-glow" d="m154 142 1.6 3.7 4.1.4-3.1 2.5.9 4-3.5-2.2-3.5 2.1 1-3.9-3.1-2.6 4-.3Z"/>
+        <path class="cover-needles" d="m153 160-2 5m4-3 3 5m-10 7-5 4m12-5 6 7m-9 3-4 6m-10 0-6 4m24-7 6 6m-20 4-6 6m20-4 8 5m-15 3-5 6m17-5 6 8"/>
+        <path class="cover-garland" d="M147 170q3 4 8 3 3 3 8 1m-26 10q8 7 16 5 7 4 15 0m-38 11q10 9 22 5 7 4 19 1m-49 9q8 8 21 4 12 5 31-2"/>
+        <path class="cover-ornaments" d="M150 164h.1m-4 19h.1m12 9h.1m-20 9h.1m25 6h.1m-37 9h.1m25 3h.1"/>
+        <path class="cover-blue" d="M157 178h.1m-8 18h.1m16 1h.1m-28 16h.1m30 8h.1"/>
+        <path class="cover-glow" d="M143 193q3-4 4 0-1 4-4 0Zm15 8q-1-4 2-5 4 4-2 5Zm-8 12q-2-3 1-6 4 5-1 6Z"/>
+      </g>
+      <path class="cover-mullions" d="M139 136v92m-34-61 68 1m-68 28 68 1"/>
     </g>
-    <path class="cover-mullions" d="M139 136v92m-34-61 68 1m-68 28 68 1"/>
-    <path class="cover-lines" d="M106 262v-23q14-1 27 0l1 24m10 0v-24q15-1 28 0l-1 24"/>
+    <path class="cover-lines" d="M106 263v-12q14-1 27 0l1 12m10 0v-12q15-1 28 0l-1 12"/>
     <path class="cover-branches" d="M33 263q11-51 5-91 1-61-20-109m21 133q16-39 14-74 12-37 38-65M38 161Q24 140 12 133m42 17q15-18 31-24m-24-26q7-27 2-52m15 25 11-2 10-15M39 135Q23 107 13 101m15 13q-4-21 0-34M38 226q23-33 42-42m-27 24q10-20 8-34m4 18 0-14m7 11 13-3m-47 54q-12-13-22-17m16-96q-12-8-22-6"/>
     <path class="cover-snow" d="M35 33h.1m14 22h.1m4-19h.1m33 58h.1m8-73h.1m17 21h.1m57-9h.1m26 17h.1m-3 29h.1m23 10h.1m-11 37h.1m11 32h.1m-26 19h.1m15 24h.1m12 32h.1m-22 17h.1M80 146h.1m-12 13h.1m14 14h.1m-12 51h.1m16 20h.1m-63-24h.1m57-13h.1m-1 47h.1"/>
     <path class="cover-fold-band" d="M12 13q94-1 219 0l1 12q-100 2-220 0Z"/>
@@ -214,9 +232,13 @@ layout: default
 <svg viewBox="0 0 240 275" preserveAspectRatio="xMidYMax slice" role="img" aria-hidden="true">
   <defs>
     <g id="day16-window">
-      <path class="inside-window" stroke="none" d="M4 5l28 1-1 101-27-1Z"/>
-      <path d="M0 0l36 1-1 111L0 111Zm4 5 28 1-1 101-27-1ZM18 6l-1 99M5 31l26 1M4 58h27M4 83l27 1m-33 28h40"/>
-      <path d="M10 12v9m-4-5h8m10 6v7m-3-4h7M12 39v9m-4-4h8m9 0v9m-4-5h8M9 64v8m-4-4h8m10 5v7m-3-4h7M11 90v9m-4-5h8m10-5v9m-4-5h8"/>
+      <path class="cover-trim" d="M-2 112-1 24Q0 2 18 0 35-1 37 22l-1 91Z"/>
+      <path class="inside-window" d="M4 106 5 25Q4 8 18 6 31 7 31 24l-1 82Z"/>
+      <path d="M18 7v98M5 30q13-2 26 0M5 54q13 1 26 0M4 79q14-1 26 0M5 94l25 1"/>
+      <path d="M7 25q4-11 11-13 8 2 12 13M2 107l32 1m-35 4 38 1m-4-89-1 65M2 52v42"/>
+      <path d="M11 35q1 3 4 4-3 1-4 4-1-3-4-4 3-1 4-4Zm13 8v6m-3-3h6M13 62v10m-4-5h8m-7-3 6 6m-6 0 6-6m8 3q0 4 4 4-4 1-4 4-1-3-4-4 3 0 4-4Zm-13 17v5m-2-2h5m10-3 3 4m-3 0 3-4"/>
+      <path class="cover-trim" d="M-4 110q5-5 11-3 4-5 9-2 6-2 11 1 5-2 12 1l-1 7q-17 0-41-1Z"/>
+      <path d="M-1 117q20 2 36 0m-27-3-1 4m22-5 1 5"/>
     </g>
     <g id="day16-pine">
       <path d="M0 8Q9 2 18 0M4 6Q2 2 2-3m6 7Q7-1 9-6m3 8q0-5 4-10M5 6q5 3 10 2m-6-4q7 2 12-1m-8-1q6 0 10-3"/>
@@ -257,8 +279,8 @@ layout: default
       <use href="#day16-wreath-berries" transform="translate(191 16) scale(.75)"/>
     </g>
     <g transform="translate(19.2 44) scale(.84)">
-    <use href="#day16-window" transform="translate(10 11) rotate(-1)"/>
-    <use href="#day16-window" transform="translate(194 11) rotate(1)"/>
+    <use href="#day16-window" transform="translate(10 4) rotate(-1) scale(1 1.15)"/>
+    <use href="#day16-window" transform="translate(194 4) rotate(1) scale(1 1.15)"/>
 
     <g class="wreath-ink">
       <use href="#day16-wreath-leaves" transform="translate(161.6 79.5) rotate(108) scale(0.49)"/>
@@ -326,23 +348,28 @@ layout: default
       <use href="#day16-taper" transform="translate(30 146) scale(1.05)"/>
       <use href="#day16-taper" transform="translate(51 155) scale(.78)"/>
     </g>
-    <path class="mantel-ceramic" d="M161 145q8-4 27-1 4 1 5 5 15 0 14 11-2 11-14 14-4 6-14 6h-13q-8-6-8-14 0-7 9-14Zm30 9q12-1 10 7-2 6-9 9m-27-2q8-10 16-3 3 3 6-2m-20 10q12 4 20-1m-22-24q10 2 24-1"/>
-    <path class="mantel-ceramic" d="M204 166q9-5 20 0l2 3-2 8q-10 4-18 0l-3-7Zm0 3q12 3 22 0m-17 4 2 1m4-1 2 1m4-1 1 1"/>
+    <path class="mantel-jug" d="M158 145q5 2 12 1 7-2 15 0l-2 5q0 5 4 9 3 6-1 12-3 6-9 7l-12-1q-9-3-10-11-1-6 7-14 2-3-4-8Z"/>
+    <path class="mantel-jug" d="M184 153q10-6 15 0 6 8-3 15l-8 4 1-4q5-3 7-7 2-6-2-7-4-1-8 3Z"/>
+    <path d="M162 148q9 2 20-1m-20 28q9 4 20 1m-24-10q4-3 7-2m14 3 4-2"/>
+    <path class="pottery-floral" d="M170 171q0-8 5-11m-4 7q-5 0-5-5 4 0 5 5Zm1-2q4-4 7-2-2 4-7 2Zm3-6q-3-2-1-4 4 0 1 4Z"/>
+    <path class="mantel-ceramic" d="M200 167q11-6 23-1l4 3q-2 8-7 9l-14 1q-5-2-6-12Z"/>
+    <path d="M201 168q11 2 25-1m-23 5q10 3 21-1m-16 3 1 1m5-1 1 1m5-2 1 1"/>
     <path class="mantel-books" d="M61 173q13 1 29-1l1 7-31 1Zm3-6 26-1 1 5-28 2Zm1 4 19-1m-19 7 19-1"/>
     <path class="mantel-ceramic" d="M94 174q-5 0-8-4-3-3-7-2-4 2-2 5 2 2 6 0 4 4 9 4 7 1 11-1l5 1q4-1 2-4l-5-1 1-5q6 1 9-4l-4-2-1-7-4 3-5-1-4-4 1 10q-5 2-6 6-1 3 2 6Z"/>
     <path d="M103 166q-5 2-4 7l4 1m4-12q1-1 2 0m4 1h2m-3 2 5 1m-16-10 2 3"/>
-    <path class="ribbon" d="m101 166 5 2"/>
+    <path class="pottery-floral" d="m101 166 5 2"/>
     <path class="mantel-brass" d="M125 127q-3-4 2-11 4 6 2 10-2 3-4 1Z"/>
     <path class="cover-trim" d="M125 132q2-1 5 0l1 23-7 1Z"/>
     <path d="m127 130 1-2m1 8-1 5 1 4"/>
     <path class="mantel-brass" d="M120 155q8 2 15-1l-1 4q-1 4-5 5l1 9q2 3 7 4v3l-18 1v-3q5-2 7-5v-9q-5-1-6-8Z"/>
     <path d="M123 158q5 1 9-1m-9 20 11-1"/>
 
-    <path class="mantel-wood" d="M6 179q104 2 228-1l-1 8-5 4-1 64 5-1-1 8q-105 3-223 0l-1-8 5 1-1-64-5-4Z"/>
-    <path d="M7 184q111 2 225-1M13 246q105 2 213-1m-213 6q106 2 211-1M9 257q115 3 220-1m-208-58 1 41m195-41-1 40"/>
-    <path class="mantel-runner" d="M12 187q102-1 215-1l-1 36q-7 4-15 0-7 5-15 1-10 5-18 1-10 5-18 0-9 5-18 0-10 6-19 1-9 5-18 0-10 5-19 0-9 5-19 0-7 4-17 0-12 5-19 0-10 4-18-1Z"/>
-    <path class="runner-stitch" d="M16 191q93 1 206 0M17 219q94 4 203-1m-199 7-1 8m8-8 1 9m8-9-1 10m9-10 1 8m8-8-1 10m8-10 1 8m8-8-1 10m8-10 1 8m8-8-1 10m8-10 1 8m8-8-1 10m8-10 1 8m8-8-1 10m8-10 1 8m8-9-1 11m8-10 1 8m8-8-1 10m8-10 1 8m8-8-1 9m8-9 1 8m8-8-1 9m8-9 1 8m8-9-1 10m8-10 1 8m8-9-1 9"/>
-    <path d="M31 260v9q0 5 4 4m40-12v8q0 5 4 4m41-12v8q0 5 4 4m40-12v8q0 5 4 4m41-13v9q0 5 4 4"/>
+    <g transform="translate(120 0) scale(1.17 1) translate(-120 0)">
+      <path class="mantel-wood" d="M6 179q104 2 228-1l-1 8-5 4-1 64 5-1-1 8q-105 3-223 0l-1-8 5 1-1-64-5-4Z"/>
+      <path d="M7 184q111 2 225-1M13 246q105 2 213-1m-213 6q106 2 211-1M9 257q115 3 220-1m-208-58 1 41m195-41-1 40"/>
+      <path class="mantel-runner" d="M12 187q102-1 215-1l-1 36q-7 4-15 0-7 5-15 1-10 5-18 1-10 5-18 0-9 5-18 0-10 6-19 1-9 5-18 0-10 5-19 0-9 5-19 0-7 4-17 0-12 5-19 0-10 4-18-1Z"/>
+      <path class="runner-stitch" d="M16 191q93 1 206 0M17 219q94 4 203-1m-199 7-1 8m8-8 1 9m8-9-1 10m9-10 1 8m8-8-1 10m8-10 1 8m8-8-1 10m8-10 1 8m8-8-1 10m8-10 1 8m8-8-1 10m8-10 1 8m8-8-1 10m8-10 1 8m8-9-1 11m8-10 1 8m8-8-1 10m8-10 1 8m8-8-1 9m8-9 1 8m8-8-1 9m8-9 1 8m8-9-1 10m8-10 1 8m8-9-1 9"/>
+    </g>
     </g>
   </g>
   <g transform="translate(19.2 44) scale(.84)">
@@ -355,9 +382,24 @@ layout: default
 </svg>
 </span>
 </button>
-<svg class="paper-hinge" viewBox="0 0 240 8" preserveAspectRatio="none" aria-hidden="true">
-  <path class="hinge-paper" d="M3 0h234v8H3Z"/>
-  <path class="hinge-score" d="M4 4q21-1 48 0l66-.4 59 .5q32 .4 59-.5"/>
+<svg class="paper-hinge" viewBox="0 0 240 28" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="day16-hinge-shading" x2="0" y2="1">
+      <stop offset="0" stop-color="#aebbbd" stop-opacity="0"/>
+      <stop offset=".13" stop-color="#aebbbd"/>
+      <stop offset=".21" stop-color="#dce5e3"/>
+      <stop offset=".27" stop-color="#788c90"/>
+      <stop offset=".36" stop-color="#aebbbd"/>
+      <stop offset=".64" stop-color="#aebbbd"/>
+      <stop offset=".72" stop-color="#dce5e3"/>
+      <stop offset=".78" stop-color="#788c90"/>
+      <stop offset=".88" stop-color="#aebbbd"/>
+      <stop offset="1" stop-color="#aebbbd" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#day16-hinge-shading)" d="M3 0h234v28H3Z"/>
+  <path class="hinge-score" d="M4 7.5q26-.9 57-.2l61-.2q59 .8 114-.1"/>
+  <path class="hinge-score" d="M4 22q29-.8 58-.1l58-.4q58 .7 116-.2"/>
 </svg>
 <div class="matchbox-flap" aria-hidden="true">
 <svg class="striker" viewBox="0 0 248 22" preserveAspectRatio="none" aria-hidden="true">
@@ -386,7 +428,8 @@ layout: default
 </section>
 <script>
 const lid = document.querySelector('.advent-matchbox .lid');
-lid.addEventListener('click', () => {
+lid.addEventListener('click', (event) => {
+  if (event.detail > 0) lid.blur();
   const open = lid.getAttribute('aria-expanded') === 'false';
   lid.setAttribute('aria-expanded', open);
   lid.setAttribute('aria-label', open ? 'Close the matchbox' : 'Open the matchbox');
