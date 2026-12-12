@@ -1,0 +1,455 @@
+.page-advent-matchbox > main {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.advent-matchbox {
+  --matchbook-red: #a45c55;
+  --matchbook-blue: #65828b;
+  --matchbook-green: #657b60;
+  --matchbook-yellow: #b69b5b;
+  --matchbook-script: "Apple Chancery", "Segoe Script", "URW Chancery L", cursive;
+  --backing-color: #aebbbd;
+  --striker-height: 32px;
+  --lettering-height: 18px;
+  --flap-height: calc(var(--striker-height) + var(--lettering-height) + 2px);
+  width: min(190px, 65vw, 36dvh);
+  container-type: inline-size;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.advent-matchbox::before {
+  content: "";
+  display: block;
+  aspect-ratio: 1.12;
+  margin-bottom: var(--flap-height);
+}
+
+.advent-matchbox-box {
+  position: relative;
+  perspective: 900px;
+}
+
+.advent-matchbox .tray {
+  box-sizing: border-box;
+  aspect-ratio: 1.12;
+}
+
+.advent-matchbox .tray {
+  background: var(--backing-color);
+  display: flex;
+  align-items: end;
+  padding: 36px 7px 0;
+  position: relative;
+}
+
+.advent-matchbox .paper-hinge {
+  position: absolute;
+  inset: -3px 0 auto;
+  width: 100%;
+  height: 6px;
+  z-index: 3;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.advent-matchbox .lid[aria-expanded="true"] + .paper-hinge {
+  visibility: visible;
+}
+
+.advent-matchbox .hinge-paper {
+  fill: var(--backing-color);
+}
+
+.advent-matchbox .hinge-score {
+  fill: none;
+  stroke: #465d62;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+.advent-matchbox .hanging-loops {
+  position: absolute;
+  inset: 0 7px auto;
+  width: calc(100% - 14px);
+  height: 41px;
+  fill: none;
+  stroke: var(--text-color);
+  stroke-width: 1.3;
+}
+
+.advent-matchbox .match-sheets {
+  position: absolute;
+  inset: 36px 7px 0;
+  width: calc(100% - 14px);
+  height: calc(100% - 36px);
+  overflow: visible;
+  stroke: var(--text-color);
+  stroke-width: 1.5;
+}
+
+.advent-matchbox .match {
+  position: relative;
+  width: 20%;
+  height: 100%;
+  overflow: visible;
+}
+
+.advent-matchbox .match,
+.advent-matchbox .ink-drawing {
+  fill: none;
+  stroke: var(--text-color);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.advent-matchbox .ribbon {
+  stroke: var(--matchbook-red);
+}
+
+.advent-matchbox .wreath-ink {
+  stroke: color-mix(in srgb, var(--text-color) 44%, var(--matchbook-green));
+  stroke-width: 1.25;
+}
+
+.advent-matchbox .leaf-ink {
+  fill: color-mix(in srgb, var(--bg-color) 42%, var(--matchbook-green));
+}
+
+.advent-matchbox .leaf-vein {
+  stroke-width: .8;
+}
+
+.advent-matchbox .bow-solid {
+  fill: var(--matchbook-red);
+  stroke: color-mix(in srgb, var(--matchbook-red) 64%, var(--text-color));
+  stroke-width: 1.3;
+}
+
+.advent-matchbox .bow-crease {
+  stroke: var(--matchbook-yellow);
+  stroke-width: .95;
+}
+
+.advent-matchbox .mantel-pine {
+  stroke: color-mix(in srgb, var(--text-color) 42%, var(--matchbook-green));
+}
+
+.advent-matchbox .mantel-wood {
+  fill: var(--backing-color);
+}
+
+.advent-matchbox .mantel-runner,
+.advent-matchbox .mantel-books {
+  fill: color-mix(in srgb, var(--matchbook-red) 64%, var(--bg-color));
+}
+
+.advent-matchbox .inner-flap-border {
+  fill: none;
+  stroke: var(--text-color);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.advent-matchbox .mantel-runner {
+  fill: color-mix(in srgb, var(--matchbook-red) 78%, #232121);
+}
+
+.advent-matchbox .mantel-lettering {
+  fill: #fff2d4;
+  stroke: none;
+  font: italic 600 14px var(--matchbook-script);
+}
+
+.advent-matchbox .mantel-quote {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.advent-matchbox .runner-stitch {
+  stroke: var(--matchbook-yellow);
+  stroke-width: 1;
+}
+
+.advent-matchbox .mantel-brass {
+  fill: var(--matchbook-yellow);
+}
+
+.advent-matchbox .mantel-ceramic {
+  fill: color-mix(in srgb, var(--bg-color) 65%, var(--matchbook-blue));
+}
+
+.advent-matchbox .stocking-print {
+  stroke: #253b3f;
+}
+
+.advent-matchbox .stocking-design {
+  --stocking-fabric: var(--matchbook-blue);
+  --stocking-accent: var(--matchbook-yellow);
+}
+
+.advent-matchbox .stocking-design-2,
+.advent-matchbox .stocking-design-4 {
+  --stocking-fabric: var(--matchbook-yellow);
+  --stocking-accent: var(--matchbook-red);
+}
+
+.advent-matchbox .stocking-design-3 {
+  --stocking-fabric: var(--matchbook-red);
+  --stocking-accent: var(--matchbook-red);
+}
+
+.advent-matchbox .stocking-design-5 {
+  --stocking-fabric: var(--matchbook-blue);
+  --stocking-accent: var(--matchbook-yellow);
+}
+
+.advent-matchbox .stocking-initial {
+  fill: #fff2d4;
+  stroke: none;
+  font: 700 10px Georgia, serif;
+}
+
+.advent-matchbox .stocking-design-2 .stocking-initial,
+.advent-matchbox .stocking-design-4 .stocking-initial {
+  fill: #253b3f;
+}
+
+.advent-matchbox .stocking-outline {
+  fill: var(--stocking-fabric);
+  stroke-width: 1.1;
+}
+
+.advent-matchbox .stocking-patch,
+.advent-matchbox .knit-accent {
+  fill: var(--stocking-accent);
+  stroke-width: .65;
+}
+
+.advent-matchbox .knit-line,
+.advent-matchbox .stocking-seam {
+  stroke: var(--matchbook-yellow);
+  stroke-width: .85;
+}
+
+.advent-matchbox .stocking-design-2 .knit-line,
+.advent-matchbox .stocking-design-4 .knit-line {
+  stroke: var(--matchbook-red);
+}
+
+.advent-matchbox .knit-ink,
+.advent-matchbox .stocking-loop,
+.advent-matchbox .cuff-stitch {
+  stroke-width: .85;
+}
+
+.advent-matchbox .match-card {
+  fill: var(--matchbook-green);
+}
+
+.advent-matchbox .match-head {
+  fill: var(--matchbook-red);
+  filter: url(#day16-tip-grain);
+}
+
+.advent-matchbox .match-edge {
+  fill: color-mix(in srgb, var(--bg-color) 76%, var(--text-color));
+  stroke-width: .8;
+}
+
+.advent-matchbox .head-seam {
+  stroke: color-mix(in srgb, var(--bg-color) 68%, var(--matchbook-red));
+  stroke-width: .9;
+}
+
+.advent-matchbox .stocking-cuff {
+  fill: var(--matchbook-red);
+}
+
+.advent-matchbox .matchbox-flap {
+  background: var(--backing-color);
+  border: 2px solid var(--text-color);
+  border-radius: 0 0 3px 3px;
+  margin-top: -2px;
+  position: relative;
+  padding: 0;
+}
+
+.advent-matchbox .flap-lettering {
+  position: relative;
+  isolation: isolate;
+  background: var(--matchbook-red);
+  color: #fff2d4;
+  font: italic 600 min(.85rem, 7cqw) var(--matchbook-script);
+  letter-spacing: .035em;
+  white-space: nowrap;
+  line-height: var(--lettering-height);
+}
+
+.advent-matchbox .flap-lettering svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.advent-matchbox .striker-surface {
+  fill: #503139;
+}
+
+.advent-matchbox .striker {
+  display: block;
+  width: calc(100% + 4px);
+  height: var(--striker-height);
+  margin-inline: -2px;
+}
+
+.advent-matchbox .lid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform-origin: top;
+  transition: transform 680ms cubic-bezier(.3,.7,.25,1);
+}
+
+.advent-matchbox .lid[aria-expanded="true"] {
+  transform: rotateX(180deg);
+}
+
+.advent-matchbox .lid:focus-visible {
+  outline: 3px solid var(--matchbook-red);
+  outline-offset: 5px;
+}
+
+.advent-matchbox .face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  backface-visibility: hidden;
+  background: var(--bg-color);
+  overflow: hidden;
+}
+
+.advent-matchbox .inside {
+  transform: rotateX(180deg);
+}
+
+.advent-matchbox .face > svg:not(.paper-edge) {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.advent-matchbox .cover-fold-band {
+  fill: color-mix(in srgb, var(--matchbook-green) 80%, var(--bg-color));
+  stroke-width: 1.1;
+}
+
+.advent-matchbox .cover-fold-mark {
+  stroke: var(--bg-color);
+  stroke-width: .9;
+  opacity: .65;
+}
+
+.advent-matchbox .cover-wall {
+  fill: var(--matchbook-red);
+}
+
+.advent-matchbox .cover-roof {
+  fill: var(--matchbook-green);
+}
+
+.advent-matchbox .cover-lines {
+  fill: none;
+  stroke: var(--text-color);
+  stroke-width: 1.3;
+}
+
+.advent-matchbox .cover-trim {
+  fill: var(--bg-color);
+}
+
+.advent-matchbox .inside-wall {
+  fill: var(--backing-color);
+}
+
+.advent-matchbox .inside-window {
+  fill: var(--matchbook-yellow);
+}
+
+.advent-matchbox .cover-glow {
+  fill: var(--matchbook-yellow);
+}
+
+.advent-matchbox .cover-branches,
+.advent-matchbox .cover-mullions,
+.advent-matchbox .cover-snow {
+  stroke: var(--bg-color);
+}
+
+.advent-matchbox .cover-branches,
+.advent-matchbox .cover-snow,
+.advent-matchbox .cover-ornaments,
+.advent-matchbox .cover-blue {
+  stroke-width: 2.5;
+}
+
+.advent-matchbox .cover-mullions {
+  stroke-width: 3.2;
+}
+
+.advent-matchbox .cover-needles {
+  stroke: var(--text-color);
+  stroke-width: .8;
+  opacity: .55;
+}
+
+.advent-matchbox .cover-garland {
+  stroke: var(--matchbook-yellow);
+  stroke-width: 1.8;
+}
+
+.advent-matchbox .cover-ornaments {
+  stroke: var(--matchbook-red);
+}
+
+.advent-matchbox .cover-blue {
+  stroke: var(--matchbook-blue);
+}
+
+.advent-matchbox .paper-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--text-color);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.advent-matchbox .paper-fold {
+  stroke-width: .8;
+  opacity: .55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advent-matchbox .lid { transition: none; }
+}
