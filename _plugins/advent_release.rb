@@ -31,22 +31,18 @@ Jekyll::Hooks.register :site, :post_read do |site|
   calendar = site.collections["2026_advent"]
   next unless calendar
 
-  today = local_time.to_date
-  early_release = calendar.docs.any? do |entry|
-    entry.data["advent_release_at_post_time"] &&
-      entry.data["advent_date"].to_s == today.iso8601 && entry.date <= local_time
-  end
-  released_through = today if early_release
   site.config["advent_released_through"] = released_through.strftime("%Y%m%d").to_i
 
   calendar.docs.reject! do |entry|
     next false if entry.data["advent_calendar"]
 
     calendar_date = entry.data.fetch("advent_date").to_s
-    if entry.data["advent_release_at_post_time"] && entry.date > local_time
-      delayed_windows[calendar_date] = entry.date.getlocal("+08:00").strftime("%H:%M")
+    if entry.data["advent_release_at_post_time"]
+      locked = entry.date > local_time
+      delayed_windows[calendar_date] = entry.date.getlocal("+08:00").strftime("%H:%M") if locked
+    else
+      locked = Date.iso8601(calendar_date) > released_through
     end
-    locked = Date.iso8601(calendar_date) > released_through || delayed_windows.key?(calendar_date)
     entry.data["advent_released"] = !locked
     Jekyll.env == "production" && locked
   end

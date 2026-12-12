@@ -693,9 +693,11 @@ body_class: page-advent
       {% assign delayed_until = site.advent_delayed_windows[calendar_date] %}
       {% assign locked = false %}
       {% if jekyll.environment == "production" %}
-        {% if delayed_until or calendar_key > site.advent_released_through %}
-          {% assign locked = true %}
-        {% endif %}
+        {% unless entry.advent_released %}
+          {% if delayed_until or calendar_key > site.advent_released_through %}
+            {% assign locked = true %}
+          {% endif %}
+        {% endunless %}
       {% endif %}
       {% capture window_lean %}{% cycle 'window_lean': -2.1, 1.6, -0.7, 2, -1.4, 0.6, 1.2, -1.9, 0.4, -1, 1.8, -0.5, -1.6, 1, 2.2, -1.2, 0.7, -2, 1.3, -0.8, 0.3, -0.6, 0.75, -0.45 %}{% endcapture %}
       <g transform="translate({{ x }} {{ y }}) rotate({{ window_lean }} 0 58)">
@@ -876,7 +878,7 @@ body_class: page-advent
             {{ door }}
           </g>
         {% elsif entry %}
-          <a class="advent-door{% if calendar_key <= site.advent_released_through and delayed_until == nil %} is-released{% endif %}" href="{{ entry.url | relative_url }}" aria-label="December {{ day }}. {{ entry.title | escape }}">
+          <a class="advent-door{% if entry.advent_released %} is-released{% endif %}" href="{{ entry.url | relative_url }}" aria-label="December {{ day }}. {{ entry.title | escape }}">
             {{ door }}
           </a>
         {% else %}
