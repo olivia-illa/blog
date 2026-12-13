@@ -3,11 +3,65 @@ layout: default
 ---
 <link rel="stylesheet" href="{{ '/assets/css/advent-matchbox.css' | relative_url }}">
 
+<p class="catalogue-intro-line matchbook-prompt" id="matchbook-prompt">strike me once, twice or more</p>
+
 <section class="advent-matchbox" aria-label="Christmas matchbox">
-<p class="matchbook-quote">
+<p class="catalogue-intro-line matchbook-quote">
   “No one imagined what beautiful things she had seen” <span>— <cite><a href="https://www.hcandersen-homepage.dk/?page_id=1944">The Little Match Girl</a></cite></span>
 </p>
 <div class="advent-matchbox-box">
+<svg class="strike-sky" viewBox="0 0 620 560" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="day16-strike-halo">
+      <stop stop-color="#fff0c4" stop-opacity=".64"/>
+      <stop offset=".41" stop-color="#e7b765" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#d59b49" stop-opacity="0"/>
+    </radialGradient>
+    <path id="day16-etched-star" fill="none" stroke="#c3934f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M0-11q1 6 0 22m-9-17 18 12m-18 0 18-12"/>
+    <path id="day16-etched-diamond" fill="none" stroke="#c3934f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M0-10q1 8 7 10-6 2-7 10-2-8-7-10 5-2 7-10Z"/>
+  </defs>
+  <ellipse cx="310" cy="280" rx="224" ry="203" fill="url(#day16-strike-halo)"/>
+  <g class="strike-sky-etching">
+    <path class="strike-sky-rays" filter="url(#day16-cover-ink)" d="M308 253 294 51 M312 253 326 51 M302 243 275 110 M318 243 345 110 M299 249 239 79 M321 249 381 79 M298 256 239 143 M322 256 381 143 M288 249 196 118 M332 249 424 118 M287 256 216 179 M333 256 404 179 M289 263 139 141 M331 263 481 141 M278 260 113 160 M342 260 507 160 M280 267 150 211 M340 267 470 211 M284 273 105 223 M336 273 515 223 M272 275 157 259 M348 275 463 259 M277 280 112 280 M343 280 508 280 M283 284 173 299 M337 284 447 299 M273 290 98 339 M347 290 522 339 M280 293 99 372 M340 293 521 372 M287 294 161 370 M333 294 459 370 M281 304 145 414 M339 304 475 414 M287 304 205 393 M333 304 415 393 M294 302 196 442 M326 302 424 442 M293 314 247 403 M327 314 373 403 M299 311 236 487 M321 311 384 487 M305 306 263 505 M315 306 357 505 M307 318 298 454 M313 318 322 454"/>
+    <g class="strike-sky-stars">
+      <use href="#day16-etched-star" transform="translate(97 251) rotate(12) scale(1.22)"/>
+      <use href="#day16-etched-star" transform="translate(523 251) rotate(-12) scale(1.22)"/>
+      <use href="#day16-etched-star" transform="translate(136 168) rotate(-10) scale(0.75)"/>
+      <use href="#day16-etched-star" transform="translate(484 168) rotate(10) scale(0.75)"/>
+      <use href="#day16-etched-diamond" transform="translate(113 357) rotate(12) scale(0.88)"/>
+      <use href="#day16-etched-diamond" transform="translate(507 357) rotate(-12) scale(0.88)"/>
+      <use href="#day16-etched-star" transform="translate(192 93) rotate(-10) scale(0.64)"/>
+      <use href="#day16-etched-star" transform="translate(428 93) rotate(10) scale(0.64)"/>
+      <use href="#day16-etched-star" transform="translate(188 467) rotate(12) scale(0.78)"/>
+      <use href="#day16-etched-star" transform="translate(432 467) rotate(-12) scale(0.78)"/>
+      <use href="#day16-etched-diamond" transform="translate(155 298) rotate(-10) scale(0.79)"/>
+      <use href="#day16-etched-diamond" transform="translate(465 298) rotate(10) scale(0.79)"/>
+      <use href="#day16-etched-star" transform="translate(121 414) rotate(12) scale(0.61)"/>
+      <use href="#day16-etched-star" transform="translate(499 414) rotate(-12) scale(0.61)"/>
+      <use href="#day16-etched-star" transform="translate(181 211) rotate(-10) scale(0.54)"/>
+      <use href="#day16-etched-star" transform="translate(439 211) rotate(10) scale(0.54)"/>
+      <use href="#day16-etched-diamond" transform="translate(233 141) rotate(12) scale(0.62)"/>
+      <use href="#day16-etched-diamond" transform="translate(387 141) rotate(-12) scale(0.62)"/>
+      <use href="#day16-etched-star" transform="translate(213 415) rotate(-10) scale(0.57)"/>
+      <use href="#day16-etched-star" transform="translate(407 415) rotate(10) scale(0.57)"/>
+      <use href="#day16-etched-star" transform="translate(158 108) rotate(12) scale(0.42)"/>
+      <use href="#day16-etched-star" transform="translate(462 108) rotate(-12) scale(0.42)"/>
+      <use href="#day16-etched-diamond" transform="translate(90 315) rotate(-10) scale(0.43)"/>
+      <use href="#day16-etched-diamond" transform="translate(530 315) rotate(10) scale(0.43)"/>
+      <use href="#day16-etched-star" transform="translate(118 218) rotate(12) scale(0.42)"/>
+      <use href="#day16-etched-star" transform="translate(502 218) rotate(-12) scale(0.42)"/>
+      <use href="#day16-etched-star" transform="translate(155 386) rotate(-10) scale(0.45)"/>
+      <use href="#day16-etched-star" transform="translate(465 386) rotate(10) scale(0.45)"/>
+      <use href="#day16-etched-diamond" transform="translate(233 490) rotate(12) scale(0.48)"/>
+      <use href="#day16-etched-diamond" transform="translate(387 490) rotate(-12) scale(0.48)"/>
+      <use href="#day16-etched-star" transform="translate(115 126) rotate(-10) scale(0.36)"/>
+      <use href="#day16-etched-star" transform="translate(505 126) rotate(10) scale(0.36)"/>
+      <use href="#day16-etched-star" transform="translate(166 443) rotate(12) scale(0.46)"/>
+      <use href="#day16-etched-star" transform="translate(454 443) rotate(-12) scale(0.46)"/>
+      <path class="strike-sky-dots" d="M82 278h.1 M538 278h.1 M111 184h.1 M509 184h.1 M127 234h.1 M493 234h.1 M153 247h.1 M467 247h.1 M138 370h.1 M482 370h.1 M174 410h.1 M446 410h.1 M194 381h.1 M426 381h.1 M187 124h.1 M433 124h.1 M210 118h.1 M410 118h.1 M246 159h.1 M374 159h.1 M133 465h.1 M487 465h.1 M185 506h.1 M435 506h.1 M105 395h.1 M515 395h.1 M83 336h.1 M537 336h.1 M161 330h.1 M459 330h.1 M228 453h.1 M392 453h.1"/>
+    </g>
+  </g>
+</svg>
 <div class="tray" id="matches" aria-label="Three layers of red-tipped paper matches, with front-row stockings marked R, S, A, D, and D" aria-hidden="true">
   <svg class="paper-edge" viewBox="0 0 240 275" preserveAspectRatio="none" aria-hidden="true">
     <path d="M4 0q1 65 0 138t1 137m231-275q-1 71 0 138t-1 137"/>
@@ -402,6 +456,7 @@ layout: default
   <path class="hinge-score" d="M4 22q29-.8 58-.1l58-.4q58 .7 116-.2"/>
 </svg>
 <div class="matchbox-flap" aria-hidden="true">
+<button class="striker-button" type="button" aria-label="Strike a match" aria-describedby="matchbook-prompt" disabled>
 <svg class="striker" viewBox="0 0 248 22" preserveAspectRatio="none" aria-hidden="true">
   <defs>
     <filter id="day16-striker-grain" x="0" y="0" width="100%" height="100%">
@@ -416,6 +471,28 @@ layout: default
   <path d="M110 16.8q0 1.4 2 1.4l24-.3q2 0 2-1.5" fill="none" stroke="#38292c" stroke-width="2.4" stroke-linecap="round"/>
   <path d="m112 17.2 23.5-.3" fill="none" stroke="#dce3e1" stroke-width=".8" stroke-linecap="round"/>
 </svg>
+<svg class="strike-trail" viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M7 15q33-3 62-2t59-2q34-1 74-5"/>
+  <path class="strike-flecks" d="m43 10 5-1m34 8 4-1m38-9 6-1m30 8 5-2m15-7 4-1"/>
+</svg>
+<svg class="strike-flame" viewBox="0 0 56 90" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="day16-flame-pigment" x2=".45" y2="1">
+      <stop class="flame-tip-pigment" stop-opacity=".88"/>
+      <stop class="flame-tip-pigment" offset=".62"/>
+      <stop class="flame-base-pigment" offset="1"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#day16-cover-ink)">
+    <path class="strike-flame-outer" d="M27 85c-9 0-15-6-15-15 0-10 7-19 14-28 8-10 12-23 10-36 7 10 8 22 5 33-2 10-7 17-5 23 3-2 5-6 6-10 2 7 2 16-1 22-3 7-8 11-14 11Z"/>
+    <path class="strike-flame-inner" d="M27 82c-6-1-9-4-9-10 0-9 6-16 12-24 4-6 6-12 7-19 1 10-2 19-6 26-4 8-5 12-2 15 4 1 7-3 9-7 1 10-4 17-11 19Z"/>
+    <path class="strike-flame-core" d="M26 80c-4-1-5-4-4-8 1-5 5-9 7-14-1 6-4 10-4 15 0 2 1 4 1 7Z"/>
+  </g>
+</svg>
+<svg class="strike-sparks" viewBox="0 0 160 118" aria-hidden="true" focusable="false">
+  <path class="strike-sparks-rays" d="m42 65-7-5m20-12-5-9m15 1-2-6m34 10 4-7m10 16 9-5m-2 15 7-1M35 75h.1m16-39h.1m43-5h.1m37 24h.1"/>
+</svg>
+</button>
 <div class="flap-lettering">
   <svg viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true">
     <path class="cover-wall" filter="url(#day16-cover-ink)" d="M0 0h240v22H0Z"/>
@@ -428,6 +505,15 @@ layout: default
 </section>
 <script>
 const lid = document.querySelector('.advent-matchbox .lid');
+const striker = document.querySelector('.advent-matchbox .striker-button');
+const quote = document.querySelector('.advent-matchbox .matchbook-quote');
+const flame = striker.querySelector('.strike-flame');
+const trail = striker.querySelector('.strike-trail');
+const sparks = striker.querySelector('.strike-sparks');
+const sky = document.querySelector('.advent-matchbox .strike-sky');
+const skyStars = sky.querySelector('.strike-sky-stars');
+let flameAnimations = [];
+let quoteAnimation;
 lid.addEventListener('click', (event) => {
   if (event.detail > 0) lid.blur();
   const open = lid.getAttribute('aria-expanded') === 'false';
@@ -435,5 +521,92 @@ lid.addEventListener('click', (event) => {
   lid.setAttribute('aria-label', open ? 'Close the matchbox' : 'Open the matchbox');
   document.querySelector('#matches').setAttribute('aria-hidden', !open);
   document.querySelector('.advent-matchbox .matchbox-flap').setAttribute('aria-hidden', !open);
+  striker.disabled = !open;
+  quoteAnimation?.cancel();
+  quoteAnimation = undefined;
+  if (!open) {
+    quote.classList.remove('is-visible');
+    flameAnimations.forEach((animation) => animation.cancel());
+    return;
+  }
+
+  const flip = lid.getAnimations().find((animation) => animation.transitionProperty === 'transform');
+  quote.classList.add('is-visible');
+  if (!flip) return;
+
+  const animation = quote.animate([
+    { opacity: 0, transform: 'translateY(.5rem)', offset: 0 },
+    { opacity: 0, transform: 'translateY(.5rem)', offset: .68, easing: 'ease-out' },
+    { opacity: 1, transform: 'translateY(0)', offset: 1 }
+  ], { duration: flip.effect.getComputedTiming().duration, fill: 'both' });
+  quoteAnimation = animation;
+  flip.ready.then(() => {
+    if (quoteAnimation === animation) animation.startTime = flip.startTime;
+  }, () => {});
+  animation.finished.then(() => {
+    if (quoteAnimation === animation) {
+      quoteAnimation = undefined;
+      animation.cancel();
+    }
+  }, () => {});
+});
+striker.addEventListener('click', (event) => {
+  if (event.detail > 0) striker.blur();
+  flameAnimations.forEach((animation) => animation.cancel());
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frames = reducedMotion ? [
+    { opacity: 0, offset: 0 },
+    { opacity: 1, offset: .18 },
+    { opacity: 1, offset: .62 },
+    { opacity: 0, offset: 1 }
+  ] : [
+    { opacity: 0, left: '8%', transform: 'translateX(-50%) rotate(38deg) scale(.12)', offset: 0 },
+    { opacity: 1, left: '18%', transform: 'translateX(-50%) rotate(38deg) scale(.19)', offset: .08 },
+    { opacity: 1, left: '52%', transform: 'translateX(-50%) rotate(36deg) scale(.26)', offset: .2 },
+    { opacity: 1, left: '84%', transform: 'translateX(-50%) rotate(28deg) scale(.35)', offset: .34 },
+    { opacity: 1, left: '84%', transform: 'translateX(-50%) rotate(-5deg) scale(1.16, 1.54)', offset: .49 },
+    { opacity: .94, left: '84%', transform: 'translateX(-50%) rotate(3deg) scale(1.02, 1.39)', offset: .62 },
+    { opacity: .74, left: '84%', transform: 'translateX(-50%) rotate(-3deg) scale(.94, 1.22)', offset: .77 },
+    { opacity: 0, left: '84%', transform: 'translateX(-50%) translateY(-13px) scale(.60)', offset: 1 }
+  ];
+  const skyFrames = reducedMotion ? [
+    { opacity: 0 },
+    { opacity: .92, offset: .06 },
+    { opacity: .76, offset: .63 },
+    { opacity: 0 }
+  ] : [
+    { opacity: 0, transform: 'translateX(-50%) scale(.55)' },
+    { opacity: 1, transform: 'translateX(-50%) scale(1.06)', offset: .055 },
+    { opacity: .88, transform: 'translateX(-50%) scale(1)', offset: .13 },
+    { opacity: .74, transform: 'translateX(-50%) scale(1)', offset: .58 },
+    { opacity: 0, transform: 'translateX(-50%) scale(1)' }
+  ];
+  flameAnimations = [
+    flame.animate(frames, { duration: 950 }),
+    sky.animate(skyFrames, { duration: 2380, delay: reducedMotion ? 0 : 240 })
+  ];
+
+  if (!reducedMotion) {
+    flameAnimations.push(skyStars.animate([
+      { transform: 'scale(.42)', opacity: 0 },
+      { transform: 'scale(.91)', opacity: 1, offset: .16 },
+      { transform: 'scale(1.08)', opacity: .93, offset: .44 },
+      { transform: 'scale(1.19)', opacity: .72, offset: .76 },
+      { transform: 'scale(1.25)', opacity: .48 }
+    ], { duration: 1240, delay: 240, fill: 'both', easing: 'cubic-bezier(.16,.76,.38,1)' }));
+    flameAnimations.push(sparks.animate([
+      { opacity: 0, transform: 'translateX(-50%) scale(.35)', offset: 0 },
+      { opacity: .95, transform: 'translateX(-50%) scale(.83)', offset: .19 },
+      { opacity: .55, transform: 'translateX(-50%) translateY(-9px) scale(1.16)', offset: .57 },
+      { opacity: 0, transform: 'translateX(-50%) translateY(-20px) scale(1.3)', offset: 1 }
+    ], { duration: 360, delay: 290 }));
+    flameAnimations.push(trail.animate([
+      { opacity: 0, clipPath: 'inset(0 100% 0 0)', offset: 0 },
+      { opacity: .95, clipPath: 'inset(0 79% 0 0)', offset: .26 },
+      { opacity: .9, clipPath: 'inset(0 16% 0 0)', offset: .73 },
+      { opacity: 0, clipPath: 'inset(0 16% 0 0)', offset: 1 }
+    ], { duration: 330 }));
+  }
 });
 </script>

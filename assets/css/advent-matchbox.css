@@ -1,16 +1,26 @@
 .page-advent-matchbox > main {
   display: grid;
+  grid-template-rows: auto 1fr;
   place-items: center;
+  gap: .75rem;
   padding: 1rem;
 }
 
+.page-advent-matchbox .matchbook-prompt {
+  justify-self: start;
+  padding: 0;
+}
+
 .advent-matchbox {
+  --matchbook-ink: #293e3c;
+  --matchbook-paper: #dce3da;
   --matchbook-red: #a45c55;
   --matchbook-blue: #65828b;
   --matchbook-green: #657b60;
   --matchbook-yellow: #b69b5b;
   --matchbook-script: "Apple Chancery", "Segoe Script", "URW Chancery L", cursive;
   --backing-color: #aebbbd;
+  --flip-duration: 680ms;
   --striker-height: 32px;
   --lettering-height: 18px;
   --flap-height: calc(var(--striker-height) + var(--lettering-height) + 2px);
@@ -36,6 +46,42 @@
   perspective: 900px;
 }
 
+.advent-matchbox .strike-sky {
+  position: absolute;
+  z-index: -1;
+  top: -105%;
+  left: 50%;
+  width: min(91vw, 570px);
+  height: 220%;
+  opacity: 0;
+  transform: translateX(-50%);
+  transform-origin: center;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.advent-matchbox .strike-sky-etching {
+  fill: none;
+  stroke: #c3934f;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.advent-matchbox .strike-sky-rays {
+  stroke: #d6a45c;
+  stroke-width: 1;
+}
+
+.advent-matchbox .strike-sky-stars {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.advent-matchbox .strike-sky-dots {
+  stroke-width: 3;
+}
+
 .advent-matchbox .tray {
   box-sizing: border-box;
   aspect-ratio: 1.12;
@@ -58,7 +104,7 @@
   pointer-events: none;
   transform: rotateX(90deg);
   transform-origin: center;
-  transition: transform 680ms cubic-bezier(.3,.7,.25,1);
+  transition: transform var(--flip-duration) cubic-bezier(.3,.7,.25,1);
 }
 
 .advent-matchbox .lid[aria-expanded="true"] + .paper-hinge {
@@ -79,7 +125,7 @@
   width: calc(100% - 14px);
   height: calc(100% - 36px);
   overflow: visible;
-  stroke: var(--text-color);
+  stroke: var(--matchbook-ink);
   stroke-width: 1.5;
 }
 
@@ -93,7 +139,7 @@
 .advent-matchbox .match,
 .advent-matchbox .ink-drawing {
   fill: none;
-  stroke: var(--text-color);
+  stroke: var(--matchbook-ink);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -104,7 +150,7 @@
 }
 
 .advent-matchbox .wreath-ink {
-  stroke: color-mix(in srgb, var(--text-color) 44%, var(--matchbook-green));
+  stroke: color-mix(in srgb, var(--matchbook-ink) 44%, var(--matchbook-green));
   stroke-width: 1.25;
 }
 
@@ -118,7 +164,7 @@
 
 .advent-matchbox .bow-solid {
   fill: var(--matchbook-red);
-  stroke: color-mix(in srgb, var(--matchbook-red) 64%, var(--text-color));
+  stroke: color-mix(in srgb, var(--matchbook-red) 64%, var(--matchbook-ink));
   stroke-width: 1.3;
 }
 
@@ -128,7 +174,7 @@
 }
 
 .advent-matchbox .mantel-pine {
-  stroke: color-mix(in srgb, var(--text-color) 42%, var(--matchbook-green));
+  stroke: color-mix(in srgb, var(--matchbook-ink) 42%, var(--matchbook-green));
 }
 
 .advent-matchbox .mantel-wood {
@@ -137,7 +183,7 @@
 
 .advent-matchbox .inner-flap-border {
   fill: none;
-  stroke: var(--text-color);
+  stroke: var(--matchbook-ink);
   stroke-width: 1.8;
   stroke-linejoin: round;
 }
@@ -280,7 +326,7 @@
 
 .advent-matchbox .matchbox-flap {
   background: var(--backing-color);
-  border: 2px solid var(--text-color);
+  border: 2px solid var(--matchbook-ink);
   border-radius: 0 0 3px 3px;
   margin-top: -2px;
   position: relative;
@@ -310,11 +356,98 @@
   fill: #503139;
 }
 
-.advent-matchbox .striker {
+.advent-matchbox .striker-button {
   display: block;
+  position: relative;
   width: calc(100% + 4px);
   height: var(--striker-height);
   margin-inline: -2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.advent-matchbox .striker-button:focus-visible {
+  outline: 1px solid var(--text-color);
+  outline-offset: 2px;
+}
+
+.advent-matchbox .striker {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--matchbook-ink);
+}
+
+.advent-matchbox .strike-trail,
+.advent-matchbox .strike-flame {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.advent-matchbox .strike-trail {
+  inset: 0;
+  width: 100%;
+  height: 85%;
+  fill: none;
+  stroke: var(--matchbook-yellow);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+}
+
+.advent-matchbox .strike-flecks {
+  stroke: #fff2d4;
+  stroke-width: .85;
+}
+
+.advent-matchbox .strike-flame {
+  left: 84%;
+  bottom: 40%;
+  width: min(52px, 33cqw);
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: 50% 95%;
+}
+
+.advent-matchbox .strike-sparks {
+  position: absolute;
+  left: 84%;
+  bottom: 23%;
+  width: min(138px, 76cqw);
+  height: auto;
+  opacity: 0;
+  transform: translateX(-50%);
+  transform-origin: 50% 77%;
+  pointer-events: none;
+}
+
+.advent-matchbox .strike-sparks-rays {
+  fill: none;
+  stroke: var(--matchbook-yellow);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.advent-matchbox .flame-tip-pigment {
+  stop-color: var(--matchbook-red);
+}
+
+.advent-matchbox .flame-base-pigment {
+  stop-color: var(--matchbook-yellow);
+}
+
+.advent-matchbox .strike-flame-outer {
+  fill: url(#day16-flame-pigment);
+}
+
+.advent-matchbox .strike-flame-inner {
+  fill: var(--matchbook-yellow);
+}
+
+.advent-matchbox .strike-flame-core {
+  fill: #fff2d4;
 }
 
 .advent-matchbox .lid {
@@ -330,7 +463,7 @@
   cursor: pointer;
   transform-style: preserve-3d;
   transform-origin: top;
-  transition: transform 680ms cubic-bezier(.3,.7,.25,1);
+  transition: transform var(--flip-duration) cubic-bezier(.3,.7,.25,1);
 }
 
 .advent-matchbox .lid[aria-expanded="true"] {
@@ -339,14 +472,16 @@
 
 .advent-matchbox .matchbook-quote {
   grid-row: 1;
+  justify-self: center;
+  width: min(86vw, 38rem);
   margin: 0 0 1.25rem;
-  color: var(--text-color);
-  font: italic 600 min(.8rem, 6.8cqw) / 1.35 var(--matchbook-script);
+  padding: 0;
   text-wrap: balance;
-  opacity: 0;
-  transform: translateY(.6rem);
   visibility: hidden;
-  transition: opacity 220ms ease, transform 220ms ease, visibility 0s linear 220ms;
+}
+
+.advent-matchbox .matchbook-quote cite {
+  font-style: inherit;
 }
 
 @media (min-width: 48rem) {
@@ -357,11 +492,8 @@
   }
 }
 
-.advent-matchbox:has(.lid[aria-expanded="true"]) .matchbook-quote {
-  opacity: 1;
-  transform: translateY(0);
+.advent-matchbox .matchbook-quote.is-visible {
   visibility: visible;
-  transition: opacity 850ms ease-out 520ms, transform 850ms ease-out 520ms;
 }
 
 .advent-matchbox .lid:focus-visible {
@@ -409,12 +541,12 @@
 
 .advent-matchbox .cover-lines {
   fill: none;
-  stroke: var(--text-color);
+  stroke: var(--matchbook-ink);
   stroke-width: 1.3;
 }
 
 .advent-matchbox .cover-trim {
-  fill: var(--bg-color);
+  fill: var(--matchbook-paper);
 }
 
 .advent-matchbox .inside-wall {
@@ -432,7 +564,7 @@
 .advent-matchbox .cover-branches,
 .advent-matchbox .cover-mullions,
 .advent-matchbox .cover-snow {
-  stroke: var(--bg-color);
+  stroke: var(--matchbook-paper);
 }
 
 .advent-matchbox .cover-branches,
@@ -447,7 +579,7 @@
 }
 
 .advent-matchbox .cover-needles {
-  stroke: var(--text-color);
+  stroke: var(--matchbook-ink);
   stroke-width: .8;
   opacity: .55;
 }
@@ -471,7 +603,7 @@
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: var(--text-color);
+  stroke: var(--matchbook-ink);
   stroke-width: 1.6;
   stroke-linecap: round;
   pointer-events: none;
@@ -484,8 +616,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .advent-matchbox .lid,
-  .advent-matchbox .matchbook-quote,
-  .advent-matchbox:has(.lid[aria-expanded="true"]) .matchbook-quote,
   .advent-matchbox .paper-hinge,
   .advent-matchbox .lid[aria-expanded="true"] + .paper-hinge {
     transition: none;
