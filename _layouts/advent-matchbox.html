@@ -10,6 +10,7 @@ layout: default
   “No one imagined what beautiful things she had seen” <span>— <cite><a href="https://www.hcandersen-homepage.dk/?page_id=1944">The Little Match Girl</a></cite></span>
 </p>
 <div class="advent-matchbox-box">
+{% include advent-matchbox-room.svg %}
 <svg class="strike-sky" viewBox="0 0 620 560" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="day16-strike-halo">
@@ -511,6 +512,7 @@ const flame = striker.querySelector('.strike-flame');
 const trail = striker.querySelector('.strike-trail');
 const sparks = striker.querySelector('.strike-sparks');
 const sky = document.querySelector('.advent-matchbox .strike-sky');
+const room = document.querySelector('.advent-matchbox .strike-room');
 const skyStars = sky.querySelector('.strike-sky-stars');
 let flameAnimations = [];
 let quoteAnimation;
@@ -582,9 +584,23 @@ striker.addEventListener('click', (event) => {
     { opacity: .74, transform: 'translateX(-50%) scale(1)', offset: .58 },
     { opacity: 0, transform: 'translateX(-50%) scale(1)' }
   ];
+  const roomFrames = reducedMotion ? [
+    { opacity: 0 },
+    { opacity: .86, offset: .16 },
+    { opacity: .86, offset: .72 },
+    { opacity: 0 }
+  ] : [
+    { opacity: 0, transform: 'translateX(-50%)', filter: 'blur(0px)', maskPosition: '100% 0' },
+    { opacity: .86, transform: 'translateX(-50%)', filter: 'blur(0px)', maskPosition: '100% 0', offset: .16 },
+    { opacity: .86, transform: 'translateX(-50%)', filter: 'blur(0px)', maskPosition: '100% 0', offset: .72, easing: 'cubic-bezier(.55,.05,.82,.37)' },
+    { opacity: .78, transform: 'translate(calc(-50% + 31px), -5px) skewX(-9deg) scale(1.08,.98)', filter: 'blur(1px)', maskPosition: '63% 0', offset: .84, easing: 'ease-out' },
+    { opacity: .26, transform: 'translate(calc(-50% + 118px), -15px) skewX(-17deg) scale(1.22,.9)', filter: 'blur(6px)', maskPosition: '29% 0', offset: .94 },
+    { opacity: 0, transform: 'translate(calc(-50% + 240px), -21px) skewX(-20deg) scale(1.32,.84)', filter: 'blur(13px)', maskPosition: '0% 0' }
+  ];
   flameAnimations = [
     flame.animate(frames, { duration: 950 }),
-    sky.animate(skyFrames, { duration: 2380, delay: reducedMotion ? 0 : 240 })
+    sky.animate(skyFrames, { duration: 2380, delay: reducedMotion ? 0 : 240 }),
+    room.animate(roomFrames, { duration: 4580, delay: reducedMotion ? 0 : 300 })
   ];
 
   if (!reducedMotion) {

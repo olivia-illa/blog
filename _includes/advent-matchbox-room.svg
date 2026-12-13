@@ -1,0 +1,245 @@
+<svg class="strike-room" viewBox="0 0 760 520" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="day16-room-lamplight" cx=".51" cy=".59" r=".58">
+      <stop stop-color="#efdba9"/>
+      <stop offset=".62" stop-color="#dfccaa"/>
+      <stop offset="1" stop-color="#bca58c"/>
+    </radialGradient>
+    <radialGradient id="day16-room-firelight">
+      <stop stop-color="#ffe4a5" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#d18a59" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="day16-room-feather" r=".5">
+      <stop offset=".56" stop-color="white"/>
+      <stop offset=".73" stop-color="white" stop-opacity=".9"/>
+      <stop offset=".87" stop-color="white" stop-opacity=".45"/>
+      <stop offset=".95" stop-color="white" stop-opacity=".13"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="day16-room-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="520">
+      <rect width="760" height="520" fill="url(#day16-room-feather)"/>
+    </mask>
+    <path id="day16-wallpaper-star" d="M0-7 1-2 5-5 3-1 7 0 2 1 5 5 1 3 0 7-1 2-5 5-3 1-7 0-2-1-5-5-1-3Z"/>
+    <pattern id="day16-room-wallpaper" width="88" height="94" patternUnits="userSpaceOnUse">
+      <path d="M3-1q-1 21 0 47t0 49M47-1q1 25 0 52l1 44" fill="none" stroke="#53654e" stroke-width="1.6"/>
+      <path d="M5 8v20m-1 27v18m45-39v24m-1 12v11" fill="none" stroke="#53654e" stroke-width=".65" opacity=".6"/>
+      <use href="#day16-wallpaper-star" transform="translate(25 24) rotate(-5)" fill="#a45c55"/>
+      <use href="#day16-wallpaper-star" transform="translate(68 71) rotate(6) scale(.95)" fill="#a45c55"/>
+    </pattern>
+    <g id="day16-room-sprig" stroke="#536b52" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M0 10Q15 7 35 0M7 9q-1-8 7-13m1 11q1-9 10-14m-16 16q8 5 16 2m-8-5q10 4 20-1"/>
+    </g>
+    <g id="day16-tree-needles" fill="none" stroke-linecap="round">
+      <path stroke="#455d4d" stroke-width="2" d="M0 0q16 0 30-11m-24 10 7-11m-2 10 13-12m-8 9 16-8M7-1l12 3m-5-5 13 2m-6-5 10 1"/>
+      <path stroke="#8f9a77" stroke-width="1.2" d="m8-2 5-4m6 1 8-5m-14 10 6 1"/>
+    </g>
+    <g id="day16-tree-bell" stroke-width="1.3">
+      <path d="M-5 4q3-2 3-8 2-5 5 0 0 5 3 8-6 3-11 0Z" fill="#c9a968"/>
+      <path d="M-4 4q4 1 9 0M0-7v-3m1 16v2" fill="none"/>
+    </g>
+    <g id="day16-tree-bow" fill="#a85d53" stroke-width="1.2">
+      <path d="M0 0q-10-9-11-3-1 5 10 4l-5 8 4-2 3-6 4 7 3-1-5-7q11 0 10-5-1-5-13 5Z"/>
+    </g>
+    <g id="day16-tree-candle" stroke-width="1.1">
+      <path fill="#dfcda5" d="M-2 8V-2h4V8Z"/>
+      <path fill="#cf9d5d" d="M0-4q-4-2 0-7 4 4 0 7Z"/>
+      <path d="M-5 9h10" fill="none"/>
+    </g>
+    <g id="day16-room-present" stroke="#344542" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-19-23 9-31 23-22 22 0 0 9-19 1Z"/>
+      <path d="M-19-23 0-15 23-22M0-15V9m1-3 18-7m-35 0 13 6" fill="none"/>
+      <path d="M-6-27 10-18V5m-29-20 19 8 22-8m-13-10q-16 4-18-4-2-7 9-3l9 7q3-10 10-10 7 3-10 10Z" fill="none" stroke="#e9cf91" stroke-width="2.3"/>
+    </g>
+    <g id="day16-room-long-present" stroke="#344542" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-25-17 15-24l13 9-1 17L-12 9-25 2Z"/>
+      <path d="m-25-17 13 8 40-6m-40 6V9m7-15 8-1m8-1 7-1" fill="none"/>
+      <path d="M-7-20 5-12V5m-2-22q-12 0-14-6-1-5 7-2l7 8q5-12 13-9 4 4-13 9Z" fill="none" stroke="#e9cf91" stroke-width="2.3"/>
+    </g>
+    <g id="day16-room-tall-present" stroke="#344542" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-11-36 9-42l12 7-1 38L0 9-11 2Z"/>
+      <path d="m-11-36 11 7 21-6M0-29V9m-9-34 6 5m-6 3 6 5m-6 3 6 4" fill="none"/>
+      <path d="m-3-38 12 7V6m0-43q-14-1-13-7 0-4 7 0l6 7q3-10 8-9 5 5-8 9Z" fill="none" stroke="#e9cf91" stroke-width="2.1"/>
+    </g>
+  </defs>
+
+  <g stroke="#394943" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#day16-cover-ink)" mask="url(#day16-room-edge)">
+    <path d="M15 23q356-8 730 0l-3 347H18Z" fill="url(#day16-room-lamplight)" stroke="none"/>
+    <path d="M18 25h724v313H18Z" fill="url(#day16-room-wallpaper)" stroke="none" opacity=".78"/>
+    <path d="M20 340q373-7 721 1l4 157H13Z" fill="#a47e68" stroke="none"/>
+    <path d="M18 340q349-6 723 0m-715 14q348-6 702 0M86 385l-47 83m141-87-19 110m363-110 21 112m67-111 44 88m-589-55 613-1m-635 36 650 2" fill="none" stroke="#775c51" opacity=".67"/>
+
+    <g transform="translate(117 18) scale(1.27 1.04) translate(-124 0)">
+      <path d="M65 84q0-49 59-51 60 1 61 51v155H65Z" fill="#d6c5a7"/>
+      <path d="M73 86q1-43 51-45 52 2 53 45v143H73Z" fill="#617d8c"/>
+      <path d="M73 198q19-17 53-6 31 13 51-5v41H73Z" fill="#dce3da" stroke="none"/>
+      <path d="m98 201 17-45 19 45Zm40 0 10-29 15 29Z" fill="#516b61" stroke="none"/>
+      <g stroke-width="1.45" transform="translate(104 0) scale(.79 1) translate(-104 0)">
+        <path d="M82 231q2-18 10-23l7-4h11l7 5q8 6 10 22Z" fill="#647c86"/>
+        <path d="M93 205q-9-8-7-20 3-14 18-15 15 1 17 15 1 12-8 20Z" fill="#a6635d"/>
+        <path d="M93 188q0-11 11-12 10 1 10 12 0 13-10 14-11-1-11-14Z" fill="#d3ac86"/>
+        <path d="M93 187q3-7 11-8 2 5 9 7m-15 4h.7m9 0h.7m-4 0-1 4h1m-3 3q3 2 6 0" fill="none"/>
+        <path d="M93 202q10 4 21-1l2 6q-11 6-25 0Z" fill="#b7895d"/>
+        <path d="M92 211q-3 1-5-2l-2-5 1-5q1-2 2 1l1 4 1-6q1-2 2 0l1 6 2 3Z" fill="#cfa888"/>
+        <path d="M116 210q3 1 5-2l2-5-1-5q-1-2-2 1l-1 4-1-5q-1-2-2 0l-1 6-2 3Z" fill="#cfa888"/>
+      </g>
+      <path d="M124 43v185M74 118q48-2 102 0m-103 53 104 1" fill="none" stroke="#dce3da" stroke-width="4"/>
+      <path d="m94 93 .1.1m11 51 .1.1m44-65 .1.1m11 59 .1.1m-66 18 .1.1m63-44 .1.1" stroke="#eef0e5" stroke-width="4"/>
+      <path d="M57 231q68 2 138-1l-2 9-133 1Z" fill="#cbb495"/>
+    </g>
+
+    <path d="M196 119q16-8 43-7 26 1 45 7l-4 8h-80Z" fill="#a78062"/>
+    <path d="M200 125h80l3 214h-87Z" fill="#a38065"/>
+    <path d="M210 136q30-3 59 0l2 169h-62Z" fill="#d1b998"/>
+    <path d="M200 129v204m5-202-1 197m70-197 2 199m-7-198 1 195M198 336h84l-2 7h-82Z" fill="none" stroke="#705c50" stroke-width="1.6"/>
+    <path d="M208 180q28-1 63 0v6h-63Zm0 54q33-2 64 0v6h-64Zm0 67h64v6h-64Z" fill="#b6916f"/>
+
+    <path d="M212 179v-24l8-1 1 25Zm10 0v-35l9 1v34Zm11 0 1-29h6l1 29Zm10 0 7-25 7 2-6 23Z" fill="#a86658"/>
+    <path d="M222 179v-35l9 1v34Zm31 0 7-20 7 3-4 17Z" fill="#7795a0"/>
+    <path d="M233 179l1-29h6l1 29Z" fill="#be9d66"/>
+    <path d="m215 160 4 0m6-9h3m-3 4h3m7 3h3m15 5 3 1m4 5 4 1" fill="none" stroke="#e6cf9f" stroke-width="1.1"/>
+
+    <path d="M213 234v-29l7-1 1 30Zm9 0 1-21h7l1 21Zm9 0 2-27 7 1 1 26Z" fill="#6e875f"/>
+    <path d="M223 234v-21h7l1 21Z" fill="#bfa268"/>
+    <path d="m216 211 3-1m5 9h4m7-6h3" stroke="#dec99f" stroke-width="1.05"/>
+    <path d="M247 234v-13l7-8 10 7v14Z" fill="#b37861"/>
+    <path d="M245 222l10-12 12 11m-14 13v-7h4v7m1-10h3m-12 0h2" fill="none" stroke="#eee0ba" stroke-width="1.5"/>
+
+    <path d="M214 300v-7l22 1v6Z M218 293v-6h21v6Z M213 287v-6l23 1v5Z" fill="#7795a0"/>
+    <path d="M214 284h17m-11 6h17m-20 7h16" fill="none" stroke="#e6cf9f" stroke-width="1.1"/>
+    <path d="M248 299q-5-5-4-11 9-4 18 0 1 7-5 11Z" fill="#a86558"/>
+    <path d="M253 287q-11-10-8-15m8 15q4-13 12-14m-12 8q-2-11 1-14m-7 10-6-3m17 4 7 1" fill="none" stroke="#657b60" stroke-width="1.7"/>
+    <path d="M207 311h65l1 21h-66Z" fill="#b6916f"/>
+    <path d="M211 315h57v13h-57Zm26 5q4-3 8 0" fill="none" stroke="#705c50" stroke-width="1.4"/>
+
+    <path d="M370 61q53 0 59 62l-1 44H312l-1-44q3-63 59-62Z" fill="#be9e65"/>
+    <path d="M370 69q45 0 50 54l-1 34H320v-34q2-54 50-54Z" fill="#e5c999"/>
+    <path d="M333 138q3-42 24-51m-18 56q3-16 8-25" fill="none" stroke="#f6dfb1"/>
+    <path d="M270 194q101-3 200 0l-2 13-195 1Z M280 207h178v146H280Z" fill="#d8c5a9"/>
+    <path d="M308 345v-64q0-43 61-44 59 1 60 44v63Z" fill="#374545"/>
+    <path d="M287 222h15v122h-15Zm148 0 15 1v120h-15ZM277 344q87 2 184 0l5 10H271Z" fill="#c1ac90"/>
+    <path d="M310 223h119m-106 6h92m-120 4v96m148-96v96" fill="none" stroke="#9e876f"/>
+    <ellipse cx="370" cy="304" rx="61" ry="42" fill="url(#day16-room-firelight)" stroke="none"/>
+    <path d="M334 329l62-11 7 10-63 11Zm12-11 53 12-4 8-54-11Z" fill="#80634d"/>
+    <path d="M369 325q-20-1-20-18 1-10 7-17 0 10 5 12-3-15 11-31-3 15 3 23 5-7 5-13 12 11 12 27-2 15-23 17Z" fill="#c57c53" stroke="none"/>
+    <path d="M370 322q-10-3-7-13 5-6 7-14 5 10 5 15l5-4q2 13-10 16Z" fill="#e3b56c" stroke="none"/>
+
+    <path d="M277 188q40 22 87 11 57-13 103-12" fill="none" stroke="#4f6450" stroke-width="6"/>
+    <use href="#day16-room-sprig" transform="translate(281 189) rotate(20)"/>
+    <use href="#day16-room-sprig" transform="translate(312 198) rotate(12)"/>
+    <use href="#day16-room-sprig" transform="translate(348 203) rotate(-9)"/>
+    <use href="#day16-room-sprig" transform="translate(389 197) rotate(-8)"/>
+    <use href="#day16-room-sprig" transform="translate(427 191) rotate(-8)"/>
+    <path d="M310 191v-21m20 20v-25m96 23v-17m15 16v-22" stroke="#e9d6aa" stroke-width="4"/>
+    <path d="M310 164v-4m20 0v-5m96 11v-4m15-2v-5" stroke="#d99158" stroke-width="3"/>
+    <path d="M300 201q-5-17 15-6 19-12 21-1 1 8-17 7l6 17-8-4-6-13-9 15-6-1 9-15Z" fill="#aa6258"/>
+
+    <path d="M116 268v-37q2-5 8-5h24v11h-17v31Z" fill="#526661"/>
+    <path d="M110 278q-5-4-1-9 29-5 61 0l1 8-4 3 1 62q-31 8-58 0Z" fill="#536b63"/>
+    <path d="M105 341q33 3 69-1l-1 9q-32 6-67 0Zm9 10h8l-1 15-11 2Zm44 0h8l6 14-11 2Z" fill="#485b55"/>
+    <path d="M117 330v-25q0-18 19-18 20 0 23 17v26q-21 3-42 0Z" fill="#344542"/>
+    <path d="M123 326v-19q0-13 14-14 15 1 16 14v19Z" fill="#966557"/>
+    <path d="M137 323q-12 0-10-10 1-6 4-9-1 7 4 7 0-9 6-15-1 10 4 13 2-4 2-6 5 7 3 13-3 7-13 7Z" fill="#d8aa65" stroke="none"/>
+    <path d="M112 280q27-4 54 0m-53 55q28 5 54-1m-51-47h7m31 5h7m-6 23 8-1m-37-74v19m-11 92 1 10m47-11 3 10" fill="none" stroke="#9aa99b" stroke-width="1.4"/>
+
+    <path d="M130 386h9q-1 17-6 27l-3 11-5 1q-2-4 1-8 5-16 4-31Zm99 0h9q-1 15 4 28l3 9-5 1q-5-4-6-10-4-9-5-28Z" fill="#836654"/>
+    <path d="M119 395q8 1 15 0-1 8-6 13-4 6-3 14l-1 18q-5 5-11 2l3-9 1-15q-1-7 3-14Zm109 0h15l1 8q4 7 3 16l3 16 5 5q-4 4-10 2l-4-5-3-17q1-7-4-12-4-5-6-13Z" fill="#a47b61"/>
+    <path d="M111 385q25-3 70 0l76-1-1 12q-23 7-42 4-9-1-17 2-15 5-29 0-8-2-18-1-23 3-39-5Z" fill="#916c56"/>
+    <path d="M117 393q16 6 33 4 10-1 20 2 13 4 25-1 10-3 22-1 19 2 33-4" fill="none" stroke="#c29773" stroke-width="1.3"/>
+    <path d="M105 380q3-12 72-14 66-2 87 10l-1 8q-18 11-86 12-56 1-72-10Z" fill="#ad8569"/>
+    <path d="M105 380q9-13 73-14 66-2 86 10-13 12-87 14-58 0-72-10Z" fill="#c6a386"/>
+    <path d="M113 380q12 8 62 7 47 1 76-7m-130-4q16-5 43-5m49 3q15 1 26 4m-112 10 1 6m88-6-1 7m-94 16q-2 8 0 15m120-15 3 15" fill="none" stroke="#9c755d" stroke-width="1.35"/>
+    <ellipse cx="179" cy="378" rx="49" ry="9" fill="#e2d0ac"/>
+    <path d="M135 379q13 6 44 6 35 0 47-7" fill="none" stroke="#7795a0" stroke-width="1.4"/>
+
+    <path d="M145 374q-3-9 5-17 12-12 29-10 15-7 27 0 10 6 10 17-1 10-13 13-22 7-49 1-5-1-9-4Z" fill="#a9654e"/>
+    <path d="M151 361q11-13 31-11 13-4 21 2-13-1-21 6-15-3-31 3Z" fill="#c69261" stroke="none"/>
+    <path d="M168 371q3-10 13-12 10-3 17 2 3 4-2 8-7 6-19 6Z" fill="#bd8058"/>
+    <path d="M191 368q7-8 15-5 4 1 4 5l10 2 4-2q3 0 3 3 3 2 0 4l-6-1-14-2q-10 5-16-4Z" fill="#c69261"/>
+    <path d="m220 370 4-2q3 0 3 3 3 2 0 4l-7-1Z" fill="#e6d2ad" stroke-width="1.1"/>
+    <path d="m155 366 7-3m-4 8 6-2m16-5 7-2m-2 8 5-2" fill="none" stroke="#dbad75" stroke-width="1.2"/>
+    <path d="M135 379q3-7 11-6-3 5-11 6Zm77 2q4-5 11 0-6 3-11 0Zm-59 1q4-5 10-1-3 3-10 1Z" fill="#657b60" stroke-width="1.1"/>
+    <path d="M236 368q6 2 13 0l-2 10q-5 2-10-1Zm13 2q5-2 5 1 0 3-6 4" fill="#7795a0" stroke-width="1.4"/>
+
+    <ellipse cx="522" cy="417" rx="145" ry="49" fill="#ba7468" opacity=".82"/>
+    <ellipse cx="522" cy="417" rx="128" ry="40" fill="none" stroke="#e6bc8d" opacity=".73"/>
+    <g transform="translate(550 388) scale(1.12) translate(-550 -388)">
+      <path d="M542 388l4-70 14 2 6 68Z" fill="#86654e"/>
+      <path d="M550 105q-12 37-44 61l19-4q-17 25-45 46l26-4q-19 35-55 55l26-2q-21 34-60 56l32-2q-20 30-54 51 67 4 112-14l-7 16q35-2 56-13 33 14 60 13l-14-15q44 11 97 6-37-18-60-43l26 2q-38-24-59-56l27 5q-35-24-53-55l25 6q-28-23-44-49l18 5q-22-21-31-65Z" fill="#546d55"/>
+      <use href="#day16-tree-needles" transform="translate(550 139) rotate(20)"/>
+      <use href="#day16-tree-needles" transform="translate(543 159) rotate(-18)"/>
+      <use href="#day16-tree-needles" transform="translate(565 170) rotate(28)"/>
+      <use href="#day16-tree-needles" transform="translate(530 183) rotate(-12)"/>
+      <use href="#day16-tree-needles" transform="translate(571 197) rotate(29)"/>
+      <use href="#day16-tree-needles" transform="translate(516 207) rotate(-8)"/>
+      <use href="#day16-tree-needles" transform="translate(592 222) rotate(20)"/>
+      <use href="#day16-tree-needles" transform="translate(530 230) rotate(-18)"/>
+      <use href="#day16-tree-needles" transform="translate(558 236) rotate(0)"/>
+      <use href="#day16-tree-needles" transform="translate(578 251) rotate(11)"/>
+      <use href="#day16-tree-needles" transform="translate(514 254) rotate(172)"/>
+      <use href="#day16-tree-needles" transform="translate(506 274) rotate(-15)"/>
+      <use href="#day16-tree-needles" transform="translate(603 265) rotate(20)"/>
+      <use href="#day16-tree-needles" transform="translate(535 284) rotate(165)"/>
+      <use href="#day16-tree-needles" transform="translate(565 294) rotate(8)"/>
+      <use href="#day16-tree-needles" transform="translate(613 301) rotate(27)"/>
+      <use href="#day16-tree-needles" transform="translate(493 299) rotate(165)"/>
+      <use href="#day16-tree-needles" transform="translate(489 328) rotate(-14)"/>
+      <use href="#day16-tree-needles" transform="translate(523 330) rotate(163)"/>
+      <use href="#day16-tree-needles" transform="translate(557 352) rotate(-11)"/>
+      <use href="#day16-tree-needles" transform="translate(578 325) rotate(19)"/>
+      <use href="#day16-tree-needles" transform="translate(613 346) rotate(14)"/>
+      <use href="#day16-tree-needles" transform="translate(641 352) rotate(15)"/>
+      <use href="#day16-tree-needles" transform="translate(480 354) rotate(167)"/>
+      <use href="#day16-tree-needles" transform="translate(523 362) rotate(174)"/>
+      <use href="#day16-tree-needles" transform="translate(587 361) rotate(11)"/>
+      <path d="M513 169q14 14 45 10 20-1 39 6m-109 39q25 13 51 4 40-4 77 14m-150 34q42 16 82 3 44-14 95 6m-196 38q43 20 99 5 59-13 119 6" fill="none" stroke="#bfaa70" stroke-width="3"/>
+      <g fill="#af6759"><circle cx="531" cy="188" r="6"/><circle cx="573" cy="213" r="7"/><circle cx="502" cy="255" r="7"/><circle cx="598" cy="275" r="7"/><circle cx="529" cy="305" r="7"/><circle cx="626" cy="319" r="7"/><circle cx="469" cy="332" r="7"/></g>
+      <g fill="#c5a968"><circle cx="563" cy="164" r="5"/><circle cx="549" cy="224" r="5"/><circle cx="570" cy="266" r="6"/><circle cx="491" cy="296" r="5"/><circle cx="590" cy="330" r="6"/><circle cx="645" cy="346" r="5"/></g>
+      <g fill="#7a98a1"><circle cx="584" cy="188" r="5"/><circle cx="519" cy="228" r="5"/><circle cx="540" cy="266" r="6"/><circle cx="611" cy="301" r="5"/><circle cx="552" cy="344" r="6"/></g>
+      <path d="m549 92 5 9 10 1-7 7 1 10-9-5-9 5 2-10-8-7 11-1Z" fill="#d1ae68"/>
+      <path d="m550 127-10 19m10-9 12 17m-31 13-13 10m47-13 13 12m-51 15-19 11m55-10 20 12m-64 16-22 21m62-26 27 17m-64 20-21 12m79-15 29 18m-96 19-23 14m87-20 27 20m-93 17-26 13m98-25 36 17" fill="none" stroke="#81927b" stroke-width="2" opacity=".78"/>
+      <path d="M513 245h.1m55-65h.1m-27 21h.1m-5 36h.1m53-2h.1m-65 47h.1m63 12h.1m-83 24h.1m63-3h.1m38 38h.1m-102-5h.1m34-8h.1m-66 12h.1" stroke="#ead4a1" stroke-width="3.4"/>
+      <path d="M512 193q38 31 78 8m-94 43q52 34 123 10m-143 41q66 36 154 12m-173 33q73 29 189 12" fill="none" stroke="#d7bd7e" stroke-dasharray=".1 4" stroke-width="2.4"/>
+      <use href="#day16-tree-bell" transform="translate(540 181) rotate(-12)"/>
+      <use href="#day16-tree-bell" transform="translate(584 235) rotate(9)"/>
+      <use href="#day16-tree-bell" transform="translate(514 302) rotate(-12)"/>
+      <use href="#day16-tree-bell" transform="translate(573 351) rotate(6)"/>
+      <use href="#day16-tree-bow" transform="translate(550 210) scale(.8)"/>
+      <use href="#day16-tree-bow" transform="translate(520 271) scale(.78)"/>
+      <use href="#day16-tree-bow" transform="translate(586 302) scale(.77)"/>
+      <use href="#day16-tree-bow" transform="translate(621 351) scale(.77)"/>
+      <use href="#day16-tree-candle" transform="translate(517 203)"/>
+      <use href="#day16-tree-candle" transform="translate(571 247)"/>
+      <use href="#day16-tree-candle" transform="translate(497 282)"/>
+      <use href="#day16-tree-candle" transform="translate(613 279)"/>
+      <use href="#day16-tree-candle" transform="translate(542 324)"/>
+      <use href="#day16-tree-candle" transform="translate(475 344)"/>
+    </g>
+    <use href="#day16-room-tall-present" transform="translate(484 398) rotate(-7) scale(1.02)" fill="#7e98a3"/>
+    <use href="#day16-room-long-present" transform="translate(525 398) rotate(5) scale(1.14)" fill="#b66f65"/>
+    <use href="#day16-room-present" transform="translate(562 393) rotate(-6) scale(1.07)" fill="#bb9f64"/>
+    <use href="#day16-room-tall-present" transform="translate(610 400) rotate(8) scale(.9)" fill="#81927b"/>
+    <use href="#day16-room-present" transform="translate(468 413) rotate(-8) scale(.68)" fill="#bb9f64"/>
+    <use href="#day16-room-long-present" transform="translate(513 416) rotate(-8) scale(.84)" fill="#81927b"/>
+    <use href="#day16-room-present" transform="translate(550 418) rotate(6) scale(.78)" fill="#7e98a3"/>
+    <use href="#day16-room-long-present" transform="translate(589 414) rotate(-8) scale(.82)" fill="#b66f65"/>
+    <use href="#day16-room-present" transform="translate(627 416) rotate(8) scale(.64)" fill="#bb9f64"/>
+    <g transform="translate(544 438) rotate(-6)">
+      <path d="M-45 0v-8h11v-8h13v9h14v7Zm42 1v-8h18v8Zm23 0v-8h18v8Z" fill="#a86458"/>
+      <path d="M-44-7v-7h4l1 7m9-7h6v5h-6m14 10 13-1m18 0 5 0" fill="none" stroke="#d2b376"/>
+      <path d="M-46 0h88m-88 5h88" fill="none" stroke="#526662"/>
+      <g fill="#cfb578"><circle cx="-37" cy="3" r="4"/><circle cx="-17" cy="3" r="4"/><circle cx="1" cy="3" r="3"/><circle cx="12" cy="3" r="3"/><circle cx="24" cy="3" r="3"/><circle cx="35" cy="3" r="3"/></g>
+    </g>
+
+    <path d="M198 39q95 22 175 5 92-20 182-1 56 12 118 0" fill="none" stroke="#4f6450" stroke-width="5"/>
+    <use href="#day16-room-sprig" transform="translate(208 40) rotate(10)"/>
+    <use href="#day16-room-sprig" transform="translate(253 48) rotate(9)"/>
+    <use href="#day16-room-sprig" transform="translate(307 53) rotate(-7)"/>
+    <use href="#day16-room-sprig" transform="translate(359 46) rotate(-11)"/>
+    <use href="#day16-room-sprig" transform="translate(411 36) rotate(0)"/>
+    <use href="#day16-room-sprig" transform="translate(469 33) rotate(12)"/>
+    <use href="#day16-room-sprig" transform="translate(519 39) rotate(15)"/>
+    <use href="#day16-room-sprig" transform="translate(572 48) rotate(7)"/>
+    <use href="#day16-room-sprig" transform="translate(624 49) rotate(-6)"/>
+    <path d="M264 48q-23-23-26-10-2 8 24 12l-11 19 9-2 7-16 7 19 8 2-11-22q22-2 22-11-2-11-26 9Z M604 47q-21-23-25-10-2 8 23 12l-10 18 8-1 6-16 8 17 8 2-11-20q23-4 21-12-4-10-25 10Z" fill="#ac665c"/>
+  </g>
+</svg>

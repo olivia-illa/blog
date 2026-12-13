@@ -46,6 +46,22 @@
   perspective: 900px;
 }
 
+.advent-matchbox .strike-room {
+  position: absolute;
+  z-index: -2;
+  top: -102%;
+  left: 50%;
+  width: min(94vw, 760px);
+  height: 207%;
+  opacity: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 10%, #0001 31%, #000b 46%, #000 63%);
+  mask-size: 300% 100%;
+  mask-position: 100% 0;
+  mask-repeat: no-repeat;
+}
+
 .advent-matchbox .strike-sky {
   position: absolute;
   z-index: -1;
