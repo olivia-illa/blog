@@ -117,7 +117,7 @@ robots: noindex
   .ski-stage { position: relative; isolation: isolate; flex: 1 1 0; min-height: 0; }
   .ski-art { display: block; width: 100%; height: 100%; }
   .ski-mountain-trigger { cursor: pointer; }
-  :is(.ski-art, .ski-break-peak, .ski-tip-label) { touch-action: manipulation; }
+  :is(.ski-art, .ski-break-peak) { touch-action: manipulation; }
   .ski-outskirts { display: none; }
   .ski-smoke {
     fill: var(--night-smoke);
@@ -177,7 +177,7 @@ robots: noindex
     transform: translate(-50%, -50%);
     cursor: pointer;
   }
-  :is(.ski-greeting, .ski-tip-label):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .ski-greeting:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .ski-spot:focus-visible { outline: none; }
   .ski-spot:focus-visible::after {
     content: "";
@@ -193,10 +193,12 @@ robots: noindex
     border: 0;
     color: var(--link-color);
     font: .85rem/1.5 var(--font-mono);
+  }
+  .ski-greeting {
     cursor: pointer;
     background: transparent;
   }
-  :is(.ski-greeting, .ski-tip-label) > span {
+  .ski-greeting > span {
     background: linear-gradient(var(--link-hover-bg), var(--link-hover-bg)) no-repeat left bottom / 0% 100%;
     transition: background-size .3s ease, color .3s ease;
   }
@@ -205,8 +207,8 @@ robots: noindex
     flex-shrink: 0;
     margin: .2rem 0 .7rem;
   }
-  .ski-tip-label { position: absolute; top: .25rem; left: .55rem; }
-  :is(.ski-greeting, .ski-tip-label):is(:hover, :focus-visible) > span {
+  .ski-tip-label { position: absolute; top: .25rem; left: .55rem; pointer-events: none; }
+  .ski-greeting:is(:hover, :focus-visible) > span {
     background-size: 100% 100%;
     color: var(--link-hover-color);
     text-decoration: underline;
@@ -792,7 +794,7 @@ robots: noindex
       <g id="ski-vignettes"></g>
       <g id="ski-writing"></g>
     </svg>
-    <button class="ski-tip-label" type="button"><span>tip the iceberg</span></button>
+    <span class="ski-tip-label">tip the snow-cap, and find Santa</span>
     <button class="ski-spot ski-break-peak" type="button" style="--x:57.66%;--y:var(--peak-y, 15.8%)"
       aria-label="Break off the mountain tip and play all animations" title="Break off the mountain tip"></button>
     <button class="ski-spot" type="button" data-scene="couple" style="--x:25%;--y:42.1%" aria-label="Play the couple skiing together"></button>
@@ -1547,6 +1549,29 @@ robots: noindex
     }
 
     animate(0);
+    if (name === 'santa') {
+      const lines = ['help! I had too many cookies,', "I'm late!"];
+      const message = lines.join(' ');
+      const caption = draw(group, 'text', {
+        x: scene.point.x, y: scene.point.y - 35, 'text-anchor': 'middle',
+        style: 'font: 10px var(--font-mono); fill: var(--trail-ink); stroke: var(--snowfield); stroke-width: 3px; paint-order: stroke;',
+        'pointer-events': 'none', visibility: 'hidden', 'aria-hidden': 'true'
+      });
+      lines.forEach((line, index) => {
+        draw(caption, 'tspan', { x: scene.point.x, dy: index * 12 }).textContent = line;
+      });
+      let hideCaption;
+      button.addEventListener('click', event => {
+        if (!event.isTrusted) return;
+        caption.setAttribute('visibility', 'visible');
+        announcement.textContent = message;
+        window.clearTimeout(hideCaption);
+        hideCaption = window.setTimeout(() => {
+          caption.setAttribute('visibility', 'hidden');
+          if (announcement.textContent === message) announcement.textContent = '';
+        }, 4500);
+      });
+    }
     let playing = false;
     button.addEventListener('click', () => {
       if (playing) return;
@@ -1837,7 +1862,6 @@ robots: noindex
   greetingButton.addEventListener('click', () => runGreeting());
 
   const peakButton = document.querySelector('.ski-break-peak');
-  document.querySelector('.ski-tip-label').addEventListener('click', () => peakButton.click());
   svg.querySelector('.ski-mountain-trigger').addEventListener('click', () => peakButton.click());
   const mountain = svg.querySelector('#ski-breakable-range');
   const fragment = svg.querySelector('#ski-peak-fragment');
