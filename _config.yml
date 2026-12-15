@@ -35,6 +35,7 @@ exclude:
   - flake.lock
   - gemset.nix
   - nixos-module.nix
+  - hetzner
   - api
   - result
 

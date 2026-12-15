@@ -84,9 +84,24 @@ Post lists that display excerpts continue to show the note's opening text.
 
 ## Deployment
 
-This blog is configured to deploy automatically to GitHub Pages. When you push changes to the `main` branch, a GitHub Action will build the site and update the live version.
+The Hetzner server (`hetz`) checks `main` every five minutes and builds the
+blog with Jekyll. Nginx serves the current release at oliviailla.blog, proxies
+the apple API and serves GoatCounter at stats.oliviailla.blog. The GitHub Pages
+workflow runs separately.
 
-Ensure that your GitHub Repository settings for **Pages** are set to **"GitHub Actions"** as the build source.
+Changes to the NixOS module, server settings, packaged gems or apple API
+require a server deployment. Restore the Git-ignored `hetzner/configuration.nix`
+and `hetzner/hardware-configuration.nix` from the deployment machine first.
+With Nix and SSH access to `hetz`, run from the repository root
+
+```sh
+nix build --no-link 'path:.#nixosConfigurations.hetz.config.system.build.toplevel'
+./hetzner/deploy.sh         # activate until reboot
+./hetzner/deploy.sh switch  # also make it the boot default
+```
+
+The `path:.` form includes ignored files in the local Nix store. Keep private
+keys and secrets outside the checkout.
 
 ## License
 

@@ -1,9 +1,12 @@
 {
-  description = "Making Utter Sense - Jekyll blog, local preview without Docker";
+  description = "Making Utter Sense - Jekyll blog, local preview and Hetzner server";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
-  outputs = { self, nixpkgs }:
+  # Keep the server on stable while the Jekyll gems use the preview pin.
+  inputs.serverNixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+
+  outputs = { self, nixpkgs, serverNixpkgs }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
@@ -11,6 +14,16 @@
     {
       # Server deployment: see nixos-module.nix.
       nixosModules.default = import ./nixos-module.nix self;
+
+      nixosConfigurations.hetz = serverNixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./hetzner/hardware-configuration.nix
+          ./hetzner/configuration.nix
+          ./hetzner/nginx.nix
+          self.nixosModules.default
+        ];
+      };
 
       packages = forAllSystems (pkgs:
         let
