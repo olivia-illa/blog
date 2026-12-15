@@ -20,6 +20,7 @@
         modules = [
           ./hetzner/hardware-configuration.nix
           ./hetzner/configuration.nix
+          ./hetzner/hardening.nix
           ./hetzner/nginx.nix
           self.nixosModules.default
         ];
