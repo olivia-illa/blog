@@ -22,6 +22,10 @@ plugins:
   - jekyll-last-modified-at
 
 exclude:
+  - AGENTS.md
+  - README.md
+  - MUSIC.md
+  - preview.sh
   - Gemfile
   - Gemfile.lock
   - node_modules
