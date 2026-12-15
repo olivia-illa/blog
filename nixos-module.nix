@@ -14,6 +14,28 @@ self:
 { config, lib, pkgs, ... }:
 let
   cfg = config.services.making-utter-sense;
+  mirror = "/var/lib/making-utter-sense-fetch";
+  sandbox = {
+    Type = "oneshot";
+    UMask = "0022";
+    NoNewPrivileges = true;
+    PrivateTmp = true;
+    PrivateDevices = true;
+    ProtectSystem = "strict";
+    ProtectHome = true;
+    ProtectKernelTunables = true;
+    ProtectKernelModules = true;
+    ProtectKernelLogs = true;
+    ProtectControlGroups = true;
+    ProtectProc = "invisible";
+    RestrictNamespaces = true;
+    RestrictRealtime = true;
+    LockPersonality = true;
+    CapabilityBoundingSet = "";
+    TimeoutStartSec = "5min";
+    TasksMax = 128;
+    InaccessiblePaths = [ "-/nix/var/nix/daemon-socket" ];
+  };
   stateDir = "/var/lib/making-utter-sense";
 in
 {
@@ -93,35 +115,53 @@ in
     };
     users.groups.making-utter-sense = { };
 
-    systemd.services.making-utter-sense-build = {
-      description = "Build the Making Utter Sense blog from git";
+    # Only Git needs network access. Plugins cannot write to the mirror.
+    users.users.making-utter-sense-fetch = {
+      isSystemUser = true;
+      group = "making-utter-sense-fetch";
+    };
+    users.groups.making-utter-sense-fetch = { };
+    systemd.services.making-utter-sense-fetch = {
+      description = "Fetch the blog branch from GitHub";
       wants = [ "network-online.target" ];
       after = [ "network-online.target" ];
+      path = [ pkgs.git ];
+      serviceConfig = sandbox // {
+        User = "making-utter-sense-fetch";
+        StateDirectory = "making-utter-sense-fetch";
+        WorkingDirectory = mirror;
+        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
+      };
+      script = ''
+        set -euo pipefail
+        git init --bare --quiet
+        git fetch --quiet --no-tags -- ${lib.escapeShellArg cfg.repo} \
+          ${lib.escapeShellArg ("+refs/heads/" + cfg.branch + ":refs/heads/published")}
+      '';
+    };
+
+    systemd.services.making-utter-sense-build = {
+      description = "Build the Making Utter Sense blog from git";
+      requires = [ "making-utter-sense-fetch.service" ];
+      after = [ "making-utter-sense-fetch.service" ];
       path = [ pkgs.git pkgs.coreutils pkgs.findutils cfg.package ];
       environment = {
         LANG = "C.UTF-8"; # Jekyll fails on non-ASCII content without a UTF-8 locale
         JEKYLL_ENV = "production";
       };
-      serviceConfig = {
-        Type = "oneshot";
+      serviceConfig = sandbox // {
+        PrivateNetwork = true;
+        RestrictAddressFamilies = [ "AF_UNIX" ];
         User = "making-utter-sense";
         Group = "making-utter-sense";
         StateDirectory = "making-utter-sense";
         StateDirectoryMode = "0755"; # the web server needs to read it
         WorkingDirectory = stateDir;
-        UMask = "0022";
-        NoNewPrivileges = true;
-        PrivateTmp = true;
-        ProtectSystem = "strict";
-        ProtectHome = true;
       };
       script = ''
         set -euo pipefail
-        if [ ! -d src/.git ]; then
-          rm -rf src
-          git clone --branch ${lib.escapeShellArg cfg.branch} ${lib.escapeShellArg cfg.repo} src
-        fi
-        git -C src fetch --quiet origin ${lib.escapeShellArg cfg.branch}
+        git init --quiet src
+        git -C src -c safe.directory=${mirror} fetch --quiet --no-tags ${mirror} refs/heads/published
         git -C src reset --hard --quiet FETCH_HEAD
         rev=$(git -C src rev-parse --short=12 HEAD)
 
@@ -144,6 +184,10 @@ in
         mkdir -p releases
         rm -rf "$release"
         build --source src --destination "$release"
+        if [ -n "$(find "$release" -type l -print -quit)" ]; then
+          echo "Refusing to publish symlinks" >&2
+          exit 1
+        fi
         ln -sfn "$release" current.tmp
         mv -T current.tmp current
 
