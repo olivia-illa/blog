@@ -16,7 +16,7 @@ case "$action" in
   *) echo "Usage: $0 [test|switch|boot]" >&2; exit 2 ;;
 esac
 
-system=$(nix build --no-link --print-out-paths "path:.#nixosConfigurations.hetz.config.system.build.toplevel")
+system=$(nix build --builders '' --no-link --print-out-paths "path:.#nixosConfigurations.hetz.config.system.build.toplevel")
 echo "built $system"
 
 nix copy --to "ssh://$host" "$system"
