@@ -89,13 +89,44 @@ blog with Jekyll. Nginx serves the current release at oliviailla.blog, proxies
 the apple API and serves GoatCounter at stats.oliviailla.blog. The GitHub Pages
 workflow runs separately.
 
+### Publish the blog immediately
+
+Run one of these commands from the repository root with SSH access to `hetz`.
+Each waits for the server and prints the active release path.
+
+```sh
+./hetzner/deploy-blog.sh          # Fetch GitHub main now, skip an unchanged release
+./hetzner/deploy-blog.sh --force  # Fetch and rebuild main even if unchanged
+./hetzner/deploy-blog.sh --local  # Publish this checkout to the live site
+```
+
+**`--local` is public.** It sends a Git bundle containing the current branch's
+history and a snapshot of tracked working files, including unpushed commits,
+unstaged edits and deletions. Use `git add <file>` to include a new file.
+The snapshot uses the latest working copy of staged files. Untracked files
+stay local. The script leaves your branch and staging area unchanged.
+
+The server builds the snapshot offline using its installed Jekyll toolchain.
+The normal timer keeps a local release until GitHub advances or the next
+Advent window opens. Run `./hetzner/deploy-blog.sh` to return to GitHub
+immediately. Use `--force` after changing the server's build dependencies.
+
+The server switches releases only after a successful build. To diagnose a
+failure, replace `local` below with `refresh` or `force` for the other modes.
+
+```sh
+ssh hetz 'journalctl -u making-utter-sense-local -u making-utter-sense-fetch -n 50 --no-pager'
+```
+
+### Deploy the NixOS configuration
+
 Changes to the NixOS module, server settings, packaged gems or apple API
 require a server deployment. Restore the Git-ignored `hetzner/configuration.nix`
 and `hetzner/hardware-configuration.nix` from the deployment machine first.
 With Nix and SSH access to `hetz`, run from the repository root
 
 ```sh
-nix build --no-link 'path:.#nixosConfigurations.hetz.config.system.build.toplevel'
+nix build --builders '' --no-link 'path:.#nixosConfigurations.hetz.config.system.build.toplevel'
 ./hetzner/deploy.sh         # activate until reboot
 ./hetzner/deploy.sh switch  # also make it the boot default
 ```
