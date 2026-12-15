@@ -11,6 +11,10 @@ cd "$(dirname "$0")/.."
 
 host=${HOST:-hetz}
 action=${1:-test}
+case "$action" in
+  test|switch|boot) ;;
+  *) echo "Usage: $0 [test|switch|boot]" >&2; exit 2 ;;
+esac
 
 system=$(nix build --no-link --print-out-paths "path:.#nixosConfigurations.hetz.config.system.build.toplevel")
 echo "built $system"
