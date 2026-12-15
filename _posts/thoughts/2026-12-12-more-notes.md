@@ -6,7 +6,7 @@ tags: [random]
 
 
 
-There was a blue zap that shot through the buttons where the power indicator should've lit up. The light didn't stay on, but also never came back after I tried a different outlet.
+There was a blue zap that shot through the buttons where the power indicator should've lit up. The light didn't stay on, neither came back after I tried a different outlet.
 
 **Prompt:** What happens when you plug a 110V appliance into a 220V outlet?
 
