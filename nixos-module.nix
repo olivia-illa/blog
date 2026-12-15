@@ -37,6 +37,84 @@ let
     InaccessiblePaths = [ "-/nix/var/nix/daemon-socket" ];
   };
   stateDir = "/var/lib/making-utter-sense";
+  buildService = mode: {
+    description = "Build the Making Utter Sense blog from git";
+    requires = lib.optional (mode != "local") "making-utter-sense-fetch.service";
+    after = [ "making-utter-sense-fetch.service" ];
+    path = [ pkgs.git pkgs.coreutils pkgs.findutils pkgs.util-linux cfg.package ];
+    environment = {
+      MODE = mode;
+      LANG = "C.UTF-8"; # Jekyll fails on non-ASCII content without a UTF-8 locale
+      JEKYLL_ENV = "production";
+    };
+    serviceConfig = sandbox // {
+      PrivateNetwork = true;
+      RestrictAddressFamilies = [ "AF_UNIX" ];
+      User = "making-utter-sense";
+      Group = "making-utter-sense";
+      StateDirectory = "making-utter-sense";
+      StateDirectoryMode = "0755"; # the web server needs to read it
+      WorkingDirectory = stateDir;
+    };
+    script = ''
+      set -euo pipefail
+      # Serialize timer, refresh, force and local publication.
+      exec 9> .publish.lock
+      flock 9
+      git init --quiet src
+      git -C src -c safe.directory=${mirror} fetch --quiet --no-tags ${mirror} refs/heads/published
+      git -C src reset --hard --quiet FETCH_HEAD
+      rev=$(git -C src rev-parse --short=12 HEAD)
+
+      # Jekyll's Advent output depends on Taipei time as well as the commit.
+      # Keep the key stable before Dec 1 and after the final window opens.
+      advent_day=$(TZ=Asia/Taipei date -d '21 hours ago' +%Y%m%d)
+      build_key="$rev"
+      if [ "$advent_day" -ge 20261201 ]; then
+        if [ "$advent_day" -gt 20261224 ]; then
+          advent_day=20261224
+        fi
+        build_key="$rev-advent-$advent_day"
+      fi
+      live=$(readlink current 2>/dev/null || true)
+      case "$MODE:$live" in
+        auto:releases/$build_key-local-*|auto:releases/$build_key|auto:releases/$build_key-github-*|\
+        refresh:releases/$build_key|refresh:releases/$build_key-github-*)
+          echo "Already current: $live"
+          exit 0 ;;
+      esac
+
+      source=src
+      origin=github
+      if [ "$MODE" = local ]; then
+        source=$(mktemp -d)
+        git init --quiet "$source"
+        git -C "$source" fetch --quiet --no-tags /run/making-utter-sense-upload/site.bundle HEAD
+        git -C "$source" reset --hard --quiet FETCH_HEAD
+        origin=local
+      fi
+
+      # A failed rebuild must never modify the live release, even on --force.
+      mkdir -p releases
+      release=$(mktemp -d "releases/$build_key-$origin-XXXXXXXX")
+      trap 'rm -rf -- "$release"' EXIT
+      build --source "$source" --destination "$release"
+      test -s "$release/index.html"
+      if [ -n "$(find "$release" -type l -print -quit)" ]; then
+        echo "Refusing to publish symlinks" >&2
+        exit 1
+      fi
+      chmod 0755 "$release"
+      ln -sfnT "$release" current.tmp
+      trap - EXIT
+      mv -T current.tmp current
+      echo "Published $release"
+
+      # Drop old builds, never the live one.
+      ls -1dt releases/* | { grep -Fvx "$release" || true; } \
+        | tail -n +${toString cfg.keepReleases} | xargs -r rm -rf
+    '';
+  };
 in
 {
   options.services.making-utter-sense = {
@@ -140,62 +218,10 @@ in
       '';
     };
 
-    systemd.services.making-utter-sense-build = {
-      description = "Build the Making Utter Sense blog from git";
-      requires = [ "making-utter-sense-fetch.service" ];
-      after = [ "making-utter-sense-fetch.service" ];
-      path = [ pkgs.git pkgs.coreutils pkgs.findutils cfg.package ];
-      environment = {
-        LANG = "C.UTF-8"; # Jekyll fails on non-ASCII content without a UTF-8 locale
-        JEKYLL_ENV = "production";
-      };
-      serviceConfig = sandbox // {
-        PrivateNetwork = true;
-        RestrictAddressFamilies = [ "AF_UNIX" ];
-        User = "making-utter-sense";
-        Group = "making-utter-sense";
-        StateDirectory = "making-utter-sense";
-        StateDirectoryMode = "0755"; # the web server needs to read it
-        WorkingDirectory = stateDir;
-      };
-      script = ''
-        set -euo pipefail
-        git init --quiet src
-        git -C src -c safe.directory=${mirror} fetch --quiet --no-tags ${mirror} refs/heads/published
-        git -C src reset --hard --quiet FETCH_HEAD
-        rev=$(git -C src rev-parse --short=12 HEAD)
-
-        # Jekyll's Advent output depends on Taipei time as well as the commit.
-        # Keep the key stable before Dec 1 and after the final window opens.
-        advent_day=$(TZ=Asia/Taipei date -d '21 hours ago' +%Y%m%d)
-        build_key="$rev"
-        if [ "$advent_day" -ge 20261201 ]; then
-          if [ "$advent_day" -gt 20261224 ]; then
-            advent_day=20261224
-          fi
-          build_key="$rev-advent-$advent_day"
-        fi
-        release="releases/$build_key"
-
-        if [ "$(readlink current 2>/dev/null || true)" = "$release" ]; then
-          exit 0
-        fi
-
-        mkdir -p releases
-        rm -rf "$release"
-        build --source src --destination "$release"
-        if [ -n "$(find "$release" -type l -print -quit)" ]; then
-          echo "Refusing to publish symlinks" >&2
-          exit 1
-        fi
-        ln -sfn "$release" current.tmp
-        mv -T current.tmp current
-
-        # Drop old builds, never the live one.
-        ls -1dt releases/* | { grep -Fvx "$release" || true; } \
-          | tail -n +${toString cfg.keepReleases} | xargs -r rm -rf
-      '';
-    };
+    systemd.services.making-utter-sense-build = buildService "auto";
+    systemd.services.making-utter-sense-refresh = buildService "refresh";
+    systemd.services.making-utter-sense-force = buildService "force";
+    systemd.services.making-utter-sense-local = buildService "local";
 
     systemd.timers.making-utter-sense-build = {
       wantedBy = [ "timers.target" ];
