@@ -17,6 +17,8 @@
     # Daniel
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJzsp/fXN9dHPHnkgrMSG6U8N00O13u1HAoYsJ9f3lzX zoid@pop-os"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOOMdHkEu2Fw4WCqZPJCh64LaKhPhDTcOaH4uH87tOIw zoid@think-nix"
+    # Allie
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBi1RROcbn4PbhbgNsby3zEwA18VSIe/byG+8qY0rtOc allie-blog-deploy"
   ];
 
   # ~1 GB RAM
