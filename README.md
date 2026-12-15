@@ -121,18 +121,15 @@ ssh hetz 'journalctl -u making-utter-sense-local -u making-utter-sense-fetch -n 
 ### Deploy the NixOS configuration
 
 Changes to the NixOS module, server settings, packaged gems or apple API
-require a server deployment. Restore the Git-ignored `hetzner/configuration.nix`
-and `hetzner/hardware-configuration.nix` from the deployment machine first.
+require a server deployment. The host and hardware configurations are tracked
+in `hetzner/`. Keep private keys and secrets outside Git and the Nix store.
 With Nix and SSH access to `hetz`, run from the repository root
 
 ```sh
-nix build --builders '' --no-link 'path:.#nixosConfigurations.hetz.config.system.build.toplevel'
+nix build --builders '' --no-link '.#nixosConfigurations.hetz.config.system.build.toplevel'
 ./hetzner/deploy.sh         # activate until reboot
 ./hetzner/deploy.sh switch  # also make it the boot default
 ```
-
-The `path:.` form includes ignored files in the local Nix store. Keep private
-keys and secrets outside the checkout.
 
 ## License
 
