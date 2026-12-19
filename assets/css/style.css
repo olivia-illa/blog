@@ -74,8 +74,19 @@ body.page-dates { width: 100%; max-width: none; }
   .page-dates > main {
     margin-inline: -1rem;
     padding-inline: 1rem;
-    background: var(--bg-color) url("../images/calendar-fabric.png") left top / 375px auto repeat;
-    background-blend-mode: soft-light;
+    position: relative;
+    isolation: isolate;
+  }
+  /* Use only the weave's brightness so the fabric follows the active palette. */
+  .page-dates > main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(transparent, var(--text-color) 3rem, var(--text-color) calc(100% - 3rem), transparent);
+    opacity: .075;
+    mask: url("../images/calendar-fabric.png") left top / 375px auto repeat luminance;
   }
   .page-dates .calendar-table td:not(.calendar-empty) { background: none; }
   .page-dates .calendar-root { display: none; }
