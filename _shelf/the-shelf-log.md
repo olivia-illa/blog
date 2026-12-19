@@ -1,6 +1,18 @@
 ---
 entries:
 
+  - title: "The Holiday"
+    creator: "Nancy Meyers"
+    creator_role: "Director"
+    spine_cast: ["Cameron Diaz", "Kate Winslet"]
+    medium: "dvd"
+    edition: "2006"
+    status: "Finished"
+    status_date: ""
+    logged_on: "2026-12-19"
+    source: "_2026_advent/2026-12-15-advent-day-15.md"
+    note: "I’d like to end the year with that same lovey-dovey feeling."
+
   - title: "Home Alone"
     creator: "Chris Columbus"
     creator_role: "Director"
