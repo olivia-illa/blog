@@ -1,6 +1,18 @@
 ---
 entries:
 
+  - title: "Home Alone"
+    creator: "Chris Columbus"
+    creator_role: "Director"
+    spine_cast: ["Macaulay Culkin", "Joe Pesci"]
+    medium: "dvd"
+    edition: "1990"
+    status: "Finished"
+    status_date: "2026-12-13"
+    logged_on: "2026-12-19"
+    source: "_2026_advent/2026-12-14-advent-day-14.md"
+    note: "Merry Christmas, little fella."
+
   - title: "Inception"
     creator: "Christopher Nolan"
     creator_role: "Director"
