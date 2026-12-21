@@ -25,3 +25,7 @@ tags: [exchanges]
 **Me:** Would you think *next Tuesday* means tomorrow or *Tuesday of next week*?
 
 It's easy to debunk his none sense sometimes.
+
+<br>
+
+**Edit:** d asks why would anyone ask for two weeks later. Maybe becuz neither him or his friend ever plans two weeks ahead??
