@@ -29,6 +29,8 @@ body.page-advent-table {
 }
 
 .advent-table {
+  --arch-width: min(82vw, 50rem, var(--arch-limit));
+  --arch-top: calc(var(--roof-top) - var(--arch-width) * .2);
   --advent-table-top-gap: clamp(2.75rem, 12.5cqh, 7rem);
   position: relative;
   isolation: isolate;
@@ -282,14 +284,14 @@ body.page-advent-table {
 
 .advent-table-greeting {
   position: absolute;
-  top: 0;
+  top: var(--arch-top);
   left: 50%;
   z-index: 1;
-  width: min(86vw, 50rem);
+  width: var(--arch-width);
   height: auto;
   overflow: visible;
   font: italic 700 52px/1 "Snell Roundhand", "Apple Chancery", "Segoe Script", Georgia, serif;
-  transform: translate(-50%, -48%);
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
@@ -341,13 +343,13 @@ body.page-advent-table {
 
 .advent-table-greeting-stars {
   position: absolute;
-  top: 0;
+  top: var(--arch-top);
   left: 50%;
   z-index: -1;
-  width: min(98vw, 76rem);
+  width: min(98vw, var(--arch-width) * 1.52);
   height: auto;
   filter: url(#day11-marker-ink);
-  transform: translate(-50%, -25%);
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
@@ -425,16 +427,6 @@ body.page-advent-table {
 
   .advent-table-house {
     scale: none;
-  }
-
-  .advent-table-greeting {
-    top: 12%;
-    transform: translate(-50%, -45%);
-  }
-
-  .advent-table-greeting-stars {
-    top: 12%;
-    transform: translate(-50%, -36%);
   }
 
   .advent-table-phone-greenery {

@@ -1,4 +1,5 @@
 .page-advent-matchbox > main {
+  overflow-x: clip;
   display: grid;
   grid-template-rows: auto 1fr;
   place-items: center;
@@ -21,10 +22,13 @@
   --matchbook-script: "Apple Chancery", "Segoe Script", "URW Chancery L", cursive;
   --backing-color: #aebbbd;
   --flip-duration: 680ms;
-  --striker-height: 32px;
-  --lettering-height: 18px;
-  --flap-height: calc(var(--striker-height) + var(--lettering-height) + 2px);
-  width: min(190px, 65vw, 36dvh);
+  /* Scale the drawing from its 190px desktop width. */
+  --unit: calc(100cqw / 190);
+  --tray-top: calc(36 * var(--unit));
+  --tray-side: calc(7 * var(--unit));
+  --striker-height: calc(32 * var(--unit));
+  --flap-height: calc(52 * var(--unit));
+  width: min(190px, 33vw, 36dvh);
   container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -51,7 +55,7 @@
   z-index: -2;
   top: -102%;
   left: 50%;
-  width: min(94vw, 760px);
+  width: min(115vw, 400%);
   height: 207%;
   opacity: 0;
   transform: translateX(-50%);
@@ -67,7 +71,7 @@
   z-index: -1;
   top: -105%;
   left: 50%;
-  width: min(91vw, 570px);
+  width: 300%;
   height: 220%;
   opacity: 0;
   transform: translateX(-50%);
@@ -108,15 +112,15 @@
   box-shadow: inset 0 6px 10px #293e3c23, inset 3px 0 5px #293e3c13, inset -3px 0 5px #293e3c13;
   display: flex;
   align-items: end;
-  padding: 36px 7px 0;
+  padding: var(--tray-top) var(--tray-side) 0;
   position: relative;
 }
 
 .advent-matchbox .paper-hinge {
   position: absolute;
-  inset: -12px 0 auto;
+  inset: calc(-12 * var(--unit)) 0 auto;
   width: 100%;
-  height: 24px;
+  height: calc(24 * var(--unit));
   z-index: 3;
   pointer-events: none;
   transform: rotateX(90deg);
@@ -138,9 +142,9 @@
 
 .advent-matchbox .match-sheets {
   position: absolute;
-  inset: 36px 7px 0;
-  width: calc(100% - 14px);
-  height: calc(100% - 36px);
+  inset: var(--tray-top) var(--tray-side) 0;
+  width: calc(100% - 2 * var(--tray-side));
+  height: calc(100% - var(--tray-top));
   overflow: visible;
   stroke: var(--matchbook-ink);
   stroke-width: 1.5;
@@ -358,7 +362,7 @@
   font: italic 600 min(.68rem, 5cqw) var(--matchbook-script);
   letter-spacing: .035em;
   white-space: nowrap;
-  line-height: var(--lettering-height);
+  line-height: calc(var(--flap-height) - var(--striker-height) - 2px);
 }
 
 .advent-matchbox .flap-lettering svg {
@@ -383,6 +387,14 @@
   border: 0;
   background: transparent;
   cursor: pointer;
+}
+
+/* Keep the tap area at least as tall as the desktop striker. */
+.advent-matchbox .striker-button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 32px;
 }
 
 .advent-matchbox .striker-button:focus-visible {
@@ -422,7 +434,7 @@
 .advent-matchbox .strike-flame {
   left: 84%;
   bottom: 40%;
-  width: min(52px, 33cqw);
+  width: calc(52 * var(--unit));
   height: auto;
   transform: translateX(-50%);
   transform-origin: 50% 95%;
@@ -432,7 +444,7 @@
   position: absolute;
   left: 84%;
   bottom: 23%;
-  width: min(138px, 76cqw);
+  width: calc(138 * var(--unit));
   height: auto;
   opacity: 0;
   transform: translateX(-50%);

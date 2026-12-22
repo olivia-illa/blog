@@ -212,7 +212,7 @@
               <path class="advent-table-gingerbread" stroke-width="1.95" d="M234 193Q282 132 325 73l60 143-7 130q-75 8-139-12z"/>
               <!-- Stretch the roof plane about its eave line, leaving the walls in place. -->
               <g transform="matrix(1 .085 0 1.33 0 -104)">
-                <path class="advent-table-gingerbread-side" stroke-width="1.9" d="m325 112 102-20 67 96-109 28z"/>
+                <path id="day11-roof-plane" class="advent-table-gingerbread-side" stroke-width="1.9" d="m325 112 102-20 67 96-109 28z"/>
                 <g clip-path="url(#day11-roof)" stroke-width="1.55">
                   <g transform="matrix(1 -.196 .62 1 325 112)">
                     <use href="#day11-icing-row" x="-11" y="2"/>
