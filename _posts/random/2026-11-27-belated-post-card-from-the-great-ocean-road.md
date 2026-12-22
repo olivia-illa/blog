@@ -15,4 +15,4 @@ We started the next day with a 30-minute walk through an *actual rainforest* at 
 
 I don’t think I counted ten Apostles, but the view was nevertheless majestic; pretty much like the shots on the backside (of this postcard), plus some strong winds and a slight drizzle. The true highlights of our first road trip were the wildlife, our stay at the B&B (*hobby farm* by v & r) and the petting zoo. The ocean driven was, dare I say, meh?
 
-There many more we saw and experienced on this two week long trip, but I'll leave the rest in person. I hope you're doing better these days m. Can't wait to here more of your adventures too.
+Much more that happened on this two week long trip, but I'll leave the rest to when we catch up in person! I hope you're doing better these days m. Can't wait to here more of your adventures too.
