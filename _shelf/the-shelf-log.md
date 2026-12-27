@@ -1,6 +1,26 @@
 ---
 entries:
 
+  - title: "Love of Your Life"
+    creator: "Rachel Morrison"
+    creator_role: "Director"
+    spine_cast: ["Margaret Qualley", "Aaron Pierre"]
+    medium: "dvd"
+    edition: "2026"
+    status: "Watching"
+    status_date: "2026-12-27"
+    logged_on: "2026-12-27"
+
+  - title: "Primetime"
+    creator: "Lance Oppenheim"
+    creator_role: "Director"
+    spine_cast: ["Robert Pattinson", "Skyler Gisondo"]
+    medium: "dvd"
+    edition: "2026"
+    status: "Finished"
+    status_date: "2026-12-25"
+    logged_on: "2026-12-27"
+
   - title: "The Holiday"
     creator: "Nancy Meyers"
     creator_role: "Director"
