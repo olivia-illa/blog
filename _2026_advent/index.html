@@ -878,7 +878,7 @@ body_class: page-advent
             {{ door }}
           </g>
         {% elsif entry %}
-          <a class="advent-door{% if entry.advent_released %} is-released{% endif %}" href="{{ entry.url | relative_url }}" aria-label="December {{ day }}. {{ entry.title | escape }}">
+          <a class="advent-door" href="{{ entry.url | relative_url }}" aria-label="December {{ day }}. {{ entry.title | escape }}">
             {{ door }}
           </a>
         {% else %}
