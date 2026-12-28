@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Catch-up Behind Guardrails"
+title: "Catch-up Behind Barriers"
 date: 2026-12-24 00:15:00 +0800
-tags: [wordvomit]
+tags: [adulting]
 ---
 
 I wish all small talk was like this. It felt as if only 5min had passed, but the only reason I knew it'd been 30 was that they’ve announced the last train was coming into the platform. 
