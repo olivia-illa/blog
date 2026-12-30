@@ -13,7 +13,7 @@ I’d just come out of the restroom when he arrived (from his hilltop house) 10 
 
 **p:** It’s p. Understandable, it’s Polish.
 
-He was bundled up so tightly against the cold that all I could see was his nose. About as much skin as d shows when he cycles in the summer. I, on the other hand, was terribly underdressed in my cycling bib shorts (*I thought those were a fashion choice*). d and I dressed like onions, expecting to peel off layers as we worked up a sweat on the climb. I had four on. A free marathon vest, a Nike thermal, a Lululemon vest, and a jacket. But we'd forgotten to factor in  freezing-cold descent and icy the break handles. 
+He was bundled up so tightly against the cold that all I could see was his nose. About as much skin as d shows when he cycles in the summer. I, on the other hand, was terribly underdressed in my cycling bib shorts (*"I thought those were a fashion choice"*). d and I dressed like onions, expecting to peel off layers as we worked up a sweat on the climb. I had four on. A free marathon vest, a Nike thermal, a Lululemon vest, and a jacket. But we'd forgotten to factor in  freezing-cold descent and icy the break handles. 
 
 **d:** What are those covers over your cleats?
 

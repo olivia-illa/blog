@@ -20,7 +20,7 @@ On our way to our last team-building of the year.
 
 **l:** AHHH SH\*T, I thought you were just a driver.
 
-We all burst out laughing. Apparently, l was a tad offended when I called him *the big one* to take the front seat. He thought s was even bigger and yet he didn't need to take the front seat. But what really baffled him, was when I just start pressing buttons in what he thought was a Uber.
+We all burst out laughing. Apparently, l was a tad offended when I called him *the big one* to take the front seat. He thought s was wayy bigger. But what really baffled him, was when I just start pressing buttons in what he thought was a Uber.
 
 He’d been on his phone the entire time, as he always is when he’s not on his laptop. I'm more surprised how someone can be so unaware of their surrounding.
 
