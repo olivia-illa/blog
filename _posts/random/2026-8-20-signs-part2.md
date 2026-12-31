@@ -2,7 +2,7 @@
 layout: post
 title: "There were signs: DRIVE ON LEFT (Part 2)"
 date: 2026-08-20 23:10:00 +0800
-tags: [sydney’26]
+tags: [sydney'26]
 ---
 
 Consider us light packers. Having traveled together for several extended trips—to Alaska, NYC, and Seattle—all during fall or winter, we've always managed to pack one piece of luggage[¹](#fn1), *to*. My tendency to buy crap and random snacks along the way, paired with my indifference to strut in sweats[²](#fn2), has taught me to pack as little as possible. Besides, no one cared if photos looked like they were taken on the same day or across an entire week! A good coat concealed everything incoherent underneath.
